@@ -5,6 +5,7 @@ import { RulebookEngine } from "../src/rules/engine.ts";
 import { isHitOrGoldenTier } from "../src/catalog/shuffler.ts";
 
 const OUTPUT_PATH = resolve(import.meta.dirname, "..", "considered-movies.txt");
+const COMPACT_OUTPUT_PATH = resolve(import.meta.dirname, "..", "movies-list.txt");
 
 function formatIstNow() {
   const istMs = Date.now() + 330 * 60 * 1000;
@@ -15,23 +16,30 @@ function formatNumber(n) {
   return Number.isFinite(n) ? n.toLocaleString("en-US") : "0";
 }
 
-function buildTextReport() {
+function buildReports() {
   const engine = new RulebookEngine();
   const evaluation = engine.evaluate(CANDIDATE_FILMS);
   const includedMap = new Map(evaluation.includedFilms.map((f) => [f.candidate.slug, f]));
   const excludedMap = new Map(evaluation.excludedFilms.map((e) => [e.candidate.slug, e]));
   const featuredCount = evaluation.includedFilms.filter((f) => f.featured).length;
+  const generatedAt = formatIstNow();
 
   const lines = [
     "================================================================================",
     "DUPUR MATINEE — COMPLETE CONSIDERED MOVIES ARCHIVE & SEARCHABLE METADATA LEDGER",
     "================================================================================",
     `Rulebook Version : ${evaluation.rulebook.version}`,
-    `Generated (IST)  : ${formatIstNow()}`,
+    `Generated (IST)  : ${generatedAt}`,
     `Source Module    : src/data/candidates.ts -> RulebookEngine.evaluate()`,
     `Totals           : ${evaluation.totalCandidatesEvaluated} Considered | ${evaluation.gatePassedCount} Gates Passed | ${evaluation.includedFilms.length} Included | ${featuredCount} Featured | ${evaluation.excludedFilms.length} Excluded`,
     "",
     "Segment Breakdown (Included Canon):",
+  ];
+
+  const compactLines = [
+    `Dupur Matinee (v${evaluation.rulebook.version}) — ${evaluation.totalCandidatesEvaluated} Considered | ${evaluation.includedFilms.length} Included | ${featuredCount} Featured | ${evaluation.excludedFilms.length} Excluded`,
+    `Generated: ${generatedAt}`,
+    "",
   ];
 
   for (const seg of evaluation.segmentBalances) {
@@ -59,6 +67,16 @@ function buildTextReport() {
 
     const segmentText = inc ? inc.segmentLabel : `${c.track} (${c.scope})`;
     const mixBucket = inc ? (isHitOrGoldenTier(inc) ? "70% Hit/Golden" : "30% Other") : "Excluded";
+
+    const compactScore = inc
+      ? inc.totalScore.toFixed(1)
+      : exc?.partialScore !== null && exc?.partialScore !== undefined
+        ? exc.partialScore.toFixed(1)
+        : "gate-drop";
+    const compactSegment = inc ? inc.segmentLabel : exc?.reasonCode ?? c.track;
+    compactLines.push(
+      `${num}. ${c.title} (${c.year})${c.bengaliTitle ? ` [${c.bengaliTitle}]` : ""} — ${disposition} | ${compactScore} | ${compactSegment} | ${c.director} | ${c.imdbId ?? "none"}`,
+    );
 
     lines.push(`[#${num}] ${c.title} (${c.year})${c.bengaliTitle ? ` | ${c.bengaliTitle}` : ""} | ${disposition} | ${scoreText}`);
     lines.push(
@@ -97,9 +115,15 @@ function buildTextReport() {
     lines.push("--------------------------------------------------------------------------------");
   });
 
-  return `${lines.join("\n")}\n`;
+  return {
+    detailed: `${lines.join("\n")}\n`,
+    compact: `${compactLines.join("\n")}\n`,
+  };
 }
 
-const content = buildTextReport();
-await writeFile(OUTPUT_PATH, content, "utf8");
-console.log(`Synced considered-movies.txt (${CANDIDATE_FILMS.length} total considered movies).`);
+const { detailed, compact } = buildReports();
+await Promise.all([
+  writeFile(OUTPUT_PATH, detailed, "utf8"),
+  writeFile(COMPACT_OUTPUT_PATH, compact, "utf8"),
+]);
+console.log(`Synced considered-movies.txt & movies-list.txt (${CANDIDATE_FILMS.length} total considered movies).`);

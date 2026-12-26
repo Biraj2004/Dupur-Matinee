@@ -15,8 +15,9 @@ coverage/
 *.local.json
 *.secrets.json
 
-# Scratch, generated search index, private working notes & OS artifacts
+# Scratch, generated search indexes, private working notes & OS artifacts
 considered-movies.txt
+movies-list.txt
 scratch/
 private/
 .DS_Store
