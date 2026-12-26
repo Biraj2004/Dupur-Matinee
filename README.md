@@ -56,7 +56,8 @@ Install once to get **one clean catalog row** (`Dupur Matinee`) on your home scr
 
 - **1-Year Encrypted Manifest URL:** Clicking **Install in Stremio** or copying the card URL uses a stateless HKDF-SHA-256 + AES-256-GCM token (`https://<your-worker-host>/dm1.<token>/manifest.json`) valid for **365 days** with explicit expiration date & time displayed on screen (`private, no-store` response headers, same-origin & rate-limit guards matching UnifiedMeta).
 - **Addon Branding & Cross-Origin Delivery:** Emits a `512×512` raster logo (`/icon-512.png`) and dark `1920×1080` backdrop (`/addon-background.png`) with `Access-Control-Allow-Origin: *` and `Cross-Origin-Resource-Policy: cross-origin` headers ([`_headers`](public/_headers)) for crisp display across Stremio, VidHub, and addon managers.
-- **70/30 Tiered Daily Shuffle:** At `00:00 IST`, the **`21`-card** home-screen page rotates deterministically using a 70/30 cadence (**`15` Hit / Golden Hit + `6` Detective, Satyajit Ray & Other** per `21`-card page) prioritizing verified **Headliners** (`Featured` or `>= 84.0` score) with anti-repeat protection against yesterday's top leads.
+- **70/30 Tiered Daily Shuffle:** At `00:00 IST`, the **`21`-card** home-screen page rotates deterministically using a 70/30 cadence (**`15` Hit / Golden Hit + `6` Detective, Satyajit Ray & Other** per `21`-card page) prioritizing verified **Headliners** (`Featured` or `>= 84.0` score) with anti-repeat protection against yesterday's top leads. Changes deploy live without requiring Stremio/Nuvio link reinstallation.
+- **SEO, AEO & Transparency FAQ:** Full `FAQPage`, `Dataset`, `WebSite`, and `WebApplication` JSON-LD structured data paired with a collapsible FAQ guide on `/`, dynamic `/sitemap.xml`, and machine-readable [`llms.txt`](public/llms.txt).
 
 ### Pre-Built Poster Service
 

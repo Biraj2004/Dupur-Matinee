@@ -10,7 +10,7 @@
 
 | Gate | Rule | Reason Codes on Fail |
 |---|---|---|
-| `G1` | Original Bengali (`bn`) West Bengal (`Tollywood-WB`) production | `non_bengali_language`, `non_wb_industry` |
+| `G1` | Original Bengali (`bn`) West Bengal (`Tollywood-WB`) production, plus explicitly approved Kolkata-linked Indo-Bangladesh co-productions (*Shikari*, *Nabab*, *Moner Manush*, *Badsha - the Don*, *Sultan: The Saviour*, *Aami Shudhu Cheyechhi Tomay*, *Romeo Vs Juliet*, *Aashiqui - True Love*) | `non_bengali_language`, `non_wb_industry` |
 | `G2` | Strict `>= 2000` non-Ray floor (`2002–2018` commercial, `>= 2000` Kakababu/Eken Babu beyond 2018; pre-2000 Ray only) | `pre_2000_non_ray_cutoff`, `pre_2002_cutoff`, `post_2018_cutoff`, `outside_ray_filmography` |
 | `G3` | Theatrical feature (`runtime >= 90 min`) | `non_theatrical_release`, `runtime_below_threshold` |
 | `G4` | Belongs to Commercial, Detective, or Satyajit Ray Masterworks track | `outside_track_scope` |

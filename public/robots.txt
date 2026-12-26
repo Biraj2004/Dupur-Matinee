@@ -4,4 +4,4 @@ Disallow: /poster/
 Disallow: /api/
 Disallow: /dm1.
 
-Sitemap: /sitemap.xml
+Sitemap: https://dupur-matinee.newkid.workers.dev/sitemap.xml

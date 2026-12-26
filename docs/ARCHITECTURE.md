@@ -24,12 +24,12 @@ Dupur Matinee is engineered with strict TypeScript, SOLID abstractions, and zero
 
 ## HTTP Endpoints
 
-- `GET /` — Single-catalog Stremio/Nuvio 1-year encrypted install card, 5-row curated showcase & searchable full archive (`132` films)
-- `GET /summary` — Forensic transparency ledger showing all `158` considered titles, gates, exclusions & today's `70/30` front-row order
+- `GET /` — Single-catalog Stremio/Nuvio 1-year encrypted install card, 5-row curated showcase, searchable full archive (`132` films), FAQ & `FAQPage`/`Dataset` JSON-LD
+- `GET /summary` — Forensic transparency ledger showing all `158` considered titles (`20` Featured, `26` exclusions), gates, scoring (`>= 65.0`) & today's `70/30` front-row order
 - `POST /api/install` — Same-origin + rate-limited minting of stateless HKDF-SHA-256 + AES-256-GCM `dm1.` 1-year manifest URLs
 - `GET /<token>/manifest.json` — Authenticated single-catalog Stremio/Nuvio addon manifest (`dupur.catalog` with genre filters, `private, no-store`)
 - `GET /<token>/catalog/movie/dupur.catalog(/:extra)?.json` — 70/30 daily-shuffled catalog (`genre`, `search`, `skip`)
 - `GET /<token>/meta/movie/:id.json` — Movie metadata details for canon titles
 - `GET /<token>/poster/:id` & HMAC-signed `GET /poster/:id?exp=...&sig=...` — Allowlisted, edge-cached PostersPlus proxy with TMDB fallback
-- `GET /icon-512.png` & `GET /addon-background.png` — Cross-origin enabled (`ACAO: *`, `CORP: cross-origin`) Stremio, VidHub & addon-manager branding
+- `GET /icon-512.png`, `GET /addon-background.png`, `GET /robots.txt`, `GET /sitemap.xml` & `GET /llms.txt` — Branding, SEO & AEO machine-readable endpoints
 - `GET /api/health`, `GET /api/summary`, `GET /api/collection` — Structured JSON endpoints

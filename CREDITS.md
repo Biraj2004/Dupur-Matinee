@@ -9,7 +9,7 @@
 - **The Movie Database (TMDB):** Canonical movie IDs, release dates, runtimes, credits, and native poster fallback (`image.tmdb.org`). This project uses TMDB data and is not endorsed or certified by TMDB.
 - **IMDb & Letterboxd (via MDBList metadata snapshots):** Public vote counts, ratings, and member watch metrics used for normalized audience traction scoring.
 - **Wikipedia:** Annual Bengali film lists (`2000–2026`) and documented theatrical box-office verdicts.
-- **Official Bengali Music Label Archives:** SVF Music, Surinder Films, Eskay Movies, Grassroot Entertainment, Windows Production, Dev Entertainment Ventures, and Saregama Bengali.
+- **Official Bengali Music Label Archives:** SVF Music, Surinder Films, Eskay Movies, Grassroot Entertainment, Windows Production, Dev Entertainment Ventures, Jaaz Multimedia, and Saregama Bengali.
 
 ## Upstream & Companion Projects
 
