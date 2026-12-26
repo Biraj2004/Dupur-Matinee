@@ -2,7 +2,7 @@ import type { EvaluatedFilm, ShuffledRowSnapshot } from "../domain/types.ts";
 import { isHitOrGoldenTier, IstDailyAntiRepeatShuffler, type IShuffleStrategy } from "./shuffler.ts";
 
 export const SINGLE_CATALOG_ID = "dupur.catalog";
-export const SINGLE_CATALOG_NAME = "Dupur Matinee";
+export const SINGLE_CATALOG_NAME = "Dupur Bengali";
 
 export interface WebsiteShowcaseRowSpec {
   readonly id: string;

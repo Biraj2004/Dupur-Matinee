@@ -272,6 +272,7 @@ test("Worker enforces UnifiedMeta token security, 1-year minting, signed posters
   assert.equal(manifest.background, "https://dupur.example/addon-background.png");
   assert.equal(manifest.catalogs.length, 1);
   assert.equal(manifest.catalogs[0].id, SINGLE_CATALOG_ID);
+  assert.equal(manifest.catalogs[0].name, "Dupur Bengali");
 
   const catRes = await handleWorkerRequest(
     new Request(`https://dupur.example/${token}/catalog/movie/dupur.catalog.json`),
