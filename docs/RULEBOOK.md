@@ -1,6 +1,6 @@
 # Dupur Matinee Rulebook (`v2.3.0`)
 
-## 1. Archive Tracks (`119` Considered -> `92` Included)
+## 1. Archive Tracks (`122` Considered -> `95` Included)
 
 1. **Peak Commercial Tollywood (`2002–2018`):** West Bengal (`bn`) commercial masala & mainstream crossovers from *Sathi* (2002) through 2018 (`Foundation 2002–2006`, `Golden Peak 2007–2013`, `Late Wave 2014–2018`).
 2. **Bengali Detective & Mystery (`>= 2000`, Satyajit Ray Feluda + Kakababu & Eken Babu Series):** Theatrical Bengali sleuth cinema strictly from `>= 2000` (Byomkesh Bakshi, Shabor, Sonada, post-2000 Feluda, all `>= 2000` Kakababu entries extending selectively beyond 2018 through *Vijaynagar'er Hirey* 2026, and all `4` Eken Babu films 2022–2026), plus Satyajit Ray's pre-2000 Feluda classics (`1974`, `1979`). Nothing non-Satyajit Ray before `2000` is eligible.

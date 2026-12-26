@@ -3,8 +3,8 @@
 > Rule-based Bengali cinema archive, 5-row web showcase, and single-catalog daily-shuffled Stremio & Nuvio addon.
 
 ## Key Surfaces
-- `/` — Single-catalog 1-year tokenized (`dm1.`) Stremio & Nuvio install card, 5-row showcase (`Today's Home-Screen Mix`, `Golden Masala Peak`, `Bengali Detective & Mystery`, `Satyajit Ray Classics Top 5`, `Foundation & Late Commercial Wave`), and complete searchable archive (`92` films).
-- `/summary` — Full public transparency ledger showing all `119` considered titles, gates (`G1–G5` with strict `>= 2000` non-Ray cutoff), 100-point `Dupur Score` (`>= 70.0` floor + selective post-2018 Kakababu & Eken Babu detective entries), deterministic Top-5 Ray cap, excluded log (`27`), and today's opening Stremio home-row cards (`70%` Hit/Golden + `30%` Others).
+- `/` — Single-catalog 1-year tokenized (`dm1.`) Stremio & Nuvio install card, 5-row showcase (`Today's Home-Screen Mix`, `Golden Masala Peak`, `Bengali Detective & Mystery`, `Satyajit Ray Classics Top 5`, `Foundation & Late Commercial Wave`), and complete searchable archive (`95` films).
+- `/summary` — Full public transparency ledger showing all `122` considered titles, gates (`G1–G5` with strict `>= 2000` non-Ray cutoff), 100-point `Dupur Score` (`>= 70.0` floor + selective post-2018 Kakababu & Eken Babu detective entries), deterministic Top-5 Ray cap, excluded log (`27`), and today's opening Stremio home-row cards (`70%` Hit/Golden + `30%` Others).
 - `/<token>/manifest.json` — Authenticated single-catalog Stremio & Nuvio addon manifest (`dupur.catalog`, 1-year `dm1.` HKDF+AES-256-GCM token) with genre filtering, search, and pagination.
 - `/api/install`, `/api/summary` & `/api/collection` — Same-origin 1-year token minting & JSON endpoints backed dynamically by `RulebookEngine`.
 

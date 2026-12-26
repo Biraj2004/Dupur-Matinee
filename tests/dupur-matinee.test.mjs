@@ -22,9 +22,9 @@ test("RulebookEngine v2.3 enforces >= 2000 non-Ray cutoff while allowing Satyaji
   const out = engine.evaluate(CANDIDATE_FILMS);
 
   assert.equal(out.rulebook.version, "2.3.0");
-  assert.equal(out.totalCandidatesEvaluated, 119);
-  assert.equal(out.allConsidered.length, 119);
-  assert.equal(out.includedFilms.length, 92);
+  assert.equal(out.totalCandidatesEvaluated, 122);
+  assert.equal(out.allConsidered.length, 122);
+  assert.equal(out.includedFilms.length, 95);
   assert.equal(out.excludedFilms.length, 27);
 
   // Strictly no non-Satyajit Ray film before 2000 may enter the included canon
@@ -47,6 +47,11 @@ test("RulebookEngine v2.3 enforces >= 2000 non-Ray cutoff while allowing Satyaji
   assert.equal(detectiveIncluded.length, 24);
   assert.equal(kakababuIncluded.length, 5);
   assert.equal(ekenIncluded.length, 4);
+
+  const includedByTitle = new Map(out.includedFilms.map((f) => [f.candidate.title, f]));
+  assert.equal(includedByTitle.get("Parineeta")?.segment, "late");
+  assert.equal(includedByTitle.get("Gotro")?.segment, "late");
+  assert.equal(includedByTitle.get("Shontaan")?.segment, "late");
 
   const excludedByTitle = new Map(out.excludedFilms.map((e) => [e.candidate.title, e]));
   assert.equal(excludedByTitle.get("Sabuj Dwiper Raja")?.reasonCode, "pre_2000_non_ray_cutoff");
@@ -234,6 +239,8 @@ test("Worker enforces UnifiedMeta token security, 1-year minting, signed posters
   const manifest = await manifestRes.json();
   assert.equal(manifest.id, "com.dupurmatinee.tollywood");
   assert.equal(manifest.version, "2.3.0");
+  assert.equal(manifest.logo, "https://dupur.example/icon-512.png");
+  assert.equal(manifest.background, "https://dupur.example/addon-background.png");
   assert.equal(manifest.catalogs.length, 1);
   assert.equal(manifest.catalogs[0].id, SINGLE_CATALOG_ID);
 
@@ -282,19 +289,19 @@ test("Worker enforces UnifiedMeta token security, 1-year minting, signed posters
   const colRes = await handleWorkerRequest(new Request("https://dupur.example/api/collection"), testEnv);
   assert.equal(colRes.status, 200);
   const colJson = await colRes.json();
-  assert.equal(colJson.totalIncluded, 92);
+  assert.equal(colJson.totalIncluded, 95);
   assert.match(colJson.films[0].posterUrl, /^\/poster\/.+\?exp=\d+&sig=[A-Za-z0-9_-]+$/);
 
   const sumRes = await handleWorkerRequest(new Request("https://dupur.example/api/summary"), testEnv);
   assert.equal(sumRes.status, 200);
   const sumJson = await sumRes.json();
-  assert.equal(sumJson.totalCandidatesEvaluated, 119);
-  assert.equal(sumJson.includedCount, 92);
+  assert.equal(sumJson.totalCandidatesEvaluated, 122);
+  assert.equal(sumJson.includedCount, 95);
   assert.equal(sumJson.excludedCount, 27);
-  assert.equal(sumJson.allConsidered.length, 119);
+  assert.equal(sumJson.allConsidered.length, 122);
   assert.equal(sumJson.homeRowSnapshot.hitGoldenPercent, 70);
   assert.equal(sumJson.homeRowSnapshot.otherPercent, 30);
-  assert.ok(sumJson.verificationSummary.includes("119 Considered -> 92 Included"));
+  assert.ok(sumJson.verificationSummary.includes("122 Considered -> 95 Included"));
 
   const headRes = await handleWorkerRequest(new Request("https://dupur.example/api/health", { method: "HEAD" }), testEnv);
   assert.equal(headRes.status, 200);

@@ -37,6 +37,12 @@ export const COMPLETE_DETECTIVE_FRANCHISES: ReadonlySet<string> = new Set([
   "Eken Babu",
 ]);
 
+export const SELECTIVE_POST_2018_COMMERCIAL_IMDBS: ReadonlySet<string> = new Set([
+  "tt10592082", // Parineeta (2019)
+  "tt10541028", // Gotro (2019)
+  "tt34386263", // Shontaan (2024)
+]);
+
 export class ReleaseWindowGate implements IEligibilityGate {
   readonly id = "G2";
   readonly name = "Track Era Window";
@@ -99,7 +105,12 @@ export class ReleaseWindowGate implements IEligibilityGate {
       };
     }
 
-    const passed = candidate.year >= config.startYear && candidate.year <= config.endYear;
+    const isExtendedCommercial = Boolean(
+      candidate.imdbId &&
+        SELECTIVE_POST_2018_COMMERCIAL_IMDBS.has(candidate.imdbId) &&
+        candidate.year >= nonRayFloor,
+    );
+    const passed = (candidate.year >= config.startYear && candidate.year <= config.endYear) || isExtendedCommercial;
     const reasonCode = passed
       ? "pass"
       : candidate.year < config.startYear
@@ -112,7 +123,9 @@ export class ReleaseWindowGate implements IEligibilityGate {
       stage: this.stage,
       reasonCode,
       detail: passed
-        ? `Released ${candidate.releaseDate} inside ${config.startYear}-${config.endYear}`
+        ? isExtendedCommercial
+          ? `Released ${candidate.releaseDate} in curated Bengali commercial wave`
+          : `Released ${candidate.releaseDate} inside ${config.startYear}-${config.endYear}`
         : `Year ${candidate.year} falls outside ${config.startYear}-${config.endYear} cutoff`,
     };
   }

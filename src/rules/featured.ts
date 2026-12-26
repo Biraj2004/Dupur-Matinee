@@ -12,11 +12,10 @@ export interface IFeaturedSelector {
   ): readonly EvaluatedFilm[];
 }
 
-export function classifySegment(candidate: CandidateFilm, startYear: number, endYear: number): CatalogSegment {
+export function classifySegment(candidate: CandidateFilm, startYear: number, _endYear: number): CatalogSegment {
   if (candidate.track === "ray-classics") return "ray-classics";
   if (candidate.track === "detective") return "detective";
-  if (candidate.year < startYear || candidate.year > endYear) return "golden";
-  if (candidate.year <= 2006) return "foundation";
+  if (candidate.year < startYear || candidate.year <= 2006) return "foundation";
   if (candidate.year <= 2013) return "golden";
   return "late";
 }

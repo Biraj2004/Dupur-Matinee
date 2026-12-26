@@ -6065,5 +6065,159 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "culturalMilestone": true,
       "milestoneNote": "Chandrasish Ray's 2026 Kakababu theatrical chapter"
     }
+  },
+  {
+    "slug": "parineeta-2019",
+    "title": "Parineeta",
+    "bengaliTitle": "পরিণীতা",
+    "track": "commercial",
+    "year": 2019,
+    "releaseDate": "2019-09-06",
+    "runtimeMinutes": 115,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "commercial-crossover",
+    "tmdbId": 628595,
+    "imdbId": "tt10592082",
+    "posterPath": "/fy2FvHSmJEjycOqTmAsWlkXw1WT.jpg",
+    "backdropPath": "/601lG0zdVEwOSOBvaoaKwdPec0e.jpg",
+    "tmdbVoteAverage": 6.7,
+    "tmdbVoteCount": 5,
+    "tmdbPopularity": 1.3197,
+    "genres": [
+      "Romance",
+      "Thriller"
+    ],
+    "director": "Raj Chakraborty",
+    "leadCast": [
+      "Subhashree Ganguly",
+      "Ritwick Chakraborty",
+      "Gaurav Chakrabarty",
+      "Adrit Roy"
+    ],
+    "overview": "Young schoolgirl Mehul nurtures a silent crush on her neighborhood tutor Babai-da, only for an unforeseen tragedy to push her toward grief, grit, and retribution.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Letterboxd",
+      "Raj Chakraborty Productions"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Hit",
+      "youtubeOfficialViews": 22000000,
+      "soundtrackLabel": "Raj Chakraborty Productions",
+      "imdbRating": 7.4,
+      "imdbVotes": 1968,
+      "letterboxdWatches": 919,
+      "letterboxdRating": 3.3,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "Filmfare East & WBFJA Best Actress acclaim with breakout soundtrack"
+    }
+  },
+  {
+    "slug": "gotro-2019",
+    "title": "Gotro",
+    "bengaliTitle": "গোত্র",
+    "track": "commercial",
+    "year": 2019,
+    "releaseDate": "2019-08-23",
+    "runtimeMinutes": 141,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "commercial-crossover",
+    "tmdbId": 626939,
+    "imdbId": "tt10541028",
+    "posterPath": "/syObU9FOLGTK15q7nEddFVBkwtP.jpg",
+    "backdropPath": "/wVQt4A4ivat2pnHR8qD62hHDmjk.jpg",
+    "tmdbVoteAverage": 5.2,
+    "tmdbVoteCount": 4,
+    "tmdbPopularity": 0.6434,
+    "genres": [
+      "Drama",
+      "Comedy",
+      "Family"
+    ],
+    "director": "Shiboprosad Mukherjee & Nandita Roy",
+    "leadCast": [
+      "Anashua Majumdar",
+      "Nigel Akkara",
+      "Saheb Chatterjee",
+      "Manali Dey"
+    ],
+    "overview": "An elderly widow forms an unexpected bond with an ex-convict hired as her caretaker, unfolding into a warm story of faith, family, and communal harmony.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Letterboxd",
+      "Windows Production"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Super Hit",
+      "youtubeOfficialViews": 24000000,
+      "soundtrackLabel": "Windows Production",
+      "imdbRating": 7.5,
+      "imdbVotes": 1568,
+      "letterboxdWatches": 307,
+      "letterboxdRating": 3.3,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "Windows Production multiplex blockbuster powered by chartbuster Rongoboti"
+    }
+  },
+  {
+    "slug": "shontaan-2024",
+    "title": "Shontaan",
+    "bengaliTitle": "সন্তান",
+    "track": "commercial",
+    "year": 2024,
+    "releaseDate": "2024-12-20",
+    "runtimeMinutes": 140,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "mainstream-masala",
+    "tmdbId": 1112559,
+    "imdbId": "tt34386263",
+    "posterPath": "/bKEDDqptttFccpaPZPfOSIl0UFl.jpg",
+    "backdropPath": "/4H9Ta9aGU7zuudd1FOCBjjMmYjA.jpg",
+    "tmdbVoteAverage": 4.0,
+    "tmdbVoteCount": 1,
+    "tmdbPopularity": 1.1169,
+    "genres": [
+      "Family",
+      "Drama"
+    ],
+    "director": "Raj Chakraborty",
+    "leadCast": [
+      "Mithun Chakraborty",
+      "Subhashree Ganguly",
+      "Anashua Majumdar",
+      "Ritwick Chakraborty"
+    ],
+    "overview": "When a devoted father is neglected by the successful son he raised and denied help for his ailing wife, he takes his own son to court in an emotional battle over filial duty.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Letterboxd",
+      "SVF Music"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Super Hit",
+      "youtubeOfficialViews": 6500000,
+      "soundtrackLabel": "SVF Music",
+      "imdbRating": 7.2,
+      "imdbVotes": 676,
+      "letterboxdWatches": 213,
+      "letterboxdRating": 3.2,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "100-day theatrical Super Hit starring Mithun Chakraborty & Ritwick Chakraborty"
+    }
   }
 ];
