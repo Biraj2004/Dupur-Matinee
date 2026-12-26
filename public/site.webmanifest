@@ -1,0 +1,21 @@
+{
+  "name": "Dupur Matinee",
+  "short_name": "Dupur Matinee",
+  "description": "Rule-based peak commercial Bengali cinema archive and daily-shuffled Stremio & Nuvio addon (2002-2018).",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF7F0",
+  "theme_color": "#B8432E",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

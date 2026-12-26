@@ -1,0 +1,22 @@
+# Dependencies & build output
+node_modules/
+dist/
+coverage/
+
+# Cloudflare & Wrangler local state
+.wrangler/
+.cloudflare/
+
+# Local secrets & environment files (never commit)
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
+*.local.json
+*.secrets.json
+
+# Scratch, private working notes & OS artifacts
+scratch/
+private/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,13 @@
+# Copy to .dev.vars for local Cloudflare Worker development (`npm run dev`).
+# Never commit .dev.vars or real API keys.
+
+TMDB_API_KEY=replace-with-your-tmdb-api-key
+MDBLIST_API_KEY=replace-with-your-mdblist-api-key
+
+# 64-character lowercase hex secret (256-bit) used with HKDF-SHA-256 + AES-256-GCM
+# to seal 1-year `dm1.` install URLs and sign web poster URLs.
+# Generate locally with: node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+PUBLIC_SETUP_KEY=replace-with-64-hex-characters
+
+# Optional 43-128 char static operator token (verified timing-safely with SHA-256)
+# INSTALL_TOKEN=replace-with-optional-static-token

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /poster/
+Disallow: /api/
+Disallow: /dm1.
+
+Sitemap: /sitemap.xml
