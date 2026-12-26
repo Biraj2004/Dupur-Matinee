@@ -120,7 +120,7 @@ export class CatalogRegistry {
         });
 
     const skip = Math.max(0, options?.skip ?? 0);
-    const limit = Math.min(120, Math.max(1, options?.limit ?? 30));
+    const limit = Math.min(120, Math.max(1, options?.limit ?? 21));
     return {
       items: ordered.slice(skip, skip + limit),
       total: ordered.length,
@@ -128,7 +128,7 @@ export class CatalogRegistry {
   }
 
   buildHomeRowSnapshot(films: readonly EvaluatedFilm[], istDate: string): ShuffledRowSnapshot {
-    const pageLimit = 30;
+    const pageLimit = 21;
     const { items, total } = this.getCatalogItems(films, SINGLE_CATALOG_ID, istDate, { limit: pageLimit });
     const headlinerPoolSize = films.filter((f) => f.headliner).length;
     const hitGoldenCountInPage = items.filter(isHitOrGoldenTier).length;

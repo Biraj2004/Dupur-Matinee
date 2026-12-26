@@ -90,7 +90,7 @@ export class ArchiveService {
       genre: options?.genre,
       search: options?.search,
       skip: options?.skip,
-      limit: 30,
+      limit: 21,
     });
     return {
       found: true,
@@ -199,7 +199,7 @@ export class ArchiveService {
     const filmBySlug = new Map(serializedFilms.map((f) => [f.slug, f]));
     const showcaseRows = WEBSITE_SHOWCASE_ROWS.map((spec) => {
       if (spec.id === "front-row") {
-        const frontRowItems = dailyOrder.slice(0, 20);
+        const frontRowItems = dailyOrder.slice(0, 21);
         return {
           id: spec.id,
           title: spec.title,

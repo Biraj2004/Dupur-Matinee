@@ -97,12 +97,14 @@ test("IstDailyAntiRepeatShuffler produces exact 70% Hit/Golden and 30% Other hom
   );
   assert.equal(day1A.length, day2.length);
 
-  // Page 1 (30 home cards): exact 21 Hit/Golden (70%) + 9 Other (30%)
-  const page1 = day1A.slice(0, 30);
-  const hitCount = page1.filter(isHitOrGoldenTier).length;
-  const otherCount = page1.length - hitCount;
-  assert.equal(hitCount, 21);
-  assert.equal(otherCount, 9);
+  // Page 1 (21 home cards): closest 70/30 integer split (15 Hit/Golden + 6 Other), and 30-card cycle = exact 21 + 9
+  const page1 = day1A.slice(0, 21);
+  assert.equal(page1.filter(isHitOrGoldenTier).length, 15);
+  assert.equal(page1.length - page1.filter(isHitOrGoldenTier).length, 6);
+
+  const cycle30 = day1A.slice(0, 30);
+  assert.equal(cycle30.filter(isHitOrGoldenTier).length, 21);
+  assert.equal(cycle30.length - cycle30.filter(isHitOrGoldenTier).length, 9);
 
   for (const lead of day1A.slice(0, 12)) {
     assert.ok(lead.headliner, `Expected headliner in opening cards, got ${lead.candidate.title}`);
@@ -251,7 +253,7 @@ test("Worker enforces UnifiedMeta token security, 1-year minting, signed posters
   assert.equal(catRes.status, 200);
   assert.equal(catRes.headers.get("cache-control"), "private, no-store");
   const catJson = await catRes.json();
-  assert.equal(catJson.metas.length, 30);
+  assert.equal(catJson.metas.length, 21);
   assert.ok(catJson.metas[0].poster.startsWith(`https://dupur.example/${token}/poster/`));
   assert.ok(!JSON.stringify(catJson).includes("tmdb_key"));
 
@@ -299,8 +301,9 @@ test("Worker enforces UnifiedMeta token security, 1-year minting, signed posters
   assert.equal(sumJson.includedCount, 95);
   assert.equal(sumJson.excludedCount, 27);
   assert.equal(sumJson.allConsidered.length, 122);
-  assert.equal(sumJson.homeRowSnapshot.hitGoldenPercent, 70);
-  assert.equal(sumJson.homeRowSnapshot.otherPercent, 30);
+  assert.equal(sumJson.homeRowSnapshot.pageSizeAnalyzed, 21);
+  assert.equal(sumJson.homeRowSnapshot.hitGoldenCountInPage, 15);
+  assert.equal(sumJson.homeRowSnapshot.otherCountInPage, 6);
   assert.ok(sumJson.verificationSummary.includes("122 Considered -> 95 Included"));
 
   const headRes = await handleWorkerRequest(new Request("https://dupur.example/api/health", { method: "HEAD" }), testEnv);
