@@ -198,12 +198,17 @@ export async function handleWorkerRequest(
     if (request.method !== "GET" && request.method !== "HEAD") {
       return finishHead(apiJson({ error: "method_not_allowed" }, 405, { allow: "GET, HEAD" }), request.method);
     }
+    const rawSetupKey = env.PUBLIC_SETUP_KEY?.trim();
+    const setupStatus = securityKeys ? "ready" : rawSetupKey ? "invalid_format" : "missing";
+    const posterKeysReady = Boolean(env.TMDB_API_KEY?.trim() && env.MDBLIST_API_KEY?.trim());
     const report = archiveService.getDailyRunReport();
     return finishHead(
       apiJson(
         {
           ok: true,
           setupReady: Boolean(securityKeys),
+          setupStatus,
+          posterKeysReady,
           service: "dupur-matinee",
           version: report.rulebook.version,
           istDate: report.istDate,
