@@ -36,11 +36,9 @@ function buildReports() {
     "Segment Breakdown (Included Canon):",
   ];
 
-  const compactLines = [
-    `Dupur Matinee (v${evaluation.rulebook.version}) — ${evaluation.totalCandidatesEvaluated} Considered | ${evaluation.includedFilms.length} Included | ${featuredCount} Featured | ${evaluation.excludedFilms.length} Excluded`,
-    `Generated: ${generatedAt}`,
-    "",
-  ];
+  const compactLines = [...evaluation.includedFilms]
+    .sort((a, b) => a.candidate.year - b.candidate.year || a.candidate.title.localeCompare(b.candidate.title))
+    .map((f) => `${f.candidate.title} (${f.candidate.year})`);
 
   for (const seg of evaluation.segmentBalances) {
     lines.push(
@@ -67,16 +65,6 @@ function buildReports() {
 
     const segmentText = inc ? inc.segmentLabel : `${c.track} (${c.scope})`;
     const mixBucket = inc ? (isHitOrGoldenTier(inc) ? "70% Hit/Golden" : "30% Other") : "Excluded";
-
-    const compactScore = inc
-      ? inc.totalScore.toFixed(1)
-      : exc?.partialScore !== null && exc?.partialScore !== undefined
-        ? exc.partialScore.toFixed(1)
-        : "gate-drop";
-    const compactSegment = inc ? inc.segmentLabel : exc?.reasonCode ?? c.track;
-    compactLines.push(
-      `${num}. ${c.title} (${c.year})${c.bengaliTitle ? ` [${c.bengaliTitle}]` : ""} — ${disposition} | ${compactScore} | ${compactSegment} | ${c.director} | ${c.imdbId ?? "none"}`,
-    );
 
     lines.push(`[#${num}] ${c.title} (${c.year})${c.bengaliTitle ? ` | ${c.bengaliTitle}` : ""} | ${disposition} | ${scoreText}`);
     lines.push(
