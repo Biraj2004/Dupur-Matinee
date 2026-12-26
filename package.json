@@ -23,7 +23,8 @@
     "lint": "vp lint src tests",
     "typecheck": "cf workers types && tsc --noEmit && tsc --project tsconfig.browser.json",
     "test": "node --test --test-isolation=none tests/*.test.mjs",
-    "deploy:dry-run": "cf deploy --dry-run"
+    "deploy:dry-run": "cf deploy --dry-run",
+    "deploy": "cf deploy"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "2.0.0-rc.0",

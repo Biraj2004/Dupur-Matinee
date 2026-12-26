@@ -17,7 +17,6 @@ export default defineConfig(({ mode }) => ({
       // in Cloudflare Dashboard -> Settings -> Variables & Secrets (`keepSecrets: true`).
       ...(mode === "development" && {
         PUBLIC_SETUP_KEY: bindings.secret(),
-        INSTALL_TOKEN: bindings.secret(),
         TMDB_API_KEY: bindings.secret(),
         MDBLIST_API_KEY: bindings.secret(),
       }),

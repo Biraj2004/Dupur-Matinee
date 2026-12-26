@@ -81,10 +81,20 @@ To build and verify Cloudflare Workers packaging:
 
 ```powershell
 npm run build
-npx cf deploy --dry-run
+npm run deploy:dry-run
 ```
 
-For production on **Cloudflare Workers Free (`$0`)**, configure `PUBLIC_SETUP_KEY`, `TMDB_API_KEY`, and `MDBLIST_API_KEY` under **Settings → Variables and Secrets** and deploy with `npx cf deploy`.
+For production on **Cloudflare Workers Free (`$0`)**:
+
+1. Generate a 64-character hex signing secret (`PUBLIC_SETUP_KEY`):
+   ```powershell
+   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+   ```
+2. Either sign in via CLI (`npx cf auth login`) and deploy with secrets (`npx cf deploy --secrets-file .dev.vars`), **or** connect the GitHub repository in **Cloudflare Workers & Pages** (Build command: `npm run build`, Deploy command: `npx cf deploy`) and add these **Secrets** under **Settings → Variables and Secrets**:
+   - `PUBLIC_SETUP_KEY` *(required)* — 64-hex HKDF/AES-GCM key for 1-year `dm1.` install URLs & HMAC web posters
+   - `TMDB_API_KEY` *(required for PostersPlus)* — TMDB v3 API key
+   - `MDBLIST_API_KEY` *(required for PostersPlus)* — MDBList API key
+   - `INSTALL_TOKEN` *(optional)* — 43–128 char static operator token (`[A-Za-z0-9_-]`)
 
 ---
 
