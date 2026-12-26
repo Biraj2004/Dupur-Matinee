@@ -29,7 +29,7 @@
     text-rendering: optimizeLegibility;
     scrollbar-gutter: stable;
     scroll-padding-top: 3.85rem;
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
   }
 
   body {
@@ -46,6 +46,8 @@
   [role="button"]:not([aria-disabled="true"]),
   summary {
     cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
   }
 
   button:disabled,

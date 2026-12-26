@@ -314,12 +314,22 @@ test("Worker enforces UnifiedMeta token security, 1-year minting, signed posters
   );
   assert.equal(badTokenRes.status, 404);
 
-  // /api/collection emits HMAC-signed web poster URLs
+  // /api/collection emits all 132 films with unique dailyRank 1..132, HMAC poster URLs, and 304 ETag
   const colRes = await handleWorkerRequest(new Request("https://dupur.example/api/collection"), testEnv);
   assert.equal(colRes.status, 200);
   const colJson = await colRes.json();
   assert.equal(colJson.totalIncluded, 132);
+  assert.equal(colJson.films.length, 132);
+  assert.equal(new Set(colJson.films.map((f) => f.dailyRank)).size, 132);
   assert.match(colJson.films[0].posterUrl, /^\/poster\/.+\?exp=\d+&sig=[A-Za-z0-9_-]+$/);
+
+  const colEtag = colRes.headers.get("etag");
+  assert.ok(colEtag);
+  const col304Res = await handleWorkerRequest(
+    new Request("https://dupur.example/api/collection", { headers: { "if-none-match": colEtag } }),
+    testEnv,
+  );
+  assert.equal(col304Res.status, 304);
 
   const sumRes = await handleWorkerRequest(new Request("https://dupur.example/api/summary"), testEnv);
   assert.equal(sumRes.status, 200);
@@ -333,6 +343,14 @@ test("Worker enforces UnifiedMeta token security, 1-year minting, signed posters
   assert.equal(sumJson.homeRowSnapshot.hitGoldenCountInPage, 15);
   assert.equal(sumJson.homeRowSnapshot.otherCountInPage, 6);
   assert.ok(sumJson.verificationSummary.includes("158 Considered -> 132 Included"));
+
+  const sumEtag = sumRes.headers.get("etag");
+  assert.ok(sumEtag);
+  const sum304Res = await handleWorkerRequest(
+    new Request("https://dupur.example/api/summary", { headers: { "if-none-match": sumEtag } }),
+    testEnv,
+  );
+  assert.equal(sum304Res.status, 304);
 
   const headRes = await handleWorkerRequest(new Request("https://dupur.example/api/health", { method: "HEAD" }), testEnv);
   assert.equal(headRes.status, 200);

@@ -141,11 +141,13 @@ export class ArchiveService {
       this.evaluation.includedFilms,
       SINGLE_CATALOG_ID,
       istDate,
-      { limit: 120 },
+      { limit: Math.max(21, this.evaluation.includedFilms.length) },
     ).items;
 
     const dailyRankMap = new Map(dailyOrder.map((film, idx) => [film.candidate.slug, idx + 1]));
     const nowMs = now.getTime();
+    // Bucket HMAC signing to 6-hour windows so browser poster cache hits cleanly across reloads.
+    const posterWindowMs = Math.floor(nowMs / 21_600_000) * 21_600_000;
     const posterHmacKey = options?.posterHmacKey;
 
     const serializedFilms = await Promise.all(
@@ -156,7 +158,7 @@ export class ArchiveService {
           : null;
         let posterUrl = tmdbFallbackUrl ?? `/poster/${encodeURIComponent(id)}`;
         if (posterHmacKey) {
-          const { exp, sig } = await signPosterId(posterHmacKey, id, nowMs);
+          const { exp, sig } = await signPosterId(posterHmacKey, id, posterWindowMs);
           posterUrl = `/poster/${encodeURIComponent(id)}?exp=${exp}&sig=${encodeURIComponent(sig)}`;
         }
         return {
@@ -217,7 +219,7 @@ export class ArchiveService {
         title: spec.title,
         subtitle: spec.subtitle,
         totalCount: matched.length,
-        items: ordered.map((f) => filmBySlug.get(f.candidate.slug)).filter(Boolean),
+        items: ordered.slice(0, 21).map((f) => filmBySlug.get(f.candidate.slug)).filter(Boolean),
       };
     });
 

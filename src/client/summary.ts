@@ -231,7 +231,15 @@ async function init(): Promise<void> {
   bannerEl.textContent = report.verificationSummary;
 }
 
+let consideredTimer: number | null = null;
+let scorecardTimer: number | null = null;
 consideredDispositionSelect.addEventListener("change", renderConsideredTable);
-consideredSearchInput.addEventListener("input", renderConsideredTable);
-scorecardFilter.addEventListener("input", () => renderScorecard(masterFilms));
+consideredSearchInput.addEventListener("input", () => {
+  if (consideredTimer !== null) window.clearTimeout(consideredTimer);
+  consideredTimer = window.setTimeout(renderConsideredTable, 140);
+});
+scorecardFilter.addEventListener("input", () => {
+  if (scorecardTimer !== null) window.clearTimeout(scorecardTimer);
+  scorecardTimer = window.setTimeout(() => renderScorecard(masterFilms), 140);
+});
 void init();

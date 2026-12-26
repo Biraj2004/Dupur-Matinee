@@ -74,6 +74,11 @@ const segmentFilterBtns = Array.from(document.querySelectorAll<HTMLButtonElement
 const searchInput = document.getElementById("collection-search") as HTMLInputElement;
 const sortSelect = document.getElementById("collection-sort") as HTMLSelectElement;
 const movieGridEl = document.getElementById("movie-grid") as HTMLDivElement;
+const collectionPaginationEl = document.getElementById("collection-pagination") as HTMLDivElement | null;
+
+const INSTALL_STORAGE_KEY = "dupur_install_token_v1";
+const COLLECTION_SESSION_KEY = "dupur_collection_v230";
+const ARCHIVE_PAGE_STEP = 24;
 
 const modalBackdropEl = document.getElementById("audit-modal-backdrop") as HTMLDivElement;
 const modalPanelEl = document.getElementById("audit-modal-panel") as HTMLDivElement;
@@ -87,31 +92,42 @@ const headerEl = document.getElementById("site-header") as HTMLElement | null;
 const mobileNavLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-mobile-nav-link]"));
 
 let activeSegmentFilter = "all";
+let visibleArchiveLimit = ARCHIVE_PAGE_STEP;
 let allFilms: readonly FilmItem[] = [];
 let lockedScrollY: number | null = null;
 let activeScrollRaf: number | null = null;
+let searchDebounceTimer: number | null = null;
 
-function smoothScrollToY(targetY: number, durationMs = 320): void {
+function cancelActiveScroll(): void {
   if (activeScrollRaf !== null) {
     window.cancelAnimationFrame(activeScrollRaf);
     activeScrollRaf = null;
   }
+}
+
+function easeInOutCubic(t: number): number {
+  return t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+}
+
+function smoothScrollToY(targetY: number, durationMs?: number): void {
+  cancelActiveScroll();
   const clampedTarget = Math.max(0, Math.round(targetY));
-  if (durationMs <= 0 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    window.scrollTo({ top: clampedTarget, left: 0, behavior: "instant" });
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    window.scrollTo(0, clampedTarget);
     return;
   }
   const startY = window.scrollY;
   const delta = clampedTarget - startY;
   if (Math.abs(delta) < 2) {
-    window.scrollTo({ top: clampedTarget, left: 0, behavior: "instant" });
+    window.scrollTo(0, clampedTarget);
     return;
   }
+  const duration = durationMs ?? Math.round(Math.min(820, Math.max(460, Math.abs(delta) * 0.28)));
   const startTime = performance.now();
   const step = (now: number) => {
-    const progress = Math.min(1, (now - startTime) / durationMs);
-    const eased = 1 - (1 - progress) ** 3;
-    window.scrollTo({ top: Math.round(startY + delta * eased), left: 0, behavior: "instant" });
+    const progress = Math.min(1, (now - startTime) / duration);
+    const eased = easeInOutCubic(progress);
+    window.scrollTo(0, Math.round(startY + delta * eased));
     if (progress < 1) {
       activeScrollRaf = window.requestAnimationFrame(step);
     } else {
@@ -370,7 +386,13 @@ function renderCollection(): void {
   });
 
   movieGridEl.replaceChildren();
-  collectionCountEl.textContent = String(filtered.length);
+  collectionPaginationEl?.replaceChildren();
+
+  const sliceEnd = Math.min(filtered.length, visibleArchiveLimit);
+  const shownFilms = filtered.slice(0, sliceEnd);
+  collectionCountEl.textContent = filtered.length === shownFilms.length
+    ? String(filtered.length)
+    : `${shownFilms.length} of ${filtered.length}`;
 
   if (filtered.length === 0) {
     const empty = document.createElement("p");
@@ -380,13 +402,88 @@ function renderCollection(): void {
     return;
   }
 
-  for (const film of filtered) {
+  for (const film of shownFilms) {
     movieGridEl.appendChild(buildPosterCard(film, false));
+  }
+
+  if (collectionPaginationEl && filtered.length > shownFilms.length) {
+    const remaining = filtered.length - shownFilms.length;
+    const moreBtn = document.createElement("button");
+    moreBtn.type = "button";
+    moreBtn.className = "btn-tactile btn-secondary focus-ring min-h-10 rounded-full px-5 py-2 text-xs font-semibold";
+    moreBtn.textContent = `Show ${Math.min(ARCHIVE_PAGE_STEP, remaining)} More (${remaining} left)`;
+    moreBtn.addEventListener("click", () => {
+      visibleArchiveLimit += ARCHIVE_PAGE_STEP;
+      renderCollection();
+    });
+
+    const allBtn = document.createElement("button");
+    allBtn.type = "button";
+    allBtn.className = "btn-tactile btn-secondary focus-ring min-h-10 rounded-full px-4 py-2 text-xs font-semibold text-ink-muted";
+    allBtn.textContent = `Show All ${filtered.length}`;
+    allBtn.addEventListener("click", () => {
+      visibleArchiveLimit = filtered.length;
+      renderCollection();
+    });
+
+    collectionPaginationEl.append(moreBtn, allBtn);
   }
 }
 
 let activeManifestUrl = "";
 let mintInFlight = false;
+
+interface StoredInstallPayload {
+  readonly origin: string;
+  readonly manifestPath: string;
+  readonly expires: number;
+  readonly istExpiresAt: string;
+}
+
+function applyMintedToken(data: { manifestPath: string; expires: number; istExpiresAt: string }): void {
+  activeManifestUrl = `${window.location.origin}${data.manifestPath}`;
+  manifestPreviewEl.textContent = activeManifestUrl;
+  installStremioLink.href = `stremio://${activeManifestUrl.replace(/^https?:\/\//, "")}`;
+  installStremioLink.removeAttribute("aria-disabled");
+  if (footerManifestLinkEl) {
+    footerManifestLinkEl.href = activeManifestUrl;
+    footerManifestLinkEl.target = "_blank";
+    footerManifestLinkEl.rel = "noopener noreferrer";
+    footerManifestLinkEl.textContent = "1-Year Manifest Link ↗";
+  }
+  const localExpiry = formatLocalDateTime(data.expires);
+  installExpiryLineEl.textContent = `Valid 1 year (365 days) · Expires ${localExpiry} (${data.istExpiresAt})`;
+}
+
+function readCachedInstallLink(): StoredInstallPayload | null {
+  try {
+    const raw = window.localStorage.getItem(INSTALL_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<StoredInstallPayload>;
+    const minValidUntil = Math.floor(Date.now() / 1000) + 30 * 86_400;
+    if (
+      parsed.origin === window.location.origin &&
+      typeof parsed.manifestPath === "string" &&
+      /^\/dm1\.[A-Za-z0-9_-]+\/manifest\.json$/.test(parsed.manifestPath) &&
+      typeof parsed.expires === "number" &&
+      parsed.expires > minValidUntil &&
+      typeof parsed.istExpiresAt === "string"
+    ) {
+      return parsed as StoredInstallPayload;
+    }
+  } catch {
+    // Storage access may be disabled in private contexts
+  }
+  return null;
+}
+
+function saveCachedInstallLink(payload: StoredInstallPayload): void {
+  try {
+    window.localStorage.setItem(INSTALL_STORAGE_KEY, JSON.stringify(payload));
+  } catch {
+    // Ignore quota/storage errors
+  }
+}
 
 function formatLocalDateTime(expiresUnix: number): string {
   return new Intl.DateTimeFormat(undefined, {
@@ -395,7 +492,14 @@ function formatLocalDateTime(expiresUnix: number): string {
   }).format(new Date(expiresUnix * 1000));
 }
 
-async function mintOneYearLink(): Promise<void> {
+async function mintOneYearLink(forceRefresh = false): Promise<void> {
+  if (!forceRefresh) {
+    const cached = readCachedInstallLink();
+    if (cached) {
+      applyMintedToken(cached);
+      return;
+    }
+  }
   if (mintInFlight) return;
   mintInFlight = true;
   rotateManifestBtn.disabled = true;
@@ -431,19 +535,13 @@ async function mintOneYearLink(): Promise<void> {
       throw new Error("Invalid install token payload");
     }
 
-    activeManifestUrl = `${window.location.origin}${data.manifestPath}`;
-    manifestPreviewEl.textContent = activeManifestUrl;
-    installStremioLink.href = `stremio://${activeManifestUrl.replace(/^https?:\/\//, "")}`;
-    installStremioLink.removeAttribute("aria-disabled");
-    if (footerManifestLinkEl) {
-      footerManifestLinkEl.href = activeManifestUrl;
-      footerManifestLinkEl.target = "_blank";
-      footerManifestLinkEl.rel = "noopener noreferrer";
-      footerManifestLinkEl.textContent = "1-Year Manifest Link ↗";
-    }
-
-    const localExpiry = formatLocalDateTime(data.expires);
-    installExpiryLineEl.textContent = `Valid 1 year (365 days) · Expires ${localExpiry} (${data.istExpiresAt})`;
+    saveCachedInstallLink({
+      origin: window.location.origin,
+      manifestPath: data.manifestPath,
+      expires: data.expires,
+      istExpiresAt: data.istExpiresAt,
+    });
+    applyMintedToken(data);
   } catch {
     installExpiryLineEl.textContent = "Could not mint 1-year encrypted link. Click New 1-Year Link to retry.";
   } finally {
@@ -453,37 +551,91 @@ async function mintOneYearLink(): Promise<void> {
   }
 }
 
+function getCurrentIstDateClient(): string {
+  return new Date(Date.now() + 330 * 60 * 1000).toISOString().slice(0, 10);
+}
+
+function readCachedCollection(): Partial<CollectionResponse> | null {
+  try {
+    const raw = window.sessionStorage.getItem(COLLECTION_SESSION_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as {
+      istDate?: string;
+      windowBucket?: number;
+      data?: Partial<CollectionResponse>;
+    };
+    const currentBucket = Math.floor(Date.now() / 21_600_000);
+    if (
+      parsed.istDate === getCurrentIstDateClient() &&
+      parsed.windowBucket === currentBucket &&
+      parsed.data &&
+      Array.isArray(parsed.data.showcaseRows) &&
+      Array.isArray(parsed.data.films)
+    ) {
+      return parsed.data;
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  return null;
+}
+
+function saveCachedCollection(data: Partial<CollectionResponse>): void {
+  try {
+    window.sessionStorage.setItem(
+      COLLECTION_SESSION_KEY,
+      JSON.stringify({
+        istDate: data.istDate ?? getCurrentIstDateClient(),
+        windowBucket: Math.floor(Date.now() / 21_600_000),
+        data,
+      }),
+    );
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function hydrateCollection(data: Partial<CollectionResponse>): void {
+  if (!Array.isArray(data.showcaseRows) || !Array.isArray(data.films)) {
+    throw new Error("Unexpected collection schema");
+  }
+  allFilms = data.films;
+  const totalIncluded = data.totalIncluded ?? data.films.length;
+  const totalConsidered = data.totalConsidered ?? data.films.length;
+  const totalFeatured = data.totalFeatured ?? data.films.filter((f) => f.featured).length;
+  const totalExcluded = data.totalExcluded ?? Math.max(0, totalConsidered - totalIncluded);
+
+  navArchiveCountEl.textContent = String(totalIncluded);
+  if (mobileArchiveCountEl) mobileArchiveCountEl.textContent = String(totalIncluded);
+  heroTotalPillEl.textContent = `${totalIncluded} Films in Canon · ${totalConsidered} Considered`;
+  headerIstBadgeEl.textContent = `IST ${data.istDate ?? "Daily"}`;
+  if (mobileIstLabelEl) mobileIstLabelEl.textContent = `IST ${data.istDate ?? "Daily Rotation"}`;
+  collectionDateEl.textContent = `IST ${data.istDate ?? "Daily"}`;
+  collectionTotalBadgeEl.textContent = String(totalIncluded);
+  installStatsLineEl.textContent =
+    `${totalIncluded} verified films (${totalFeatured} Featured · Top 5 Ray · Kakababu & Eken Babu >= 2000 · ${totalExcluded} excluded from ${totalConsidered} considered).`;
+
+  renderShowcaseRows(data.showcaseRows);
+  renderCollection();
+}
+
 async function init(): Promise<void> {
-  void mintOneYearLink();
+  void mintOneYearLink(false);
+
+  const cachedCollection = readCachedCollection();
+  if (cachedCollection) {
+    hydrateCollection(cachedCollection);
+    return;
+  }
 
   try {
-    const response = await fetch("/api/collection?v=2.3.0", { cache: "no-cache" });
+    const response = await fetch("/api/collection?v=2.3.0");
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
     }
     const data = (await response.json()) as Partial<CollectionResponse>;
-    if (!Array.isArray(data.showcaseRows) || !Array.isArray(data.films)) {
-      throw new Error("Unexpected collection schema");
-    }
-
-    allFilms = data.films;
-    const totalIncluded = data.totalIncluded ?? data.films.length;
-    const totalConsidered = data.totalConsidered ?? data.films.length;
-    const totalFeatured = data.totalFeatured ?? data.films.filter((f) => f.featured).length;
-    const totalExcluded = data.totalExcluded ?? Math.max(0, totalConsidered - totalIncluded);
-
-    navArchiveCountEl.textContent = String(totalIncluded);
-    if (mobileArchiveCountEl) mobileArchiveCountEl.textContent = String(totalIncluded);
-    heroTotalPillEl.textContent = `${totalIncluded} Films in Canon · ${totalConsidered} Considered`;
-    headerIstBadgeEl.textContent = `IST ${data.istDate ?? "Daily"}`;
-    if (mobileIstLabelEl) mobileIstLabelEl.textContent = `IST ${data.istDate ?? "Daily Rotation"}`;
-    collectionDateEl.textContent = `IST ${data.istDate ?? "Daily"}`;
-    collectionTotalBadgeEl.textContent = String(totalIncluded);
-    installStatsLineEl.textContent =
-      `${totalIncluded} verified films (${totalFeatured} Featured · Top 5 Ray · Kakababu & Eken Babu >= 2000 · ${totalExcluded} excluded from ${totalConsidered} considered).`;
-
-    renderShowcaseRows(data.showcaseRows);
-    renderCollection();
+    hydrateCollection(data);
+    saveCachedCollection(data);
   } catch {
     installStatsLineEl.textContent = "Unable to load live archive data. Refresh to retry.";
     collectionTotalBadgeEl.textContent = "0";
@@ -505,12 +657,13 @@ copyManifestBtn.addEventListener("click", async () => {
 });
 
 rotateManifestBtn.addEventListener("click", () => {
-  void mintOneYearLink();
+  void mintOneYearLink(true);
 });
 
 for (const btn of segmentFilterBtns) {
   btn.addEventListener("click", () => {
     activeSegmentFilter = btn.dataset.segmentFilter ?? "all";
+    visibleArchiveLimit = ARCHIVE_PAGE_STEP;
     for (const other of segmentFilterBtns) {
       const isSelected = other === btn;
       other.className = isSelected
@@ -540,7 +693,10 @@ for (const link of mobileNavLinks) {
   link.addEventListener("click", () => closeMobileDrawer(false));
 }
 
-// Fast, exact sticky-header-aligned scrolling for section & back-to-top links
+// Smooth, distance-adaptive sticky-header-aligned scrolling for section & back-to-top links
+window.addEventListener("wheel", cancelActiveScroll, { passive: true });
+window.addEventListener("touchstart", cancelActiveScroll, { passive: true });
+
 for (const anchor of Array.from(document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'))) {
   const hash = anchor.getAttribute("href");
   if (!hash || hash.length < 2) continue;
@@ -551,7 +707,7 @@ for (const anchor of Array.from(document.querySelectorAll<HTMLAnchorElement>('a[
       if (window.location.hash) {
         history.replaceState(null, "", window.location.pathname + window.location.search);
       }
-      smoothScrollToY(0, 300);
+      smoothScrollToY(0);
       return;
     }
     const target = document.getElementById(hash.slice(1));
@@ -564,7 +720,7 @@ for (const anchor of Array.from(document.querySelectorAll<HTMLAnchorElement>('a[
     if (window.location.hash !== hash) {
       history.replaceState(null, "", hash);
     }
-    smoothScrollToY(destinationY, 340);
+    smoothScrollToY(destinationY);
   });
 }
 
@@ -582,7 +738,16 @@ window.addEventListener("keydown", (event) => {
   }
 });
 
-searchInput.addEventListener("input", renderCollection);
-sortSelect.addEventListener("change", renderCollection);
+searchInput.addEventListener("input", () => {
+  if (searchDebounceTimer !== null) window.clearTimeout(searchDebounceTimer);
+  searchDebounceTimer = window.setTimeout(() => {
+    visibleArchiveLimit = ARCHIVE_PAGE_STEP;
+    renderCollection();
+  }, 160);
+});
+sortSelect.addEventListener("change", () => {
+  visibleArchiveLimit = ARCHIVE_PAGE_STEP;
+  renderCollection();
+});
 
 void init();

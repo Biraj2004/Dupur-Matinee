@@ -120,7 +120,7 @@ export class CatalogRegistry {
         });
 
     const skip = Math.max(0, options?.skip ?? 0);
-    const limit = Math.min(120, Math.max(1, options?.limit ?? 21));
+    const limit = Math.min(500, Math.max(1, options?.limit ?? 21));
     return {
       items: ordered.slice(skip, skip + limit),
       total: ordered.length,

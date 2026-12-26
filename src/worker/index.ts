@@ -265,10 +265,20 @@ export async function handleWorkerRequest(
       return finishHead(apiJson({ error: "method_not_allowed" }, 405, { allow: "GET, HEAD" }), request.method);
     }
     const report = archiveService.getDailyRunReport();
+    const etag = `"${report.rulebook.version}-${report.istDate}-${report.includedCount}"`;
+    if (request.headers.get("if-none-match") === etag) {
+      return new Response(null, {
+        status: 304,
+        headers: {
+          "cache-control": "no-cache, must-revalidate",
+          etag,
+        },
+      });
+    }
     return finishHead(
       apiJson(report, 200, {
         "cache-control": "no-cache, must-revalidate",
-        etag: `"${report.rulebook.version}-${report.istDate}"`,
+        etag,
       }),
       request.method,
     );
@@ -278,12 +288,26 @@ export async function handleWorkerRequest(
     if (request.method !== "GET" && request.method !== "HEAD") {
       return finishHead(apiJson({ error: "method_not_allowed" }, 405, { allow: "GET, HEAD" }), request.method);
     }
+    const { istDate, secondsUntilMidnight } = archiveService.getIstTiming();
+    const windowBucket = Math.floor(Date.now() / 21_600_000);
+    const etag = `"col-${archiveService.getDailyRunReport().rulebook.version}-${istDate}-${windowBucket}"`;
+    const maxAge = Math.max(30, Math.min(300, secondsUntilMidnight));
+    if (request.headers.get("if-none-match") === etag) {
+      return new Response(null, {
+        status: 304,
+        headers: {
+          "cache-control": `private, max-age=${maxAge}`,
+          etag,
+        },
+      });
+    }
     const payload = await archiveService.getCollectionPayload({
       posterHmacKey: securityKeys?.posterHmacKey,
     });
     return finishHead(
       apiJson(payload, 200, {
-        "cache-control": "private, no-store",
+        "cache-control": `private, max-age=${maxAge}`,
+        etag,
       }),
       request.method,
     );
