@@ -83,11 +83,43 @@ const mobileNavBackdropEl = document.getElementById("mobile-nav-backdrop") as HT
 const mobileMenuCloseBtn = document.getElementById("mobile-menu-close") as HTMLButtonElement | null;
 const mobileArchiveCountEl = document.getElementById("mobile-archive-count") as HTMLSpanElement | null;
 const mobileIstLabelEl = document.getElementById("mobile-ist-label") as HTMLParagraphElement | null;
+const headerEl = document.getElementById("site-header") as HTMLElement | null;
 const mobileNavLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-mobile-nav-link]"));
 
 let activeSegmentFilter = "all";
 let allFilms: readonly FilmItem[] = [];
 let lockedScrollY: number | null = null;
+let activeScrollRaf: number | null = null;
+
+function smoothScrollToY(targetY: number, durationMs = 320): void {
+  if (activeScrollRaf !== null) {
+    window.cancelAnimationFrame(activeScrollRaf);
+    activeScrollRaf = null;
+  }
+  const clampedTarget = Math.max(0, Math.round(targetY));
+  if (durationMs <= 0 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    window.scrollTo({ top: clampedTarget, left: 0, behavior: "instant" });
+    return;
+  }
+  const startY = window.scrollY;
+  const delta = clampedTarget - startY;
+  if (Math.abs(delta) < 2) {
+    window.scrollTo({ top: clampedTarget, left: 0, behavior: "instant" });
+    return;
+  }
+  const startTime = performance.now();
+  const step = (now: number) => {
+    const progress = Math.min(1, (now - startTime) / durationMs);
+    const eased = 1 - (1 - progress) ** 3;
+    window.scrollTo({ top: Math.round(startY + delta * eased), left: 0, behavior: "instant" });
+    if (progress < 1) {
+      activeScrollRaf = window.requestAnimationFrame(step);
+    } else {
+      activeScrollRaf = null;
+    }
+  };
+  activeScrollRaf = window.requestAnimationFrame(step);
+}
 
 function syncBackgroundScrollLock(): void {
   const modalOpen = !modalBackdropEl.classList.contains("hidden");
@@ -506,6 +538,34 @@ mobileNavBackdropEl?.addEventListener("click", () => closeMobileDrawer());
 
 for (const link of mobileNavLinks) {
   link.addEventListener("click", () => closeMobileDrawer(false));
+}
+
+// Fast, exact sticky-header-aligned scrolling for section & back-to-top links
+for (const anchor of Array.from(document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'))) {
+  const hash = anchor.getAttribute("href");
+  if (!hash || hash.length < 2) continue;
+  anchor.addEventListener("click", (event) => {
+    if (hash === "#top") {
+      event.preventDefault();
+      closeMobileDrawer(false);
+      if (window.location.hash) {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+      smoothScrollToY(0, 300);
+      return;
+    }
+    const target = document.getElementById(hash.slice(1));
+    if (!target) return;
+    event.preventDefault();
+    closeMobileDrawer(false);
+    const headerHeight = headerEl ? Math.ceil(headerEl.getBoundingClientRect().height) : 61;
+    const extraOffset = hash === "#addon" ? 16 : 0;
+    const destinationY = target.getBoundingClientRect().top + window.scrollY - headerHeight - extraOffset;
+    if (window.location.hash !== hash) {
+      history.replaceState(null, "", hash);
+    }
+    smoothScrollToY(destinationY, 340);
+  });
 }
 
 window.matchMedia("(min-width: 768px)").addEventListener("change", (event) => {
