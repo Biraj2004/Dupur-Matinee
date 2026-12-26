@@ -14,7 +14,7 @@ export interface IArtworkCache {
   put(key: Request, response: Response): Promise<void>;
 }
 
-const POSTER_BUDGET_MS = 4_500;
+const POSTER_BUDGET_MS = 2_800;
 const MAX_POSTER_BYTES = 4 * 1024 * 1024;
 const SAFE_IMAGE_CT = /^image\/(?!svg\+xml\b)[a-z0-9.+-]+(?:\s*;|$)/i;
 

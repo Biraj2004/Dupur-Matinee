@@ -67,12 +67,19 @@ function constantTimeEqual(a: Uint8Array, b: Uint8Array): boolean {
   return diff === 0;
 }
 
+const KEY_CACHE = new Map<string, DupurSecurityKeys>();
+
 export async function deriveSecurityKeys(secret?: string): Promise<DupurSecurityKeys | undefined> {
   const trimmed = secret?.trim();
   if (!trimmed || !/^[a-f0-9]{64}$/i.test(trimmed) || /^0{64}$/.test(trimmed)) {
     return undefined;
   }
-  const rawBytes = Uint8Array.from(trimmed.match(/.{2}/g) ?? [], (hex) => parseInt(hex, 16));
+  const normalized = trimmed.toLowerCase();
+  const cached = KEY_CACHE.get(normalized);
+  if (cached) {
+    return cached;
+  }
+  const rawBytes = Uint8Array.from(normalized.match(/.{2}/g) ?? [], (hex) => parseInt(hex, 16));
   const masterKey = await crypto.subtle.importKey("raw", rawBytes, "HKDF", false, ["deriveKey"]);
   const [installAesKey, posterHmacKey] = await Promise.all([
     crypto.subtle.deriveKey(
@@ -90,7 +97,12 @@ export async function deriveSecurityKeys(secret?: string): Promise<DupurSecurity
       ["sign", "verify"],
     ),
   ]);
-  return { installAesKey, posterHmacKey };
+  const derived = { installAesKey, posterHmacKey };
+  if (KEY_CACHE.size >= 4) {
+    KEY_CACHE.clear();
+  }
+  KEY_CACHE.set(normalized, derived);
+  return derived;
 }
 
 export async function mintInstallToken(

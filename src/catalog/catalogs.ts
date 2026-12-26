@@ -52,6 +52,8 @@ export const WEBSITE_SHOWCASE_ROWS: readonly WebsiteShowcaseRowSpec[] = [
  */
 export class CatalogRegistry {
   private readonly shuffler: IShuffleStrategy;
+  private cachedDailyKey = "";
+  private cachedDailyOrder: readonly EvaluatedFilm[] = [];
 
   constructor(shuffler: IShuffleStrategy = new IstDailyAntiRepeatShuffler()) {
     this.shuffler = shuffler;
@@ -111,13 +113,29 @@ export class CatalogRegistry {
       }
     }
 
-    const ordered = options?.search
-      ? [...filtered].sort((a, b) => a.canonRank - b.canonRank)
-      : this.shuffler.shuffleForDay(filtered, catalogId, istDate, {
+    let ordered: readonly EvaluatedFilm[];
+    if (options?.search) {
+      ordered = [...filtered].sort((a, b) => a.canonRank - b.canonRank);
+    } else if (!hasGenreFilter && films.length > 0) {
+      const cacheKey = `${catalogId}:${istDate}:${films.length}`;
+      if (this.cachedDailyKey === cacheKey && this.cachedDailyOrder.length === films.length) {
+        ordered = this.cachedDailyOrder;
+      } else {
+        ordered = this.shuffler.shuffleForDay(films, catalogId, istDate, {
           antiRepeatTopCount: 6,
-          prioritizeHeadliners: !hasGenreFilter,
-          enforceHomeMix7030: !hasGenreFilter,
+          prioritizeHeadliners: true,
+          enforceHomeMix7030: true,
         });
+        this.cachedDailyKey = cacheKey;
+        this.cachedDailyOrder = ordered;
+      }
+    } else {
+      ordered = this.shuffler.shuffleForDay(filtered, catalogId, istDate, {
+        antiRepeatTopCount: 6,
+        prioritizeHeadliners: !hasGenreFilter,
+        enforceHomeMix7030: !hasGenreFilter,
+      });
+    }
 
     const skip = Math.max(0, options?.skip ?? 0);
     const limit = Math.min(500, Math.max(1, options?.limit ?? 21));

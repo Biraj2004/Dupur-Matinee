@@ -24,6 +24,10 @@ export class ArchiveService {
   private readonly registry: CatalogRegistry;
   private readonly protocol: StremioProtocolHandler;
   private readonly canonById: ReadonlyMap<string, EvaluatedFilm>;
+  private readonly manifestCache = new Map<string, StremioManifest>();
+  private cachedCollectionKey = "";
+  private cachedCollectionHmacKey: CryptoKey | undefined;
+  private cachedCollectionPayload: Record<string, unknown> | undefined;
 
   constructor(options?: {
     engine?: RulebookEngine;
@@ -73,7 +77,12 @@ export class ArchiveService {
   }
 
   getManifest(selfOrigin: string): StremioManifest {
-    return this.protocol.buildManifest(selfOrigin);
+    const cached = this.manifestCache.get(selfOrigin);
+    if (cached) return cached;
+    const manifest = this.protocol.buildManifest(selfOrigin);
+    if (this.manifestCache.size >= 8) this.manifestCache.clear();
+    this.manifestCache.set(selfOrigin, manifest);
+    return manifest;
   }
 
   getCatalogMetas(
@@ -149,6 +158,18 @@ export class ArchiveService {
     // Bucket HMAC signing to 6-hour windows so browser poster cache hits cleanly across reloads.
     const posterWindowMs = Math.floor(nowMs / 21_600_000) * 21_600_000;
     const posterHmacKey = options?.posterHmacKey;
+    const cacheKey = `${istDate}:${posterWindowMs}:${Boolean(posterHmacKey)}`;
+    if (
+      this.cachedCollectionPayload &&
+      this.cachedCollectionKey === cacheKey &&
+      this.cachedCollectionHmacKey === posterHmacKey
+    ) {
+      return {
+        ...this.cachedCollectionPayload,
+        istTimestamp,
+        secondsUntilMidnight,
+      };
+    }
 
     const serializedFilms = await Promise.all(
       this.evaluation.includedFilms.map(async (film) => {
@@ -223,7 +244,7 @@ export class ArchiveService {
       };
     });
 
-    return {
+    const payload: Record<string, unknown> = {
       istDate,
       istTimestamp,
       secondsUntilMidnight,
@@ -235,5 +256,9 @@ export class ArchiveService {
       showcaseRows,
       films: [...serializedFilms].sort((a, b) => a.dailyRank - b.dailyRank),
     };
+    this.cachedCollectionKey = cacheKey;
+    this.cachedCollectionHmacKey = posterHmacKey;
+    this.cachedCollectionPayload = payload;
+    return payload;
   }
 }
