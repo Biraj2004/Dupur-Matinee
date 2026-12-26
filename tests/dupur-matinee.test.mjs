@@ -22,10 +22,11 @@ test("RulebookEngine v2.3 enforces >= 2000 non-Ray cutoff while allowing Satyaji
   const out = engine.evaluate(CANDIDATE_FILMS);
 
   assert.equal(out.rulebook.version, "2.3.0");
-  assert.equal(out.totalCandidatesEvaluated, 122);
-  assert.equal(out.allConsidered.length, 122);
-  assert.equal(out.includedFilms.length, 95);
-  assert.equal(out.excludedFilms.length, 27);
+  assert.equal(out.rulebook.inclusionScoreThreshold, 65);
+  assert.equal(out.totalCandidatesEvaluated, 158);
+  assert.equal(out.allConsidered.length, 158);
+  assert.equal(out.includedFilms.length, 132);
+  assert.equal(out.excludedFilms.length, 26);
 
   // Strictly no non-Satyajit Ray film before 2000 may enter the included canon
   for (const film of out.includedFilms) {
@@ -44,7 +45,7 @@ test("RulebookEngine v2.3 enforces >= 2000 non-Ray cutoff while allowing Satyaji
   const ekenIncluded = detectiveIncluded.filter((f) => f.candidate.franchise === "Eken Babu");
 
   assert.equal(rayIncluded.length, 5);
-  assert.equal(detectiveIncluded.length, 24);
+  assert.equal(detectiveIncluded.length, 28);
   assert.equal(kakababuIncluded.length, 5);
   assert.equal(ekenIncluded.length, 4);
 
@@ -52,6 +53,10 @@ test("RulebookEngine v2.3 enforces >= 2000 non-Ray cutoff while allowing Satyaji
   assert.equal(includedByTitle.get("Parineeta")?.segment, "late");
   assert.equal(includedByTitle.get("Gotro")?.segment, "late");
   assert.equal(includedByTitle.get("Shontaan")?.segment, "late");
+  assert.equal(includedByTitle.get("Prem Amar")?.segment, "golden");
+  assert.equal(includedByTitle.get("One")?.segment, "late");
+  assert.equal(includedByTitle.get("Haami")?.featured, true);
+  assert.equal(includedByTitle.get("Game")?.segment, "late"); // Included under >= 65.0 threshold
 
   const excludedByTitle = new Map(out.excludedFilms.map((e) => [e.candidate.title, e]));
   assert.equal(excludedByTitle.get("Sabuj Dwiper Raja")?.reasonCode, "pre_2000_non_ray_cutoff");
@@ -61,6 +66,8 @@ test("RulebookEngine v2.3 enforces >= 2000 non-Ray cutoff while allowing Satyaji
   assert.equal(excludedByTitle.get("Priyotoma")?.reasonCode, "non_wb_industry");
   assert.equal(excludedByTitle.get("Chokher Bali")?.reasonCode, "outside_track_scope");
   assert.equal(excludedByTitle.get("Refugee")?.reasonCode, "score_below_inclusion_threshold");
+  assert.equal(excludedByTitle.get("Haripada Bandwala")?.reasonCode, "score_below_inclusion_threshold");
+  assert.equal(excludedByTitle.get("Amanush 2")?.reasonCode, "score_below_inclusion_threshold");
   assert.equal(excludedByTitle.get("The Hero")?.reasonCode, "ray_top_5_cap_exceeded");
 });
 
@@ -291,20 +298,20 @@ test("Worker enforces UnifiedMeta token security, 1-year minting, signed posters
   const colRes = await handleWorkerRequest(new Request("https://dupur.example/api/collection"), testEnv);
   assert.equal(colRes.status, 200);
   const colJson = await colRes.json();
-  assert.equal(colJson.totalIncluded, 95);
+  assert.equal(colJson.totalIncluded, 132);
   assert.match(colJson.films[0].posterUrl, /^\/poster\/.+\?exp=\d+&sig=[A-Za-z0-9_-]+$/);
 
   const sumRes = await handleWorkerRequest(new Request("https://dupur.example/api/summary"), testEnv);
   assert.equal(sumRes.status, 200);
   const sumJson = await sumRes.json();
-  assert.equal(sumJson.totalCandidatesEvaluated, 122);
-  assert.equal(sumJson.includedCount, 95);
-  assert.equal(sumJson.excludedCount, 27);
-  assert.equal(sumJson.allConsidered.length, 122);
+  assert.equal(sumJson.totalCandidatesEvaluated, 158);
+  assert.equal(sumJson.includedCount, 132);
+  assert.equal(sumJson.excludedCount, 26);
+  assert.equal(sumJson.allConsidered.length, 158);
   assert.equal(sumJson.homeRowSnapshot.pageSizeAnalyzed, 21);
   assert.equal(sumJson.homeRowSnapshot.hitGoldenCountInPage, 15);
   assert.equal(sumJson.homeRowSnapshot.otherCountInPage, 6);
-  assert.ok(sumJson.verificationSummary.includes("122 Considered -> 95 Included"));
+  assert.ok(sumJson.verificationSummary.includes("158 Considered -> 132 Included"));
 
   const headRes = await handleWorkerRequest(new Request("https://dupur.example/api/health", { method: "HEAD" }), testEnv);
   assert.equal(headRes.status, 200);

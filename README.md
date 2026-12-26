@@ -28,7 +28,7 @@
 
 ## Overview
 
-**Dupur Matinee** curates the defining Bengali cinema archive across three transparent, rule-verified tracks (**`122` candidates evaluated → `95` included**, strictly `>= 2000` except Satyajit Ray):
+**Dupur Matinee** curates the defining Bengali cinema archive across three transparent, rule-verified tracks (**`158` candidates evaluated → `132` included**, strictly `>= 2000` except Satyajit Ray):
 
 1. **Peak Commercial Tollywood (`2002–2018`):** Single-screen & TV-era staples starring Dev, Jeet, and contemporaries (`Foundation 2002–2006`, `Golden Peak 2007–2013`, `Late Wave 2014–2018`).
 2. **Bengali Detective & Mystery (`>= 2000` + Ray Feludas):** Feluda, Byomkesh Bakshi, Shabor, Sonada, Kakababu (`>= 2000`, extending beyond 2018), and all `4` Eken Babu theatrical films. Pre-2000 films remain strictly reserved for Satyajit Ray.
