@@ -1,0 +1,31 @@
+# Dupur Matinee Rulebook (`v2.3.0`)
+
+## 1. Archive Tracks (`119` Considered -> `92` Included)
+
+1. **Peak Commercial Tollywood (`2002–2018`):** West Bengal (`bn`) commercial masala & mainstream crossovers from *Sathi* (2002) through 2018 (`Foundation 2002–2006`, `Golden Peak 2007–2013`, `Late Wave 2014–2018`).
+2. **Bengali Detective & Mystery (`>= 2000`, Satyajit Ray Feluda + Kakababu & Eken Babu Series):** Theatrical Bengali sleuth cinema strictly from `>= 2000` (Byomkesh Bakshi, Shabor, Sonada, post-2000 Feluda, all `>= 2000` Kakababu entries extending selectively beyond 2018 through *Vijaynagar'er Hirey* 2026, and all `4` Eken Babu films 2022–2026), plus Satyajit Ray's pre-2000 Feluda classics (`1974`, `1979`). Nothing non-Satyajit Ray before `2000` is eligible.
+3. **Satyajit Ray Masterworks (Deterministic Top 5 Cap):** Non-detective Satyajit Ray classics (`1950–1992`) scored on the same 100-point rubric and capped strictly at the **top 5** (`rayTopCap: 5`).
+
+## 2. Hard Eligibility Gates (`G1–G5`)
+
+| Gate | Rule | Reason Codes on Fail |
+|---|---|---|
+| `G1` | Original Bengali (`bn`) West Bengal (`Tollywood-WB`) production | `non_bengali_language`, `non_wb_industry` |
+| `G2` | Strict `>= 2000` non-Ray floor (`2002–2018` commercial, `>= 2000` Kakababu/Eken Babu beyond 2018; pre-2000 Ray only) | `pre_2000_non_ray_cutoff`, `pre_2002_cutoff`, `post_2018_cutoff`, `outside_ray_filmography` |
+| `G3` | Theatrical feature (`runtime >= 90 min`) | `non_theatrical_release`, `runtime_below_threshold` |
+| `G4` | Belongs to Commercial, Detective, or Satyajit Ray Masterworks track | `outside_track_scope` |
+| `G5` | Verified TMDB ID, IMDb `tt` ID, and `>= 2` public sources | `missing_tmdb_id`, `missing_imdb_id`, `insufficient_sources` |
+
+## 3. 100-Point Scoring Rubric (`P1–P4`)
+
+Inclusion requires **`Dupur Score >= 70.0`** ([`src/rules/pillars.ts`](../src/rules/pillars.ts)):
+
+1. **`P1` Theatrical Commercial Verdict (`30 pts`):** `All-Time Blockbuster=30`, `Blockbuster=28`, `Super Hit=24`, `Hit=18`, `Semi-Hit=12`, `Average=6`, `Flop=0`.
+2. **`P2` Music & Soundtrack Longevity (`25 pts`):** Log10-scaled official label YouTube reach normalized against `25M`.
+3. **`P3` Audience Reach & Re-evaluation (`25 pts`):** IMDb vote volume (`12 pts` log10 to `4,000`), Letterboxd watches (`8 pts` log10 to `2,500`), and normalized blended score (`5 pts`).
+4. **`P4` Rerun & Archival Footprint (`20 pts`):** Official TV/OTT catalog presence (`8`), Wikipedia record (`6`), and documented era milestone (`6`).
+
+## 4. Featured Icons, Top-5 Ray Cap & 70/30 Tiered Home-Row Shuffle
+
+- **Featured (`src/rules/featured.ts`):** `totalScore >= 82.0`, `>= 3/4` pillars `>= 50%`, `P1 >= 18`, max `4` per segment.
+- **70/30 Tiered Daily Shuffle (`src/catalog/shuffler.ts`):** Single Stremio/Nuvio catalog (`dupur.catalog`) composes every 10-card home cycle with **70% Hit / Golden Hit titles** (`7` per `10`: `golden` peak or `All-Time Blockbuster` / `Blockbuster` / `Super Hit`, prioritizing **Headliners** first) and **30% Detective, Satyajit Ray & Other canon** (`3` per `10`, preserving `21 Hit/Golden + 9 Other` across the 30-card opening page), rotated daily at `00:00 IST` with anti-repeat protection against yesterday's top 6 leads.

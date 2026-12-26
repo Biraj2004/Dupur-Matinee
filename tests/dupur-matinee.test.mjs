@@ -1,0 +1,302 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { CANDIDATE_FILMS } from "../src/data/candidates.ts";
+import { RulebookEngine } from "../src/rules/engine.ts";
+import { isHitOrGoldenTier, IstDailyAntiRepeatShuffler } from "../src/catalog/shuffler.ts";
+import { SINGLE_CATALOG_ID } from "../src/catalog/catalogs.ts";
+import { PosterService } from "../src/artwork/posterService.ts";
+import { ArchiveService } from "../src/services/ArchiveService.ts";
+import { handleWorkerRequest } from "../src/worker/index.ts";
+import {
+  deriveSecurityKeys,
+  INSTALL_LIFETIME_SECONDS,
+  mintInstallToken,
+  verifyInstallToken,
+} from "../src/security/installToken.ts";
+
+const TEST_SETUP_KEY = "11".repeat(32); // 64-hex test-only fixture key
+const ALLOW_ALL_LIMIT = { limit: async () => ({ success: true }) };
+
+test("RulebookEngine v2.3 enforces >= 2000 non-Ray cutoff while allowing Satyajit Ray pre-2000 and selective post-2018 detectives", () => {
+  const engine = new RulebookEngine();
+  const out = engine.evaluate(CANDIDATE_FILMS);
+
+  assert.equal(out.rulebook.version, "2.3.0");
+  assert.equal(out.totalCandidatesEvaluated, 119);
+  assert.equal(out.allConsidered.length, 119);
+  assert.equal(out.includedFilms.length, 92);
+  assert.equal(out.excludedFilms.length, 27);
+
+  // Strictly no non-Satyajit Ray film before 2000 may enter the included canon
+  for (const film of out.includedFilms) {
+    if (film.candidate.year < 2000) {
+      assert.equal(
+        film.candidate.director,
+        "Satyajit Ray",
+        `Non-Ray pre-2000 film leaked into canon: ${film.candidate.title} (${film.candidate.year})`,
+      );
+    }
+  }
+
+  const rayIncluded = out.includedFilms.filter((f) => f.segment === "ray-classics");
+  const detectiveIncluded = out.includedFilms.filter((f) => f.segment === "detective");
+  const kakababuIncluded = detectiveIncluded.filter((f) => f.candidate.franchise === "Kakababu");
+  const ekenIncluded = detectiveIncluded.filter((f) => f.candidate.franchise === "Eken Babu");
+
+  assert.equal(rayIncluded.length, 5);
+  assert.equal(detectiveIncluded.length, 24);
+  assert.equal(kakababuIncluded.length, 5);
+  assert.equal(ekenIncluded.length, 4);
+
+  const excludedByTitle = new Map(out.excludedFilms.map((e) => [e.candidate.title, e]));
+  assert.equal(excludedByTitle.get("Sabuj Dwiper Raja")?.reasonCode, "pre_2000_non_ray_cutoff");
+  assert.equal(excludedByTitle.get("Kakababu Here Gelen?")?.reasonCode, "pre_2000_non_ray_cutoff");
+  assert.equal(excludedByTitle.get("Sasurbari Zindabad")?.reasonCode, "pre_2002_cutoff");
+  assert.equal(excludedByTitle.get("Tonic")?.reasonCode, "post_2018_cutoff");
+  assert.equal(excludedByTitle.get("Priyotoma")?.reasonCode, "non_wb_industry");
+  assert.equal(excludedByTitle.get("Chokher Bali")?.reasonCode, "outside_track_scope");
+  assert.equal(excludedByTitle.get("Refugee")?.reasonCode, "score_below_inclusion_threshold");
+  assert.equal(excludedByTitle.get("The Hero")?.reasonCode, "ray_top_5_cap_exceeded");
+});
+
+test("SegmentBalancedFeaturedSelector enforces threshold, multi-pillar balance, and segment cap", () => {
+  const engine = new RulebookEngine();
+  const out = engine.evaluate(CANDIDATE_FILMS);
+  const featured = out.includedFilms.filter((f) => f.featured);
+
+  assert.ok(featured.length > 0 && featured.length <= 20);
+  for (const film of featured) {
+    assert.ok(film.totalScore >= out.rulebook.featuredScoreThreshold);
+    const boxOffice = film.pillars.find((p) => p.pillarId === "P1")?.earnedPoints ?? 0;
+    assert.ok(boxOffice >= out.rulebook.featuredMinCommercialPoints);
+    const halfPillars = film.pillars.filter((p) => p.earnedPoints >= p.maxPoints * 0.5).length;
+    assert.ok(halfPillars >= out.rulebook.featuredMinPillarsAtHalf);
+  }
+  for (const seg of out.segmentBalances) {
+    assert.ok(seg.featuredCount <= out.rulebook.featuredPerSegmentCap);
+  }
+});
+
+test("IstDailyAntiRepeatShuffler produces exact 70% Hit/Golden and 30% Other home-row cadence and rotates daily", () => {
+  const engine = new RulebookEngine();
+  const { includedFilms } = engine.evaluate(CANDIDATE_FILMS);
+  const shuffler = new IstDailyAntiRepeatShuffler();
+
+  const day1A = shuffler.shuffleForDay(includedFilms, SINGLE_CATALOG_ID, "2026-12-26");
+  const day1B = shuffler.shuffleForDay(includedFilms, SINGLE_CATALOG_ID, "2026-12-26");
+  const day2 = shuffler.shuffleForDay(includedFilms, SINGLE_CATALOG_ID, "2026-12-27");
+
+  assert.deepEqual(
+    day1A.map((f) => f.candidate.slug),
+    day1B.map((f) => f.candidate.slug),
+  );
+  assert.equal(day1A.length, day2.length);
+
+  // Page 1 (30 home cards): exact 21 Hit/Golden (70%) + 9 Other (30%)
+  const page1 = day1A.slice(0, 30);
+  const hitCount = page1.filter(isHitOrGoldenTier).length;
+  const otherCount = page1.length - hitCount;
+  assert.equal(hitCount, 21);
+  assert.equal(otherCount, 9);
+
+  for (const lead of day1A.slice(0, 12)) {
+    assert.ok(lead.headliner, `Expected headliner in opening cards, got ${lead.candidate.title}`);
+  }
+
+  // Opening hit leads must rotate between consecutive IST days
+  const day1TopHits = new Set(day1A.filter(isHitOrGoldenTier).slice(0, 6).map((f) => f.candidate.slug));
+  const day2TopHits = day2.filter(isHitOrGoldenTier).slice(0, 6).map((f) => f.candidate.slug);
+  for (const slug of day2TopHits) {
+    assert.ok(!day1TopHits.has(slug), `Day 2 top hit ${slug} repeated Day 1 top-6 hits`);
+  }
+});
+
+test("Install tokens enforce HKDF-SHA-256 + AES-256-GCM 1-year validity, reject tampering and post-1-year expiry", async () => {
+  const keys = await deriveSecurityKeys(TEST_SETUP_KEY);
+  assert.ok(keys);
+
+  const nowMs = Date.UTC(2026, 11, 26, 17, 25, 0);
+  const { token, install } = await mintInstallToken(keys, nowMs);
+  assert.ok(token.startsWith("dm1."));
+  assert.equal(install.expires - install.issuedAt, INSTALL_LIFETIME_SECONDS);
+
+  const verifiedNow = await verifyInstallToken(token, keys, nowMs + 1_000);
+  assert.ok(verifiedNow);
+  assert.equal(verifiedNow.tenant, install.tenant);
+
+  // Tampered token fails closed
+  const tampered = token.slice(0, -1) + (token.endsWith("A") ? "B" : "A");
+  assert.equal(await verifyInstallToken(tampered, keys, nowMs + 1_000), undefined);
+
+  // Token past 1-year expiry fails closed
+  const afterOneYearMs = nowMs + (INSTALL_LIFETIME_SECONDS + 5) * 1000;
+  assert.equal(await verifyInstallToken(token, keys, afterOneYearMs), undefined);
+});
+
+test("PosterService allowlists canon IDs, blocks SVG/placeholders, respects private cache control, and never leaks keys", async () => {
+  const archive = new ArchiveService();
+  const sathi = archive.findCanonFilmById("tt1390851");
+  assert.ok(sathi);
+
+  let capturedUpstreamUrl = "";
+  const validWebp = new Uint8Array([
+    0x52, 0x49, 0x46, 0x46, 0x10, 0x00, 0x00, 0x00,
+    0x57, 0x45, 0x42, 0x50, 0x56, 0x50, 0x38, 0x20,
+  ]);
+  const service = new PosterService({
+    fetchFn: async (url) => {
+      capturedUpstreamUrl = url.href;
+      return new Response(validWebp, { status: 200, headers: { "content-type": "image/webp" } });
+    },
+  });
+
+  const missRes = await service.servePoster(
+    new Request("https://dupur.example/poster/tt99999999"),
+    archive.findCanonFilmById("tt99999999"),
+    { tmdbApiKey: "secret_tmdb_123", mdblistApiKey: "secret_mdb_456" },
+  );
+  assert.equal(missRes.status, 404);
+  assert.equal(capturedUpstreamUrl, "");
+
+  const privateHitRes = await service.servePoster(
+    new Request("https://dupur.example/dm1.token/poster/tt1390851"),
+    sathi,
+    { tmdbApiKey: "secret_tmdb_123", mdblistApiKey: "secret_mdb_456" },
+    { isPrivateToken: true },
+  );
+  assert.equal(privateHitRes.status, 200);
+  assert.equal(privateHitRes.headers.get("content-type"), "image/webp");
+  assert.equal(privateHitRes.headers.get("cache-control"), "private, max-age=86400");
+  assert.ok(capturedUpstreamUrl.includes("tmdb_key=secret_tmdb_123"));
+
+  const svgService = new PosterService({
+    fetchFn: async () => new Response("<svg></svg>", { status: 200, headers: { "content-type": "image/svg+xml" } }),
+  });
+  const fallbackRes = await svgService.servePoster(
+    new Request("https://dupur.example/poster/tt1390851"),
+    sathi,
+    { tmdbApiKey: "secret_tmdb_123", mdblistApiKey: "secret_mdb_456" },
+  );
+  assert.equal(fallbackRes.status, 302);
+  const location = fallbackRes.headers.get("location") ?? "";
+  assert.ok(location.startsWith("https://image.tmdb.org/t/p/w500/"));
+  assert.ok(!location.includes("secret_tmdb_123"));
+});
+
+test("Worker enforces UnifiedMeta token security, 1-year minting, signed posters, and serves single catalog + summary", async () => {
+  const testEnv = {
+    PUBLIC_SETUP_KEY: TEST_SETUP_KEY,
+    INSTALL_TOKEN: "StaticOperatorTokenWithAtLeast43CharactersSafeForSha256_001",
+    PUBLIC_SETUP_LIMIT: ALLOW_ALL_LIMIT,
+    PUBLIC_INSTALL_LIMIT: ALLOW_ALL_LIMIT,
+    PUBLIC_POSTER_LIMIT: ALLOW_ALL_LIMIT,
+  };
+
+  // Bare anonymous Stremio routes & unsigned posters fail closed
+  const bareManifestRes = await handleWorkerRequest(new Request("https://dupur.example/manifest.json"), testEnv);
+  assert.equal(bareManifestRes.status, 404);
+  assert.equal(bareManifestRes.headers.get("cache-control"), "private, no-store");
+
+  const unsignedPosterRes = await handleWorkerRequest(new Request("https://dupur.example/poster/tt1390851"), testEnv);
+  assert.equal(unsignedPosterRes.status, 403);
+
+  // Cross-origin POST /api/install rejected
+  const badOriginRes = await handleWorkerRequest(
+    new Request("https://dupur.example/api/install", {
+      method: "POST",
+      headers: { origin: "https://evil.example" },
+    }),
+    testEnv,
+  );
+  assert.equal(badOriginRes.status, 403);
+
+  // Same-origin POST /api/install mints 1-year encrypted dm1. URL
+  const mintRes = await handleWorkerRequest(
+    new Request("https://dupur.example/api/install", {
+      method: "POST",
+      headers: { origin: "https://dupur.example" },
+    }),
+    testEnv,
+  );
+  assert.equal(mintRes.status, 201);
+  assert.equal(mintRes.headers.get("cache-control"), "private, no-store");
+  const mintJson = await mintRes.json();
+  assert.match(mintJson.manifestPath, /^\/dm1\.[A-Za-z0-9_-]+\/manifest\.json$/);
+  assert.equal(mintJson.lifetimeSeconds, INSTALL_LIFETIME_SECONDS);
+  assert.ok(typeof mintJson.istExpiresAt === "string" && mintJson.istExpiresAt.endsWith("IST"));
+
+  const token = mintJson.manifestPath.split("/")[1];
+
+  // Tokenized manifest, catalog, genre filtering, and meta
+  const manifestRes = await handleWorkerRequest(new Request(`https://dupur.example/${token}/manifest.json`), testEnv);
+  assert.equal(manifestRes.status, 200);
+  assert.equal(manifestRes.headers.get("cache-control"), "private, no-store");
+  const manifest = await manifestRes.json();
+  assert.equal(manifest.id, "com.dupurmatinee.tollywood");
+  assert.equal(manifest.version, "2.3.0");
+  assert.equal(manifest.catalogs.length, 1);
+  assert.equal(manifest.catalogs[0].id, SINGLE_CATALOG_ID);
+
+  const catRes = await handleWorkerRequest(
+    new Request(`https://dupur.example/${token}/catalog/movie/dupur.catalog.json`),
+    testEnv,
+  );
+  assert.equal(catRes.status, 200);
+  assert.equal(catRes.headers.get("cache-control"), "private, no-store");
+  const catJson = await catRes.json();
+  assert.equal(catJson.metas.length, 30);
+  assert.ok(catJson.metas[0].poster.startsWith(`https://dupur.example/${token}/poster/`));
+  assert.ok(!JSON.stringify(catJson).includes("tmdb_key"));
+
+  const rayCatRes = await handleWorkerRequest(
+    new Request(`https://dupur.example/${token}/catalog/movie/dupur.catalog/genre=Satyajit%20Ray%20Classics.json`),
+    testEnv,
+  );
+  assert.equal(rayCatRes.status, 200);
+  const rayCat = await rayCatRes.json();
+  assert.equal(rayCat.metas.length, 5);
+
+  const metaRes = await handleWorkerRequest(
+    new Request(`https://dupur.example/${token}/meta/movie/tt0048473.json`),
+    testEnv,
+  );
+  assert.equal(metaRes.status, 200);
+  const metaJson = await metaRes.json();
+  assert.equal(metaJson.meta.name, "Pather Panchali");
+
+  // Static timing-safe INSTALL_TOKEN works too
+  const staticManifestRes = await handleWorkerRequest(
+    new Request(`https://dupur.example/${testEnv.INSTALL_TOKEN}/manifest.json`),
+    testEnv,
+  );
+  assert.equal(staticManifestRes.status, 200);
+
+  // Tampered token fails closed
+  const badTokenRes = await handleWorkerRequest(
+    new Request("https://dupur.example/dm1.invalidtokenvalue00000000000000000000000000000/manifest.json"),
+    testEnv,
+  );
+  assert.equal(badTokenRes.status, 404);
+
+  // /api/collection emits HMAC-signed web poster URLs
+  const colRes = await handleWorkerRequest(new Request("https://dupur.example/api/collection"), testEnv);
+  assert.equal(colRes.status, 200);
+  const colJson = await colRes.json();
+  assert.equal(colJson.totalIncluded, 92);
+  assert.match(colJson.films[0].posterUrl, /^\/poster\/.+\?exp=\d+&sig=[A-Za-z0-9_-]+$/);
+
+  const sumRes = await handleWorkerRequest(new Request("https://dupur.example/api/summary"), testEnv);
+  assert.equal(sumRes.status, 200);
+  const sumJson = await sumRes.json();
+  assert.equal(sumJson.totalCandidatesEvaluated, 119);
+  assert.equal(sumJson.includedCount, 92);
+  assert.equal(sumJson.excludedCount, 27);
+  assert.equal(sumJson.allConsidered.length, 119);
+  assert.equal(sumJson.homeRowSnapshot.hitGoldenPercent, 70);
+  assert.equal(sumJson.homeRowSnapshot.otherPercent, 30);
+  assert.ok(sumJson.verificationSummary.includes("119 Considered -> 92 Included"));
+
+  const headRes = await handleWorkerRequest(new Request("https://dupur.example/api/health", { method: "HEAD" }), testEnv);
+  assert.equal(headRes.status, 200);
+  assert.equal(await headRes.text(), "");
+});

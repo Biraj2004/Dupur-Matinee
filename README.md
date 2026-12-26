@@ -1,0 +1,96 @@
+<div align="center">
+  <img src="assets/brand/dupur-matinee-logo.svg" alt="Dupur Matinee emblem" width="88" height="88" />
+
+  <h1>Dupur Matinee <span lang="bn">(দুপুর ম্যাটিনি)</span></h1>
+
+  <p><strong>Rule-Based Bengali Cinema Archive &amp; Single-Catalog Stremio / Nuvio Addon</strong></p>
+
+  <p>
+    <a href="#stremio--nuvio-addon">Install Addon</a> ·
+    <a href="docs/RULEBOOK.md">Rulebook (v2.3.0)</a> ·
+    <a href="docs/ARCHITECTURE.md">Architecture</a> ·
+    <a href="SECURITY.md">Security</a> ·
+    <a href="#credits--upstream-attributions">Credits</a>
+  </p>
+
+  <p>
+    <a href="docs/RULEBOOK.md"><img src="https://img.shields.io/badge/rulebook-v2.3.0-B8432E?style=flat-square" alt="Rulebook v2.3.0" /></a>
+    <a href="tsconfig.json"><img src="https://img.shields.io/badge/TypeScript-strict-3178C6?style=flat-square&amp;logo=typescript&amp;logoColor=white" alt="Strict TypeScript" /></a>
+    <a href="cloudflare.config.ts"><img src="https://img.shields.io/badge/Cloudflare-Workers%20Free%20(%240)-F38020?style=flat-square&amp;logo=cloudflareworkers&amp;logoColor=white" alt="Cloudflare Workers Free" /></a>
+    <a href="src/stremio/protocol.ts"><img src="https://img.shields.io/badge/clients-Stremio%20%26%20Nuvio-181A1F?style=flat-square" alt="Stremio and Nuvio" /></a>
+    <a href="SECURITY.md"><img src="https://img.shields.io/badge/security-Zero--Key%20Exposure-176357?style=flat-square" alt="Zero Key Exposure" /></a>
+    <a href="PRIVACY.md"><img src="https://img.shields.io/badge/privacy-Zero--DB-176357?style=flat-square" alt="Zero Database" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--or--later-8C6D3F?style=flat-square" alt="AGPL-3.0-or-later" /></a>
+  </p>
+</div>
+
+---
+
+## Overview
+
+**Dupur Matinee** curates the defining Bengali cinema archive across three transparent, rule-verified tracks (**`119` candidates evaluated → `92` included**, strictly `>= 2000` except Satyajit Ray):
+
+1. **Peak Commercial Tollywood (`2002–2018`):** Single-screen & TV-era staples starring Dev, Jeet, and contemporaries (`Foundation 2002–2006`, `Golden Peak 2007–2013`, `Late Wave 2014–2018`).
+2. **Bengali Detective & Mystery (`>= 2000` + Ray Feludas):** Feluda, Byomkesh Bakshi, Shabor, Sonada, Kakababu (`>= 2000`, extending beyond 2018), and all `4` Eken Babu theatrical films. Pre-2000 films remain strictly reserved for Satyajit Ray.
+3. **Satyajit Ray Classics (Top 5 Cap):** Top 5 highest-scoring Satyajit Ray masterworks selected deterministically.
+
+Every inclusion, Featured badge, exclusion reason, and daily home-screen order is computed dynamically by [`RulebookEngine`](src/rules/engine.ts) and audited publicly on `/summary`.
+
+---
+
+## Visual Architecture & Curation Pipeline
+
+<p align="center">
+  <img src="assets/diagrams/architecture-overview.svg" alt="Dupur Matinee Cloudflare Workers Architecture and PostersPlus Proxy" width="880" />
+</p>
+
+<p align="center">
+  <img src="assets/diagrams/rulebook-pipeline.svg" alt="Dupur Matinee Rulebook Curation Pipeline" width="880" />
+</p>
+
+---
+
+## Stremio & Nuvio Addon
+
+Install once to get **one clean catalog row** (`Dupur Matinee`) on your home screen, with built-in genre filters (`Featured`, `Golden Peak (2007-2013)`, `Detective & Mystery`, `Satyajit Ray Classics`, `Foundation (2002-2006)`, `Late Wave (2014-2018)`):
+
+- **1-Year Encrypted Manifest URL:** Clicking **Install in Stremio** or copying the card URL uses a stateless HKDF-SHA-256 + AES-256-GCM token (`https://<your-worker-host>/dm1.<token>/manifest.json`) valid for **365 days** with explicit expiration date & time displayed on screen (`private, no-store` response headers, same-origin & rate-limit guards matching UnifiedMeta).
+- **70/30 Tiered Daily Shuffle:** At `00:00 IST`, opening home-screen cards rotate deterministically using a **70% Hit / Golden Hit (`21` per `30` cards) + 30% Detective, Satyajit Ray & Other canon (`9` per `30` cards)** cadence prioritizing verified **Headliners** (`Featured` or `>= 84.0` score) with anti-repeat protection against yesterday's top leads.
+
+### Pre-Built Poster Service
+
+Movie posters across both the web archive and Stremio/Nuvio cards are served through `/poster/:id` backed by **PostersPlus**, Cloudflare Edge Cache (`caches.default`), SHA-256 placeholder protection, and automatic `302` fallback to verified TMDB artwork (`image.tmdb.org`). Only allowlisted canon IDs are served, and upstream API keys stay exclusively in Cloudflare Secrets.
+
+---
+
+## Local Development & Deployment
+
+Use Node.js `22.23+`, `24.22+`, or `26.12+` (see [package.json](package.json)).
+
+```powershell
+npm ci
+Copy-Item .dev.vars.example .dev.vars
+# Add TMDB_API_KEY, MDBLIST_API_KEY, and 64-hex PUBLIC_SETUP_KEY inside ignored .dev.vars
+npm run typecheck
+npm run lint
+npm test
+npm run dev
+```
+
+To build and verify Cloudflare Workers packaging:
+
+```powershell
+npm run build
+npx cf deploy --dry-run
+```
+
+For production on **Cloudflare Workers Free (`$0`)**, configure `PUBLIC_SETUP_KEY`, `TMDB_API_KEY`, and `MDBLIST_API_KEY` under **Settings → Variables and Secrets** and deploy with `npx cf deploy`.
+
+---
+
+## Credits & Upstream Attributions
+
+- **Author & Maintainer:** **Biraj Sarkar** ([iambiraj.vercel.app](https://iambiraj.vercel.app) · [@Biraj2004](https://github.com/Biraj2004))
+- **Data & Verification Sources:** [The Movie Database (TMDB)](https://www.themoviedb.org/), [IMDb](https://www.imdb.com/), [Letterboxd](https://letterboxd.com/), [Wikipedia Bengali Film Lists](https://en.wikipedia.org/wiki/List_of_Bengali_films), and official Bengali music label archives.
+- **Artwork & Ecosystem Upstreams:** [UmbraProjects/PostersPlus](https://github.com/UmbraProjects/PostersPlus), [Stremio Addon SDK](https://github.com/Stremio/stremio-addon-sdk), [Nuvio](https://github.com/NuvioMedia/NuvioMobile), [Biraj2004/UNI-Metadata-Sync](https://github.com/Biraj2004/UNI-Metadata-Sync), and [Biraj2004/Unified-Poster--Addon](https://github.com/Biraj2004/Unified-Poster--Addon).
+- **License:** [GNU AGPL-3.0-or-later](LICENSE).
