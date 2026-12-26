@@ -18,10 +18,14 @@
     "node": "^22.23.0 || ^24.22.0 || ^26.12.0"
   },
   "scripts": {
+    "sync:catalog": "node scripts/sync-considered-txt.mjs",
+    "predev": "node scripts/sync-considered-txt.mjs",
     "dev": "cf dev --host 127.0.0.1 --port 8787 --strictPort",
+    "prebuild": "node scripts/sync-considered-txt.mjs",
     "build": "cf build",
-    "lint": "vp lint src tests",
+    "lint": "vp lint src tests scripts",
     "typecheck": "cf workers types && tsc --noEmit && tsc --project tsconfig.browser.json",
+    "pretest": "node scripts/sync-considered-txt.mjs",
     "test": "node --test --test-isolation=none tests/*.test.mjs",
     "deploy:dry-run": "cf deploy --dry-run",
     "deploy": "cf deploy"
