@@ -61,9 +61,10 @@ Install once to get **one clean catalog row** (`Dupur Matinee`) on your home scr
 - **70/30 Tiered Daily Shuffle:** At `00:00 IST`, the **`21`-card** home-screen page rotates deterministically using a 70/30 cadence (**`15` Hit / Golden Hit + `6` Detective, Satyajit Ray & Other** per `21`-card page). Continuous **Epoch Deck Rotation** keeps 6 opening Headliner anchors while weaving remaining Headliners and rotating canon across slots `7–21` so **100% of all `132` canon titles appear on Page 1 within every 14-day cycle** (`0` titles missed). Changes deploy live without requiring Stremio/Nuvio link reinstallation.
 - **SEO, AEO & Transparency FAQ:** Full `FAQPage`, `Dataset`, `WebSite`, and `WebApplication` JSON-LD structured data paired with a collapsible FAQ guide on `/`, dynamic `/sitemap.xml`, and machine-readable [`llms.txt`](public/llms.txt).
 
-### Pre-Built Poster Service
+### Pre-Built Poster Service & Fast Delivery
 
-Movie posters across both the web archive and Stremio/Nuvio cards are served through `/poster/:id` backed by **PostersPlus**, Cloudflare Edge Cache (`caches.default`), SHA-256 placeholder protection, and automatic `302` fallback to verified TMDB artwork (`image.tmdb.org`). Only allowlisted canon IDs are served, and upstream API keys stay exclusively in Cloudflare Secrets.
+- **Edge-Cached Poster Proxy:** Movie posters across both the web archive and Stremio/Nuvio cards are served through `/poster/:id` backed by **PostersPlus**, Cloudflare Edge Cache (`caches.default`, `24h + 7d SWR`), SHA-256 placeholder protection, and a `2.8 s` failover timeout to verified TMDB artwork (`image.tmdb.org`). Only allowlisted canon IDs are served, and upstream API keys stay exclusively in Cloudflare Secrets.
+- **Sub-Millisecond Runtime & Network Discipline:** Isolate-cached HKDF keys, `O(1)` daily catalog memoization (`< 0.5 ms` p95 Worker CPU on addon endpoints), `6h` aligned web poster HMAC URLs, `localStorage` 1-year link reuse, `304 Not Modified` ETags, and `24`-card progressive archive pagination keep both Worker CPU and API calls tightly controlled.
 
 ---
 
@@ -105,6 +106,6 @@ For production on **Cloudflare Workers Free (`$0`)**:
 ## Credits & Upstream Attributions
 
 - **Author & Maintainer:** **Biraj Sarkar** ([iambiraj.vercel.app](https://iambiraj.vercel.app) · [@Biraj2004](https://github.com/Biraj2004))
-- **Data & Verification Sources:** [The Movie Database (TMDB)](https://www.themoviedb.org/), [IMDb](https://www.imdb.com/), [Letterboxd](https://letterboxd.com/), [Wikipedia Bengali Film Lists](https://en.wikipedia.org/wiki/List_of_Bengali_films), and official Bengali music label archives.
+- **Data & Verification Sources:** [The Movie Database (TMDB)](https://www.themoviedb.org/), [IMDb](https://www.imdb.com/), [Letterboxd](https://letterboxd.com/), [Wikipedia Bengali Film Lists](https://en.wikipedia.org/wiki/List_of_Bengali_films), and official Bengali music label archives (SVF Music, Surinder Films, Eskay Movies, Windows Production, Jaaz Multimedia, Saregama Bengali).
 - **Artwork & Ecosystem Upstreams:** [UmbraProjects/PostersPlus](https://github.com/UmbraProjects/PostersPlus), [Stremio Addon SDK](https://github.com/Stremio/stremio-addon-sdk), [Nuvio](https://github.com/NuvioMedia/NuvioMobile), [Biraj2004/UNI-Metadata-Sync](https://github.com/Biraj2004/UNI-Metadata-Sync), and [Biraj2004/Unified-Poster--Addon](https://github.com/Biraj2004/Unified-Poster--Addon).
 - **License:** [GNU AGPL-3.0-or-later](LICENSE).

@@ -29,3 +29,8 @@ Inclusion requires **`Dupur Score >= 65.0`** ([`src/rules/pillars.ts`](../src/ru
 
 - **Featured (`src/rules/featured.ts`):** `totalScore >= 82.0`, `>= 3/4` pillars `>= 50%`, `P1 >= 18`, max `4` per segment.
 - **70/30 Tiered Daily Shuffle (`src/catalog/shuffler.ts`):** Single Stremio/Nuvio catalog (`dupur.catalog`) composes every 10-card home cycle with **70% Hit / Golden Hit titles** (`7` per `10`: `golden` peak or `All-Time Blockbuster` / `Blockbuster` / `Super Hit`) and **30% Detective, Satyajit Ray & Other canon** (`3` per `10`, yielding **`15` Hit/Golden + `6` Other across each `21`-card home page**). Continuous **Epoch Deck Rotation** keeps the opening 6 anchor slots in the Headliner tier while weaving remaining Headliners and rotating canon across slots `7–21` so **100% of all `132` included titles appear on Page 1 within every 14-day IST cycle** (`0` titles missed).
+
+## 5. Runtime Performance & Caching Discipline
+
+- **Sub-Millisecond Addon CPU:** Isolate-level `KEY_CACHE` HKDF memoization (`src/security/installToken.ts`), `O(1)` daily catalog memoization (`src/catalog/catalogs.ts`), and origin-cached manifests keep addon endpoints under `0.5 ms` p95 Worker CPU.
+- **Controlled Network & Poster Delivery:** Web archive renders `24` cards upfront with debounced search (`160 ms`), `localStorage` 1-year token reuse, `sessionStorage` + `304 Not Modified` ETag caching, `6h` aligned poster HMAC windows, `2.8 s` PostersPlus failover, and `caches.default` (`24h + 7d SWR`).

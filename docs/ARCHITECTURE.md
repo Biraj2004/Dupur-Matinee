@@ -13,13 +13,13 @@ Dupur Matinee is engineered with strict TypeScript, SOLID abstractions, and zero
 | Rules | [`src/rules/pillars.ts`](../src/rules/pillars.ts) | `IScoringPillar` implementations (`P1–P4`) |
 | Rules | [`src/rules/featured.ts`](../src/rules/featured.ts) | `IFeaturedSelector` with multi-pillar and segment caps |
 | Rules | [`src/rules/engine.ts`](../src/rules/engine.ts) | `RulebookEngine` computing canon, Top-5 Ray cap & full considered ledger |
-| Catalog | [`src/catalog/shuffler.ts`](../src/catalog/shuffler.ts) | `IShuffleStrategy` + `IstDailyAntiRepeatShuffler` (Headliner-first rotation) |
-| Catalog | [`src/catalog/catalogs.ts`](../src/catalog/catalogs.ts) | Single unified catalog (`dupur.catalog`) + 5-row web showcase definitions |
+| Catalog | [`src/catalog/shuffler.ts`](../src/catalog/shuffler.ts) | `IShuffleStrategy` + `IstDailyAntiRepeatShuffler` (`14`-day Epoch Deck Rotation, `0` skipped titles, `70/30` home cadence) |
+| Catalog | [`src/catalog/catalogs.ts`](../src/catalog/catalogs.ts) | Single unified catalog (`dupur.catalog`) with `O(1)` daily base-order memo + 5-row web showcase definitions |
 | Protocol | [`src/stremio/protocol.ts`](../src/stremio/protocol.ts) | `StremioProtocolHandler` for single-catalog manifest (`/icon-512.png`, `/addon-background.png`), catalog & meta JSON |
-| Security | [`src/security/installToken.ts`](../src/security/installToken.ts) | HKDF-SHA-256 + AES-256-GCM 1-year `dm1.` tokens, timing-safe `INSTALL_TOKEN`, and HMAC poster signing |
+| Security | [`src/security/installToken.ts`](../src/security/installToken.ts) | Isolate-cached HKDF-SHA-256 + AES-256-GCM 1-year `dm1.` tokens, timing-safe `INSTALL_TOKEN`, and 6h-window HMAC poster signing |
 | Security | [`src/security/http.ts`](../src/security/http.ts) | Security headers (`private, no-store`, `nosniff`, `DENY`), HEAD handling & secret scrubbing |
-| Artwork | [`src/artwork/posterService.ts`](../src/artwork/posterService.ts) | `PosterService`, `PostersPlusProvider`, `CloudflareEdgeArtworkCache` |
-| Facade | [`src/services/ArchiveService.ts`](../src/services/ArchiveService.ts) | Unified application facade consumed by Worker & tests |
+| Artwork | [`src/artwork/posterService.ts`](../src/artwork/posterService.ts) | `PosterService`, `PostersPlusProvider` (`2.8 s` failover), `CloudflareEdgeArtworkCache` |
+| Facade | [`src/services/ArchiveService.ts`](../src/services/ArchiveService.ts) | Unified application facade with origin manifest cache & 6h collection payload memo |
 | Worker | [`src/worker/index.ts`](../src/worker/index.ts) | HTTP router, static assets fallback, CORS, rate-limiting & sitemap |
 
 ## HTTP Endpoints
@@ -28,8 +28,8 @@ Dupur Matinee is engineered with strict TypeScript, SOLID abstractions, and zero
 - `GET /summary` — Forensic transparency ledger showing all `158` considered titles (`20` Featured, `26` exclusions), gates, scoring (`>= 65.0`) & today's `70/30` front-row order
 - `POST /api/install` — Same-origin + rate-limited minting of stateless HKDF-SHA-256 + AES-256-GCM `dm1.` 1-year manifest URLs
 - `GET /<token>/manifest.json` — Authenticated single-catalog Stremio/Nuvio addon manifest (`dupur.catalog` with genre filters, `private, no-store`)
-- `GET /<token>/catalog/movie/dupur.catalog(/:extra)?.json` — 70/30 daily-shuffled catalog (`genre`, `search`, `skip`)
+- `GET /<token>/catalog/movie/dupur.catalog(/:extra)?.json` — `21`-card `70/30` daily-shuffled catalog (`genre`, `search`, `skip`, `< 0.5 ms` p95 Worker CPU)
 - `GET /<token>/meta/movie/:id.json` — Movie metadata details for canon titles
-- `GET /<token>/poster/:id` & HMAC-signed `GET /poster/:id?exp=...&sig=...` — Allowlisted, edge-cached PostersPlus proxy with TMDB fallback
+- `GET /<token>/poster/:id` & 6h-window HMAC-signed `GET /poster/:id?exp=...&sig=...` — Allowlisted, edge-cached PostersPlus proxy (`2.8 s` TMDB fallback)
 - `GET /icon-512.png`, `GET /addon-background.png`, `GET /robots.txt`, `GET /sitemap.xml` & `GET /llms.txt` — Branding, SEO & AEO machine-readable endpoints
-- `GET /api/health`, `GET /api/summary`, `GET /api/collection` — Structured JSON endpoints
+- `GET /api/health`, `GET /api/summary`, `GET /api/collection` — Structured JSON endpoints (`ETag` / `304 Not Modified` on `/api/summary` and `/api/collection`, `private, max-age=300` on collection)

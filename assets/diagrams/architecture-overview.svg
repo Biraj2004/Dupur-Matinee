@@ -18,7 +18,7 @@
   <text x="66" y="312" font-family="monospace" font-size="11.5" fill="#5D584F">/ (Install + 5 Rows + FAQ)</text>
   <text x="66" y="332" font-family="monospace" font-size="11.5" fill="#5D584F">/summary (Transparency)</text>
   <text x="66" y="352" font-family="monospace" font-size="11.5" fill="#5D584F">POST /api/install</text>
-  <text x="66" y="372" font-family="monospace" font-size="11.5" fill="#5D584F">/api/collection · /summary</text>
+  <text x="66" y="372" font-family="monospace" font-size="11.5" fill="#5D584F">/api/collection · /summary (304)</text>
 
   <!-- Worker Core -->
   <rect x="318" y="114" width="320" height="270" rx="14" fill="#181A1F"/>
@@ -29,11 +29,11 @@
 
   <rect x="342" y="232" width="272" height="54" rx="8" fill="#252830" stroke="#3B3F4A"/>
   <text x="356" y="254" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#FAF7F0">IstDailyAntiRepeatShuffler</text>
-  <text x="356" y="273" font-family="system-ui, sans-serif" font-size="11.5" fill="#C7C0B4">00:00 IST seed · 70% Hit / 30% Other mix</text>
+  <text x="356" y="273" font-family="system-ui, sans-serif" font-size="11.5" fill="#C7C0B4">14-Day Epoch Deck · 21/pg (70/30)</text>
 
   <rect x="342" y="300" width="272" height="64" rx="8" fill="#B8432E"/>
   <text x="356" y="322" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#FAF7F0">InstallToken &amp; PosterService</text>
-  <text x="356" y="341" font-family="system-ui, sans-serif" font-size="11.5" fill="#FCECE8">HKDF+AES-256-GCM 1-yr · HMAC web posters</text>
+  <text x="356" y="341" font-family="system-ui, sans-serif" font-size="11.5" fill="#FCECE8">Cached HKDF/AES-GCM · 6h HMAC Posters</text>
   <text x="356" y="356" font-family="system-ui, sans-serif" font-size="11.5" fill="#FCECE8">3x Rate Limiters · SHA-256 stub guard</text>
 
   <!-- Upstream & Cache -->
@@ -45,7 +45,7 @@
   <rect x="698" y="210" width="214" height="82" rx="12" fill="#F4EFE4" stroke="#D8CEBC" stroke-width="1.5"/>
   <text x="716" y="238" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#181A1F">PostersPlus Upstream</text>
   <text x="716" y="259" font-family="system-ui, sans-serif" font-size="12" fill="#5D584F">Pre-configured + Worker Secrets</text>
-  <text x="716" y="277" font-family="system-ui, sans-serif" font-size="12" fill="#5D584F">redirect: manual · 4 MiB max</text>
+  <text x="716" y="277" font-family="system-ui, sans-serif" font-size="12" fill="#5D584F">2.8s timeout · redirect: manual · 4 MiB</text>
 
   <rect x="698" y="306" width="214" height="78" rx="12" fill="#F4EFE4" stroke="#D8CEBC" stroke-width="1.5"/>
   <text x="716" y="334" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#181A1F">TMDB Fallback CDN</text>
