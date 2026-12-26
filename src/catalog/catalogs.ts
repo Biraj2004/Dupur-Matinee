@@ -145,7 +145,7 @@ export class CatalogRegistry {
       otherCountInPage,
       hitGoldenPercent: Math.round((hitGoldenCountInPage / denom) * 1000) / 10,
       otherPercent: Math.round((otherCountInPage / denom) * 1000) / 10,
-      topPreviewTitles: items.slice(0, 15).map((film, idx) => ({
+      topPreviewTitles: items.slice(0, pageLimit).map((film, idx) => ({
         rank: idx + 1,
         imdbId: film.candidate.imdbId ?? `tmdb:${film.candidate.tmdbId}`,
         title: film.candidate.title,

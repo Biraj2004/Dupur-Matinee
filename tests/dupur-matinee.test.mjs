@@ -309,6 +309,7 @@ test("Worker enforces UnifiedMeta token security, 1-year minting, signed posters
   assert.equal(sumJson.excludedCount, 26);
   assert.equal(sumJson.allConsidered.length, 158);
   assert.equal(sumJson.homeRowSnapshot.pageSizeAnalyzed, 21);
+  assert.equal(sumJson.homeRowSnapshot.topPreviewTitles.length, 21);
   assert.equal(sumJson.homeRowSnapshot.hitGoldenCountInPage, 15);
   assert.equal(sumJson.homeRowSnapshot.otherCountInPage, 6);
   assert.ok(sumJson.verificationSummary.includes("158 Considered -> 132 Included"));
