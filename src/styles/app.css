@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #faf7f0;
+  --color-surface: #fffdf9;
+  --color-surface-muted: #f2ece0;
+  --color-ink: #181a1f;
+  --color-ink-muted: #524d45;
+  --color-rule: #ded4c2;
+  --color-accent: #b8432e;
+  --color-accent-hover: #993320;
+  --color-brass: #7f6134;
+  --color-ledger-bg: #111419;
+  --color-ledger-surface: #181c23;
+  --color-ledger-border: #2b323e;
+  --color-ledger-text: #efebe2;
+  --color-ledger-muted: #a6a095;
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scrollbar-gutter: stable;
+    scroll-padding-top: 5.5rem;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    background-image: radial-gradient(circle at 50% -10%, rgba(184, 67, 46, 0.06), transparent 55%);
+  }
+
+  /* Restore explicit pointer affordance across interactive controls (Tailwind v4 Preflight defaults button to default cursor). */
+  a[href],
+  button:not(:disabled),
+  select:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  html.scroll-locked,
+  body.scroll-locked {
+    overflow: hidden;
+    touch-action: none;
+  }
+
+  body.scroll-locked {
+    position: fixed;
+    left: 0;
+    right: 0;
+    width: 100%;
+    top: calc(-1 * var(--scroll-lock-y, 0px));
+  }
+}
+
+@utility card-elevation {
+  box-shadow:
+    0 1px 2px rgba(24, 26, 31, 0.06),
+    0 14px 32px -12px rgba(24, 26, 31, 0.12);
+}
+
+@utility btn-tactile {
+  transition:
+    transform 130ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+  &:active:not(:disabled) {
+    transform: scale(0.975);
+  }
+}
+
+@utility btn-primary {
+  background-color: var(--color-accent);
+  color: var(--color-paper);
+  border: 1px solid #963321;
+  box-shadow:
+    0 1px 2px rgba(24, 26, 31, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  &:hover:not(:disabled) {
+    background-color: var(--color-accent-hover);
+    box-shadow:
+      0 3px 8px rgba(184, 67, 46, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+}
+
+@utility btn-secondary {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  border: 1px solid var(--color-rule);
+  box-shadow: 0 1px 2px rgba(24, 26, 31, 0.05);
+  &:hover:not(:disabled) {
+    background-color: var(--color-surface-muted);
+    border-color: rgba(24, 26, 31, 0.28);
+    box-shadow: 0 2px 6px rgba(24, 26, 31, 0.08);
+  }
+}
+
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.poster-card {
+  box-shadow: 0 1px 3px rgba(24, 26, 31, 0.05);
+  transition:
+    transform 220ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 220ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 180ms ease;
+}
+
+.poster-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(140, 109, 63, 0.55);
+  box-shadow:
+    0 6px 14px rgba(24, 26, 31, 0.08),
+    0 20px 34px -16px rgba(24, 26, 31, 0.2);
+}
+
+.row-scroller {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-rule) transparent;
+}
+
+.modal-panel {
+  animation: modal-enter 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes modal-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn-tactile,
+  .poster-card,
+  .modal-panel {
+    transition: none;
+    animation: none;
+  }
+  .poster-card:hover {
+    transform: none;
+  }
+}
