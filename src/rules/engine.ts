@@ -23,7 +23,7 @@ export const DEFAULT_RULEBOOK_CONFIG: EvaluatableRulebookConfig = {
   startYear: 2002,
   endYear: 2018,
   minRuntimeMinutes: 90,
-  inclusionScoreThreshold: 70,
+  inclusionScoreThreshold: 65,
   featuredScoreThreshold: 82,
   featuredMinPillarsAtHalf: 3,
   featuredMinCommercialPoints: 18,
@@ -240,7 +240,7 @@ export class RulebookEngine {
         tableName: "Bengali Detective Canon (Feluda, Byomkesh, Kakababu, Shabor, Sonada)",
         status: "USED",
         rawRows: detectiveConsidered,
-        reason: "Theatrical sleuth mystery track evaluated at >= 70.0 score floor",
+        reason: `Theatrical sleuth mystery track evaluated at >= ${this.config.inclusionScoreThreshold.toFixed(1)} score floor`,
       },
       {
         source: "TMDB + Criterion/IMDb",

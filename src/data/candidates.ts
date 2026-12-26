@@ -6219,5 +6219,1802 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "culturalMilestone": true,
       "milestoneNote": "100-day theatrical Super Hit starring Mithun Chakraborty & Ritwick Chakraborty"
     }
+  },
+  {
+    "slug": "prem-amar-2009",
+    "title": "Prem Amar",
+    "track": "commercial",
+    "year": 2009,
+    "releaseDate": "2009-10-09",
+    "runtimeMinutes": 136,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "mainstream-masala",
+    "tmdbId": 556218,
+    "imdbId": "tt1551631",
+    "posterPath": "/1nr4Q7F1De7KczKUKKdeQXiYoow.jpg",
+    "backdropPath": null,
+    "tmdbVoteAverage": 6.6,
+    "tmdbVoteCount": 7,
+    "tmdbPopularity": 0.3263,
+    "genres": [
+      "Romance"
+    ],
+    "director": "Raj Chakraborty",
+    "leadCast": [
+      "Soham Chakraborty",
+      "Paayel Sarkar",
+      "Biswajit Chakraborty",
+      "Laboni Sarkar"
+    ],
+    "overview": "A young man's quest for the love of his new neighbor is doomed.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Letterboxd",
+      "SVF Music"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Blockbuster",
+      "youtubeOfficialViews": 25000000,
+      "soundtrackLabel": "SVF Music",
+      "imdbRating": 7,
+      "imdbVotes": 914,
+      "letterboxdWatches": 351,
+      "letterboxdRating": 3.2,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "2009 blockbuster romantic tragedy launching Soham as solo star"
+    }
+  },
+  {
+    "slug": "amanush-2010",
+    "title": "Amanush",
+    "track": "commercial",
+    "year": 2010,
+    "releaseDate": "2010-04-30",
+    "runtimeMinutes": 157,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "mainstream-masala",
+    "tmdbId": 717936,
+    "imdbId": "tt1677695",
+    "posterPath": "/exHCbRkukek3neW71zIgD8517gW.jpg",
+    "backdropPath": "/h6KNIQbuqp7qVfOemUFyEUxeyaO.jpg",
+    "tmdbVoteAverage": 6.5,
+    "tmdbVoteCount": 4,
+    "tmdbPopularity": 0.839,
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "director": "Rajiv Kumar",
+    "leadCast": [
+      "Soham Chakraborty",
+      "Srabanti Chatterjee",
+      "Biswajit Chakraborty",
+      "Saswata Chatterjee"
+    ],
+    "overview": "Vinod, an orphan, finds his soul mate in Rhea, who cares a lot for him but loves Aditya. Dejected and irate, Vinod becomes a psychopath killer to win her over",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Letterboxd",
+      "SVF Music"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Super Hit",
+      "youtubeOfficialViews": 25000000,
+      "soundtrackLabel": "SVF Music",
+      "imdbRating": 6.4,
+      "imdbVotes": 506,
+      "letterboxdWatches": 304,
+      "letterboxdRating": 3.2,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "Soham & Srabanti suspense-romance chartbuster with 45M+ views"
+    }
+  },
+  {
+    "slug": "amanush-2-2015",
+    "title": "Amanush 2",
+    "track": "commercial",
+    "year": 2015,
+    "releaseDate": "2015-04-14",
+    "runtimeMinutes": 137,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "mainstream-masala",
+    "tmdbId": 578976,
+    "imdbId": "tt4654738",
+    "posterPath": "/p5HsITn1XPh8eaJGJ5Mn71mcMXs.jpg",
+    "backdropPath": "/hOanzCSFqtLvjGq0f3QPgTSQ9KQ.jpg",
+    "tmdbVoteAverage": 5,
+    "tmdbVoteCount": 2,
+    "tmdbPopularity": 0.856,
+    "genres": [
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "director": "Rajiv Kumar",
+    "leadCast": [
+      "Soham Chakraborty",
+      "Anindya Chatterjee",
+      "Paayel Sarkar",
+      "Surajit Sen"
+    ],
+    "overview": "A man struggles to stay on the straight and narrow after a troubled childhood and a stint in juvenile detention.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "SVF Music"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Flop",
+      "youtubeOfficialViews": 4500000,
+      "soundtrackLabel": "SVF Music",
+      "imdbRating": 6.1,
+      "imdbVotes": 268,
+      "letterboxdWatches": 0,
+      "letterboxdRating": 0,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": false
+    }
+  },
+  {
+    "slug": "le-halua-le-2012",
+    "title": "Le Halua Le",
+    "track": "commercial",
+    "year": 2012,
+    "releaseDate": "2012-04-13",
+    "runtimeMinutes": 146,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "mainstream-masala",
+    "tmdbId": 245134,
+    "imdbId": "tt2356426",
+    "posterPath": "/nX6rPWRPeFV0uOhwDsqLKG79Of2.jpg",
+    "backdropPath": "/yJnneU9QItg148xcMXjtPrzjwcM.jpg",
+    "tmdbVoteAverage": 6.8,
+    "tmdbVoteCount": 7,
+    "tmdbPopularity": 0.6003,
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Romance"
+    ],
+    "director": "Raja Chanda",
+    "leadCast": [
+      "Soham Chakraborty",
+      "Hiran Chatterjee",
+      "Paayel Sarkar",
+      "Mithun Chakraborty"
+    ],
+    "overview": "Love's wires are crossed in this hilarious caper; strategies and misunderstandings abound as the young protagonists struggle to navigate their way through life, land jobs, and find a place to live.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Letterboxd",
+      "SVF Music"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Hit",
+      "youtubeOfficialViews": 12000000,
+      "soundtrackLabel": "SVF Music",
+      "imdbRating": 5.7,
+      "imdbVotes": 474,
+      "letterboxdWatches": 341,
+      "letterboxdRating": 3,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "Mithun-Soham-Hiran comedy hit directed by Raja Chanda"
+    }
+  },
+  {
+    "slug": "one-2017",
+    "title": "One",
+    "track": "commercial",
+    "year": 2017,
+    "releaseDate": "2017-04-14",
+    "runtimeMinutes": 148,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "mainstream-masala",
+    "tmdbId": 452696,
+    "imdbId": "tt6958152",
+    "posterPath": "/bgmhpqV7S7e9rcAjrkpT39MWUR3.jpg",
+    "backdropPath": "/x4i2pgystz1Mq3NzWTEl8IR0bQM.jpg",
+    "tmdbVoteAverage": 6.2,
+    "tmdbVoteCount": 4,
+    "tmdbPopularity": 0.992,
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "director": "Birsa Dasgupta",
+    "leadCast": [
+      "Prosenjit Chatterjee",
+      "Yash Dasgupta",
+      "Supriyo Dutta",
+      "Nusrat Jahan"
+    ],
+    "overview": "The plot revolves around IPS Officer Ronojoy Bose, who wants to arrest Aditya Sen, an affluent scientist and son of minister of health who uses secret illegal medical practices for profit.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "SVF Music"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Hit",
+      "youtubeOfficialViews": 19000000,
+      "soundtrackLabel": "SVF Music",
+      "imdbRating": 6.2,
+      "imdbVotes": 397,
+      "letterboxdWatches": 0,
+      "letterboxdRating": 0,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "Poila Boishakh 2017 action-thriller starring Prosenjit & Yash Dasgupta"
+    }
+  },
+  {
+    "slug": "drishtikone-2018",
+    "title": "Drishtikone",
+    "track": "commercial",
+    "year": 2018,
+    "releaseDate": "2018-04-27",
+    "runtimeMinutes": 139,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "commercial-crossover",
+    "tmdbId": 521712,
+    "imdbId": "tt8146414",
+    "posterPath": "/lBwwBqUK5cRaidGN7LtZHOJUC8S.jpg",
+    "backdropPath": "/b3buJ9Ei06snc1iTKVQJCtJ575s.jpg",
+    "tmdbVoteAverage": 5.3,
+    "tmdbVoteCount": 3,
+    "tmdbPopularity": 0.4737,
+    "genres": [
+      "Mystery",
+      "Drama",
+      "Thriller",
+      "Romance"
+    ],
+    "director": "Kaushik Ganguly",
+    "leadCast": [
+      "Prosenjit Chatterjee",
+      "Rituparna Sengupta",
+      "Churni Ganguly",
+      "Kaushik Ganguly"
+    ],
+    "overview": "When Mr. Mitra, a successful lawyer, crosses paths with Ms. Sen, a complex woman, it marks the beginning of a unique relationship. What starts off as a professional association between a lawyer and a client soon evolves into a great friendship, and over time, something even more meaningful blossoms between the two. An astute examination of the intricacies of a relationship, Drishtikone is the story of a romance unlike any other.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Letterboxd",
+      "Surinder Films"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Super Hit",
+      "youtubeOfficialViews": 3500000,
+      "soundtrackLabel": "Surinder Films",
+      "imdbRating": 6.5,
+      "imdbVotes": 598,
+      "letterboxdWatches": 290,
+      "letterboxdRating": 3.3,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "Kaushik Ganguly superhit reuniting Prosenjit Chatterjee & Rituparna Sengupta"
+    }
+  },
+  {
+    "slug": "raja-rani-raji-2018",
+    "title": "Raja Rani Raji",
+    "track": "commercial",
+    "year": 2018,
+    "releaseDate": "2018-03-23",
+    "runtimeMinutes": 133,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "mainstream-masala",
+    "tmdbId": 525600,
+    "imdbId": "tt14773324",
+    "posterPath": "/eUGrP6OLTWrWz2UI4DmUZAtABXU.jpg",
+    "backdropPath": "/kDCRuUptMPIulJq8RSUqO07xxA6.jpg",
+    "tmdbVoteAverage": 4.5,
+    "tmdbVoteCount": 2,
+    "tmdbPopularity": 1.1454,
+    "genres": [
+      "Romance",
+      "Drama"
+    ],
+    "director": "Rajiv Kumar",
+    "leadCast": [
+      "Bonny Sengupta",
+      "Rittika Sen",
+      "Yash Dasgupta",
+      "Biswajit Chakraborty"
+    ],
+    "overview": "Raja Rani Raji is a Bengali movie starring Bonny Sengupta and Rittika Sen in prominent roles. It is a romantic drama directed by Rajib Kumar Biswas.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "SVF Music"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Semi-Hit",
+      "youtubeOfficialViews": 8500000,
+      "soundtrackLabel": "SVF Music",
+      "imdbRating": 6.7,
+      "imdbVotes": 68,
+      "letterboxdWatches": 0,
+      "letterboxdRating": 0,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": false
+    }
+  },
+  {
+    "slug": "villain-2018",
+    "title": "Villain",
+    "track": "commercial",
+    "year": 2018,
+    "releaseDate": "2018-10-12",
+    "runtimeMinutes": 135,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "mainstream-masala",
+    "tmdbId": 572930,
+    "imdbId": "tt9760934",
+    "posterPath": "/4ymJHjBdIk9ucgyZ0Gy3puqe8MB.jpg",
+    "backdropPath": "/v1kkMsU4v8bRZgqWEla6bycZOxD.jpg",
+    "tmdbVoteAverage": 6.7,
+    "tmdbVoteCount": 3,
+    "tmdbPopularity": 0.5194,
+    "genres": [
+      "Action",
+      "Thriller"
+    ],
+    "director": "Baba Yadav",
+    "leadCast": [
+      "Ankush Hazra",
+      "Mimi Chakraborty",
+      "Rittika Sen",
+      "Mousumi Saha"
+    ],
+    "overview": "On a flight back from Singapore, Riya meets Sneha, and the two soon hit it off. On reaching Kolkata, Riya meets Sneha's fiance Joy, and is stunned by the uncanny resemblance between him and her own boyfriend Raja. Intrigued, she sets out to find the truth about Raja and Joy.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "SVF Music"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Hit",
+      "youtubeOfficialViews": 20000000,
+      "soundtrackLabel": "SVF Music",
+      "imdbRating": 5.6,
+      "imdbVotes": 1390,
+      "letterboxdWatches": 0,
+      "letterboxdRating": 0,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "2018 Ankush Hazra dual-shade thriller with SVF Music hit Shudhu Tui"
+    }
+  },
+  {
+    "slug": "haripada-bandwala-2016",
+    "title": "Haripada Bandwala",
+    "track": "commercial",
+    "year": 2016,
+    "releaseDate": "2016-12-23",
+    "runtimeMinutes": 140,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "mainstream-masala",
+    "tmdbId": 452403,
+    "imdbId": "tt6786690",
+    "posterPath": "/12HPDM7lAfyrs4wAj6fu63Ue3q5.jpg",
+    "backdropPath": "/o4rOwjzmJBRxoQR4JXe2ptZRdRS.jpg",
+    "tmdbVoteAverage": 2.9,
+    "tmdbVoteCount": 4,
+    "tmdbPopularity": 0.4337,
+    "genres": [
+      "Drama",
+      "Comedy"
+    ],
+    "director": "Pathikrit Basu",
+    "leadCast": [
+      "Ankush Hazra",
+      "Nusrat Jahan",
+      "Kharaj Mukherjee",
+      "Rajatabha Dutta"
+    ],
+    "overview": "A powerful hoodlum kidnaps Haripada, a common Bandwala, and forces him to pretend to be his hot girlfriend Sweety's lover so that he can mislead his suspicious and jealous wife.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Letterboxd",
+      "SVF Music"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Flop",
+      "youtubeOfficialViews": 25000000,
+      "soundtrackLabel": "SVF Music",
+      "imdbRating": 4.4,
+      "imdbVotes": 371,
+      "letterboxdWatches": 254,
+      "letterboxdRating": 2.8,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": false
+    }
+  },
+  {
+    "slug": "bolo-dugga-maiki-2017",
+    "title": "Bolo Dugga Maiki",
+    "track": "commercial",
+    "year": 2017,
+    "releaseDate": "2017-09-22",
+    "runtimeMinutes": 154,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "mainstream-masala",
+    "tmdbId": 519267,
+    "imdbId": "tt8016500",
+    "posterPath": "/sLqZf4xcHZjJeL9jIDC64ljPSXl.jpg",
+    "backdropPath": "/etiYFN4arY8uGX6lcPtzyyS0qG2.jpg",
+    "tmdbVoteAverage": 5.7,
+    "tmdbVoteCount": 3,
+    "tmdbPopularity": 1.6805,
+    "genres": [
+      "Romance",
+      "Comedy",
+      "Family",
+      "Drama"
+    ],
+    "director": "Raj Chakraborty",
+    "leadCast": [
+      "Ankush Hazra",
+      "Nusrat Jahan",
+      "Paran Banerjee",
+      "Rajdeep Ghosh"
+    ],
+    "overview": "Bolo Dugga Maiki is an entertaining movie about Samya who always leads his life as a liar. However, when he meets a gorgeous girl in a train, Uma, his life changes in the blessings of Ma Durga.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Letterboxd",
+      "SVF Music"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Hit",
+      "youtubeOfficialViews": 25000000,
+      "soundtrackLabel": "SVF Music",
+      "imdbRating": 5.3,
+      "imdbVotes": 371,
+      "letterboxdWatches": 239,
+      "letterboxdRating": 3,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "Durga Puja SVF comedy featuring Arijit Singh chartbuster Dugga Ma"
+    }
+  },
+  {
+    "slug": "ki-kore-toke-bolbo-2016",
+    "title": "Ki Kore Toke Bolbo",
+    "track": "commercial",
+    "year": 2016,
+    "releaseDate": "2016-02-12",
+    "runtimeMinutes": 144,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "mainstream-masala",
+    "tmdbId": 555350,
+    "imdbId": "tt5373192",
+    "posterPath": "/9wnWt5O1DVmGuhVthBNcyBYupTX.jpg",
+    "backdropPath": "/tUOERuLimCSlVJluFCQlVmNZsVs.jpg",
+    "tmdbVoteAverage": 6,
+    "tmdbVoteCount": 2,
+    "tmdbPopularity": 1.3384,
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Romance"
+    ],
+    "director": "Ravi Kinagi",
+    "leadCast": [
+      "Ankush Hazra",
+      "Mimi Chakraborty",
+      "Kharaj Mukherjee",
+      "Shantilal Mukherjee"
+    ],
+    "overview": "A woman wants to divorce her husband, but is forced to live with him for six months first. Will she long to be with the one she loves, or will she learn to love the one she's with?",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Letterboxd",
+      "SVF Music"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Hit",
+      "youtubeOfficialViews": 10000000,
+      "soundtrackLabel": "SVF Music",
+      "imdbRating": 5.9,
+      "imdbVotes": 374,
+      "letterboxdWatches": 252,
+      "letterboxdRating": 3,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "Ankush Hazra & Mimi Chakraborty Valentine weekend SVF success"
+    }
+  },
+  {
+    "slug": "kanamachi-2013",
+    "title": "Kanamachi",
+    "track": "commercial",
+    "year": 2013,
+    "releaseDate": "2013-03-15",
+    "runtimeMinutes": 160,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "mainstream-masala",
+    "tmdbId": 578360,
+    "imdbId": "tt2770974",
+    "posterPath": "/yXhXdsJHSm02hMmYw1kggYjnnLB.jpg",
+    "backdropPath": "/o3bsnbVaXcHVHV0xxfSl575NhvT.jpg",
+    "tmdbVoteAverage": 5.9,
+    "tmdbVoteCount": 4,
+    "tmdbPopularity": 0.5966,
+    "genres": [
+      "Action",
+      "Drama",
+      "Romance"
+    ],
+    "director": "Raj Chakraborty",
+    "leadCast": [
+      "Abir Chatterjee",
+      "Ankush Hazra",
+      "Srabanti Chatterjee",
+      "Saayoni Ghosh"
+    ],
+    "overview": "Abir, a young ABP photojournalist, gets entangled in a political conspiracy when he witnesses Naxalites robbing a local bank. Is Abir's friend the culprit?",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Eskay Music"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Hit",
+      "youtubeOfficialViews": 6000000,
+      "soundtrackLabel": "Eskay Music",
+      "imdbRating": 6.8,
+      "imdbVotes": 531,
+      "letterboxdWatches": 0,
+      "letterboxdRating": 0,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "Raj Chakraborty political thriller starring Abir Chatterjee & Ankush"
+    }
+  },
+  {
+    "slug": "idiot-2012",
+    "title": "Idiot",
+    "track": "commercial",
+    "year": 2012,
+    "releaseDate": "2012-11-16",
+    "runtimeMinutes": 170,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "mainstream-masala",
+    "tmdbId": 577292,
+    "imdbId": "tt3054472",
+    "posterPath": "/z7uRzWuThh60lCA1vFTS8Fe2d40.jpg",
+    "backdropPath": "/xx9wIHC9jXndpPFhYWrVqyUX25B.jpg",
+    "tmdbVoteAverage": 5,
+    "tmdbVoteCount": 1,
+    "tmdbPopularity": 1.009,
+    "genres": [
+      "Drama",
+      "Comedy",
+      "Romance"
+    ],
+    "director": "Rajiv Kumar",
+    "leadCast": [
+      "Ankush Hazra",
+      "Srabanti Chatterjee",
+      "Aditya Pancholi",
+      "Debjani Chatterjee"
+    ],
+    "overview": "Samrat's relationship with Anjali is threatened when her cruel brother disapproves of him. In order to win him over, Samrat pretends to be a successful businessman.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Eskay Music"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Hit",
+      "youtubeOfficialViews": 8000000,
+      "soundtrackLabel": "Eskay Music",
+      "imdbRating": 5.2,
+      "imdbVotes": 199,
+      "letterboxdWatches": 0,
+      "letterboxdRating": 0,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "Eskay Movies masala breakthrough for Ankush Hazra & Srabanti"
+    }
+  },
+  {
+    "slug": "parbona-ami-chartey-tokey-2015",
+    "title": "Parbona Ami Chartey Tokey",
+    "track": "commercial",
+    "year": 2015,
+    "releaseDate": "2015-09-11",
+    "runtimeMinutes": 136,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "mainstream-masala",
+    "tmdbId": 521875,
+    "imdbId": "tt4944932",
+    "posterPath": "/1WJl1ZBg51hBx5UA39vrC39F7Ft.jpg",
+    "backdropPath": "/vLHTQnthqgqq80dIgJUv4nu3Ess.jpg",
+    "tmdbVoteAverage": 6.2,
+    "tmdbVoteCount": 5,
+    "tmdbPopularity": 1.1968,
+    "genres": [
+      "Romance",
+      "Drama"
+    ],
+    "director": "Raj Chakraborty",
+    "leadCast": [
+      "Bonny Sengupta",
+      "Koushani Mukherjee",
+      "Swastika Dutta",
+      "Kharaj Mukherjee"
+    ],
+    "overview": "Shibu, the son of a widow, faces difficulties when he tries to express his love to his cousin Aparna.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Letterboxd",
+      "SVF Music"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Super Hit",
+      "youtubeOfficialViews": 18000000,
+      "soundtrackLabel": "SVF Music",
+      "imdbRating": 5.8,
+      "imdbVotes": 395,
+      "letterboxdWatches": 263,
+      "letterboxdRating": 2.9,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "Bonny Sengupta & Koushani Mukherjee musical romantic hit"
+    }
+  },
+  {
+    "slug": "gangster-2016",
+    "title": "Gangster",
+    "track": "commercial",
+    "year": 2016,
+    "releaseDate": "2016-10-07",
+    "runtimeMinutes": 141,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "mainstream-masala",
+    "tmdbId": 440874,
+    "imdbId": "tt6023800",
+    "posterPath": "/oKYm4YCnnYuXU2GGT5YTcq6aG57.jpg",
+    "backdropPath": "/pH38eHhtuM0yCT3VsKYCOUyhv8m.jpg",
+    "tmdbVoteAverage": 0,
+    "tmdbVoteCount": 0,
+    "tmdbPopularity": 0.8173,
+    "genres": [
+      "Action",
+      "Romance",
+      "Thriller"
+    ],
+    "director": "Birsa Dasgupta",
+    "leadCast": [
+      "Yash Dasgupta",
+      "Mimi Chakraborty",
+      "Saurav Das",
+      "Rajat Ganguly"
+    ],
+    "overview": "Star-crossed lovers Guru and Ruhi dream of living a simple life together. However, when Guru's past as a gangster begins to haunt them, their blissful life together starts shattering.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "SVF Music"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Hit",
+      "youtubeOfficialViews": 25000000,
+      "soundtrackLabel": "SVF Music",
+      "imdbRating": 5.5,
+      "imdbVotes": 469,
+      "letterboxdWatches": 0,
+      "letterboxdRating": 0,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "Yash Dasgupta big-screen debut with Arijit Singh mega-hit Tomake Chai"
+    }
+  },
+  {
+    "slug": "yuddho-2005",
+    "title": "Yuddho",
+    "track": "commercial",
+    "year": 2005,
+    "releaseDate": "2005-07-29",
+    "runtimeMinutes": 155,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "mainstream-masala",
+    "tmdbId": 717918,
+    "imdbId": "tt1464607",
+    "posterPath": "/jrsYK4fcgQw4iVmPiU8ZeHfDOlp.jpg",
+    "backdropPath": "/ab4Tv6BSxImDAQ7VsNbrYcWnfyS.jpg",
+    "tmdbVoteAverage": 5,
+    "tmdbVoteCount": 2,
+    "tmdbPopularity": 0.7077,
+    "genres": [
+      "Action",
+      "Drama"
+    ],
+    "director": "Ravi Kinagi",
+    "leadCast": [
+      "Mithun Chakraborty",
+      "Jeet",
+      "Debashree Roy",
+      "Koel Mallick"
+    ],
+    "overview": "Agnishwar Rai is famous for his notorious attitude towards criminals and gets arrested when he puts an MLA behind bars. Filled with anger, he avenges his wife's death who was murdered by the same MLA.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "SVF Music"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "All-Time Blockbuster",
+      "youtubeOfficialViews": 18000000,
+      "soundtrackLabel": "SVF Music",
+      "imdbRating": 5.9,
+      "imdbVotes": 249,
+      "letterboxdWatches": 0,
+      "letterboxdRating": 0,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "180-day 2005 Mithun Chakraborty & Jeet theatrical blockbuster"
+    }
+  },
+  {
+    "slug": "minister-fatakesto-2007",
+    "title": "Minister Fatakesto",
+    "track": "commercial",
+    "year": 2007,
+    "releaseDate": "2007-06-08",
+    "runtimeMinutes": 136,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "mainstream-masala",
+    "tmdbId": 714121,
+    "imdbId": "tt4771828",
+    "posterPath": "/uvjIzMPyVMJViCB7qIXFAhDTp84.jpg",
+    "backdropPath": "/yHnRdMBf4XM5VQvbNRmymjnopyN.jpg",
+    "tmdbVoteAverage": 8.5,
+    "tmdbVoteCount": 2,
+    "tmdbPopularity": 0.3355,
+    "genres": [
+      "Action",
+      "Drama"
+    ],
+    "director": "Swapan Saha",
+    "leadCast": [
+      "Mithun Chakraborty",
+      "Soumitra Chatterjee",
+      "Koel Mallick",
+      "Dipankar Dey"
+    ],
+    "overview": "With 4000 Cores loss in Finance Department,Minister Fatakesto vows to take Finance Ministry and recover the loss in seven days time.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Letterboxd",
+      "SVF Music"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Super Hit",
+      "youtubeOfficialViews": 6000000,
+      "soundtrackLabel": "SVF Music",
+      "imdbRating": 6.1,
+      "imdbVotes": 309,
+      "letterboxdWatches": 263,
+      "letterboxdRating": 3.1,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "Sequel to M.L.A. Fatakesto grossing ~7.5 crore in 2007"
+    }
+  },
+  {
+    "slug": "cholo-paltai-2011",
+    "title": "Cholo Paltai",
+    "track": "commercial",
+    "year": 2011,
+    "releaseDate": "2011-03-04",
+    "runtimeMinutes": 137,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "commercial-crossover",
+    "tmdbId": 244550,
+    "imdbId": "tt3336654",
+    "posterPath": "/xLERizgF69XAzjeQBFoHhrDB9pg.jpg",
+    "backdropPath": null,
+    "tmdbVoteAverage": 7,
+    "tmdbVoteCount": 7,
+    "tmdbPopularity": 0.2448,
+    "genres": [
+      "Drama"
+    ],
+    "director": "Haranath Chakraborty",
+    "leadCast": [
+      "Aryann Bhowmick",
+      "Prosenjit Chatterjee",
+      "Tathoi Deb",
+      "Rajatabha Dutta"
+    ],
+    "overview": "Gaurav, who is about to take the test for his board exams, is more interested in playing cricket than studying. Worried about his son's future, Subhomoy, a single parent, tries to change his mind.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Letterboxd",
+      "SVF Music"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Hit",
+      "youtubeOfficialViews": 4500000,
+      "soundtrackLabel": "SVF Music",
+      "imdbRating": 7.4,
+      "imdbVotes": 868,
+      "letterboxdWatches": 460,
+      "letterboxdRating": 3.4,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "Prosenjit Chatterjee social drama addressing academic pressure"
+    }
+  },
+  {
+    "slug": "jaatishwar-2014",
+    "title": "Jaatishwar",
+    "track": "commercial",
+    "year": 2014,
+    "releaseDate": "2014-02-28",
+    "runtimeMinutes": 150,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "commercial-crossover",
+    "tmdbId": 256971,
+    "imdbId": "tt3365690",
+    "posterPath": "/7ijITG5hRDGpffIYpRjb0ONiVgW.jpg",
+    "backdropPath": "/gjmI1YRCQ4h72npF05GQsC5t6nP.jpg",
+    "tmdbVoteAverage": 7.8,
+    "tmdbVoteCount": 21,
+    "tmdbPopularity": 0.5833,
+    "genres": [
+      "Music"
+    ],
+    "director": "Srijit Mukherji",
+    "leadCast": [
+      "Prosenjit Chatterjee",
+      "Jisshu Sengupta",
+      "Swastika Mukherjee",
+      "Mamata Shankar"
+    ],
+    "overview": "Rohit, a Gujarati, studies the life of Anthony Firengee, and in the process meets with a mysterious man Kushawl Hajra.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Letterboxd",
+      "Reliance / SVF Music"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Hit",
+      "youtubeOfficialViews": 9000000,
+      "soundtrackLabel": "Reliance / SVF Music",
+      "imdbRating": 8,
+      "imdbVotes": 3326,
+      "letterboxdWatches": 1253,
+      "letterboxdRating": 3.6,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "4-time 61st National Film Award winning musical drama starring Prosenjit"
+    }
+  },
+  {
+    "slug": "chotushkone-2014",
+    "title": "Chotushkone",
+    "track": "commercial",
+    "year": 2014,
+    "releaseDate": "2014-09-26",
+    "runtimeMinutes": 148,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "commercial-crossover",
+    "tmdbId": 302632,
+    "imdbId": "tt4115752",
+    "posterPath": "/6NhorrHcB3GYDqgYiXQmDDQnZtu.jpg",
+    "backdropPath": "/fq9C9hnxJX8zBCtUWhKi4nbfqgF.jpg",
+    "tmdbVoteAverage": 7.4,
+    "tmdbVoteCount": 30,
+    "tmdbPopularity": 1.6174,
+    "genres": [
+      "Thriller",
+      "Drama"
+    ],
+    "director": "Srijit Mukherji",
+    "leadCast": [
+      "Parambrata Chatterjee",
+      "Aparna Sen",
+      "Goutam Ghose",
+      "Chiranjeet Chakraborty"
+    ],
+    "overview": "Four famous directors and old friends are reunited together by an unknown producer to make a film. They have to make four short story in this film with one common theme: Death.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Letterboxd",
+      "DAG Creative Media"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Hit",
+      "youtubeOfficialViews": 8000000,
+      "soundtrackLabel": "DAG Creative Media",
+      "imdbRating": 8.2,
+      "imdbVotes": 4505,
+      "letterboxdWatches": 2508,
+      "letterboxdRating": 3.8,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "National Award winning Srijit Mukherji suspense hit with iconic soundtrack"
+    }
+  },
+  {
+    "slug": "patalghar-2003",
+    "title": "The Underground Chamber",
+    "bengaliTitle": "পাতালঘর",
+    "track": "commercial",
+    "year": 2003,
+    "releaseDate": "2003-02-21",
+    "runtimeMinutes": 141,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "commercial-crossover",
+    "tmdbId": 555592,
+    "imdbId": "tt0366886",
+    "posterPath": "/5Qs9xfkotseJgzivfHWPBTy5kxc.jpg",
+    "backdropPath": "/qzOAqOQyuw1VgaylShN073E5JSC.jpg",
+    "tmdbVoteAverage": 7.5,
+    "tmdbVoteCount": 2,
+    "tmdbPopularity": 0.5847,
+    "genres": [
+      "Science Fiction",
+      "Fantasy"
+    ],
+    "director": "Abhijit Chowdhury",
+    "leadCast": [
+      "Soumitra Chatterjee",
+      "Mita Vashisht",
+      "Joy Sengupta",
+      "Biplab Chatterjee"
+    ],
+    "overview": "Several interested parties search for the house of a scientist who lived 150 years ago, believing that it contains his mysterious invention. A young boy is named the heir to the scientist’s house. Hidden in an underground chamber beneath the house is a strange musical instrument capable of putting anyone who hears it to sleep for several years. Among those seeking the instrument is also an alien from another world who has come to Earth specifically to obtain it.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Saregama Bengali"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Hit",
+      "youtubeOfficialViews": 2500000,
+      "soundtrackLabel": "Saregama Bengali",
+      "imdbRating": 7.7,
+      "imdbVotes": 366,
+      "letterboxdWatches": 0,
+      "letterboxdRating": 0,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "Pioneering Bengali sci-fi fantasy classic based on Shirshendu Mukhopadhyay"
+    }
+  },
+  {
+    "slug": "ramdhanu-2014",
+    "title": "Ramdhanu",
+    "track": "commercial",
+    "year": 2014,
+    "releaseDate": "2014-06-06",
+    "runtimeMinutes": 134,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "commercial-crossover",
+    "tmdbId": 320660,
+    "imdbId": "tt3811914",
+    "posterPath": "/lw6kGwzr8vKd4mmCvaTAAfr6kt.jpg",
+    "backdropPath": "/me1G2P7zjmbNogERF2Yl4yCYyYk.jpg",
+    "tmdbVoteAverage": 5.9,
+    "tmdbVoteCount": 4,
+    "tmdbPopularity": 0.8897,
+    "genres": [
+      "Drama"
+    ],
+    "director": "Shiboprosad Mukherjee",
+    "leadCast": [
+      "Shiboprosad Mukherjee",
+      "Gargee RoyChowdhury",
+      "Rachana Banerjee",
+      "Akashneel Mitra"
+    ],
+    "overview": "Mitali was a worried mother. This time, once again, her 5 year old son Gogol had failed to pass the admission test in a reputed school. Mitali was determined to get her son admitted into a reputed school. Gogol loved the song of birds, the flight of the kites, the rustling of the leaves, the wide expanse of the blue sky.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Windows Production"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Hit",
+      "youtubeOfficialViews": 4500000,
+      "soundtrackLabel": "Windows Production",
+      "imdbRating": 7.5,
+      "imdbVotes": 350,
+      "letterboxdWatches": 0,
+      "letterboxdRating": 0,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "Windows Production family hit that inspired companion blockbuster Haami"
+    }
+  },
+  {
+    "slug": "open-tee-bioscope-2015",
+    "title": "Open Tee Bioscope",
+    "track": "commercial",
+    "year": 2015,
+    "releaseDate": "2015-01-16",
+    "runtimeMinutes": 135,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "commercial-crossover",
+    "tmdbId": 401204,
+    "imdbId": "tt4365506",
+    "posterPath": "/r7cToqNkJFzd1ceNUrAXDsln7BG.jpg",
+    "backdropPath": "/p7dQbmsh8qgxJRS3sr0lb9XXaMY.jpg",
+    "tmdbVoteAverage": 7.3,
+    "tmdbVoteCount": 8,
+    "tmdbPopularity": 0.2375,
+    "genres": [
+      "Drama"
+    ],
+    "director": "Anindya Chatterjee",
+    "leadCast": [
+      "Riddhi Sen",
+      "Dhee Majumder",
+      "Rwitobroto Mukherjee",
+      "Rajarshi Nag"
+    ],
+    "overview": "A rusticated boy in his adolescence comes to stay with his mother in North Kolkata and encounters some new experiences during his stay. The time-line of the story is in the 90's typical Northern part of Kolkata.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Letterboxd",
+      "Amara Muzik Bengali"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Hit",
+      "youtubeOfficialViews": 6500000,
+      "soundtrackLabel": "Amara Muzik Bengali",
+      "imdbRating": 7.7,
+      "imdbVotes": 1517,
+      "letterboxdWatches": 940,
+      "letterboxdRating": 3.6,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "1990s North Kolkata nostalgia & cult soundtrack Bondhu Chol"
+    }
+  },
+  {
+    "slug": "posto-2017",
+    "title": "Posto",
+    "track": "commercial",
+    "year": 2017,
+    "releaseDate": "2017-05-12",
+    "runtimeMinutes": 150,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "commercial-crossover",
+    "tmdbId": 490229,
+    "imdbId": "tt6789386",
+    "posterPath": "/n04F4JgdBBD6DMXj1gryKKMTphD.jpg",
+    "backdropPath": "/6YiPQUjXtW7J3eiKwrgNVAQgbcW.jpg",
+    "tmdbVoteAverage": 7.4,
+    "tmdbVoteCount": 9,
+    "tmdbPopularity": 0.6232,
+    "genres": [
+      "Drama",
+      "Family"
+    ],
+    "director": "Nandita Roy",
+    "leadCast": [
+      "Arghya Basu Roy",
+      "Jisshu Sengupta",
+      "Soumitra Chatterjee",
+      "Mimi Chakraborty"
+    ],
+    "overview": "This film to be a family drama based on the theme of parenting. The film revolves around the upbringing of a young boy by his grandparents and his working parents and also deals with the legal fight over parenting as the plot unfolds. His grandpa wins.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Letterboxd",
+      "Windows Production"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Blockbuster",
+      "youtubeOfficialViews": 3500000,
+      "soundtrackLabel": "Windows Production",
+      "imdbRating": 7.5,
+      "imdbVotes": 1129,
+      "letterboxdWatches": 533,
+      "letterboxdRating": 3.3,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "100-day Windows Production blockbuster starring Soumitra Chatterjee & Jisshu"
+    }
+  },
+  {
+    "slug": "bishorjan-2017",
+    "title": "Bishorjan",
+    "track": "commercial",
+    "year": 2017,
+    "releaseDate": "2017-04-14",
+    "runtimeMinutes": 138,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "commercial-crossover",
+    "tmdbId": 459208,
+    "imdbId": "tt6361260",
+    "posterPath": "/icHaCqGaJnUmFGHu12vy5lQ0CgC.jpg",
+    "backdropPath": "/AlAzCINbxCdGuyaw7WuplQdPHo6.jpg",
+    "tmdbVoteAverage": 8.4,
+    "tmdbVoteCount": 5,
+    "tmdbPopularity": 1.049,
+    "genres": [
+      "Drama"
+    ],
+    "director": "Kaushik Ganguly",
+    "leadCast": [
+      "Jaya Ahsan",
+      "Abir Chatterjee",
+      "Kaushik Ganguly",
+      "Lama Halder"
+    ],
+    "overview": "A young mother refusing to go see Durga bishorjon with her son. Bishorjon takes place with immense celebrations as the two Bengals drown their Durga idols in the river Ichamati separating them. The young lady remembers one such day after bishorjon in her past.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Letterboxd",
+      "Opera Movies"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Hit",
+      "youtubeOfficialViews": 3500000,
+      "soundtrackLabel": "Opera Movies",
+      "imdbRating": 7.7,
+      "imdbVotes": 1005,
+      "letterboxdWatches": 577,
+      "letterboxdRating": 3.6,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "National Award winning border romance starring Jaya Ahsan & Abir Chatterjee"
+    }
+  },
+  {
+    "slug": "haami-2018",
+    "title": "Haami",
+    "track": "commercial",
+    "year": 2018,
+    "releaseDate": "2018-05-11",
+    "runtimeMinutes": 133,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "commercial-crossover",
+    "tmdbId": 532309,
+    "imdbId": "tt8364356",
+    "posterPath": "/dyZ6SSV8F7yQxEiYCk2QSgzLIXI.jpg",
+    "backdropPath": "/es4lGU8QmEOYrIDOsPvrFB61UPL.jpg",
+    "tmdbVoteAverage": 6.9,
+    "tmdbVoteCount": 7,
+    "tmdbPopularity": 1.0113,
+    "genres": [
+      "Drama"
+    ],
+    "director": "Shiboprosad Mukherjee",
+    "leadCast": [
+      "Aparajita Adhya",
+      "Koneenica Banerjee",
+      "Kharaj Mukherjee",
+      "Gargee RoyChowdhury"
+    ],
+    "overview": "Little Bhutu and Chini are best friends. When Bhutu kisses Chini, their innocent friendship leads to a major scandal. Who is to be blamed when our society lets down the little ones?",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Letterboxd",
+      "Windows Production"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Blockbuster",
+      "youtubeOfficialViews": 19000000,
+      "soundtrackLabel": "Windows Production",
+      "imdbRating": 7.9,
+      "imdbVotes": 1656,
+      "letterboxdWatches": 710,
+      "letterboxdRating": 3.4,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "Highest-grossing Bengali film of 2018 with Bhutu Bhaijaan phenomenon"
+    }
+  },
+  {
+    "slug": "badshahi-angti-2014",
+    "title": "Badshahi Angti",
+    "track": "detective",
+    "franchise": "Feluda",
+    "year": 2014,
+    "releaseDate": "2014-12-19",
+    "runtimeMinutes": 109,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "detective-mystery",
+    "tmdbId": 407681,
+    "imdbId": "tt4265964",
+    "posterPath": "/kS2GgXu7AKiOxgtGUs48ylUHVfe.jpg",
+    "backdropPath": "/jl3MxtAPzviIW1D77vQaYrzLLqG.jpg",
+    "tmdbVoteAverage": 7.5,
+    "tmdbVoteCount": 11,
+    "tmdbPopularity": 1.6416,
+    "genres": [
+      "Thriller",
+      "Mystery"
+    ],
+    "director": "Sandip Ray",
+    "leadCast": [
+      "Abir Chatterjee",
+      "Rajatabha Dutta",
+      "Dipankar Dey",
+      "Paran Banerjee"
+    ],
+    "overview": "Feluda and his cousin Topshe goes to Lucknow with Topshe's father to spend the Puja vacation. They arrived at the house of Dhirendra Kumar Sanyal, a friend of Topshe's father. That evening Dr. Shrivastav also came to Dhirendra Kumar Sanyal and tells him about last night, a thief tried to steal his 'Ring of Aurangzeb' (The Emperor's Ring) which was given to him by Pyarilaal Seth. After the incident Dr. Shrivastav has been afraid and asks Dhirendra Kumar Sanyal to keep the ring safe. Dhirendra Kumar Sanyal agreed and keeps the ring to his home. But someday the ring goes missing from there. Then Feluda and Topshe started investigation for the culprit. Meanwhile, Feluda meets an interesting person in doctor's neighborhood, Mr. Bonobihari Sarkar. Bonobihari babu has ferocious and poisonous creatures like crocodile, African tiger, hyena, rattlesnake, scorpion and black widow spider in his own home.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Letterboxd",
+      "SVF Music"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Hit",
+      "youtubeOfficialViews": 1500000,
+      "soundtrackLabel": "SVF Music",
+      "imdbRating": 6.7,
+      "imdbVotes": 1294,
+      "letterboxdWatches": 581,
+      "letterboxdRating": 3.3,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "Abir Chatterjee's theatrical debut as Feluda (~4 crore)"
+    }
+  },
+  {
+    "slug": "double-feluda-2016",
+    "title": "Double Feluda",
+    "track": "detective",
+    "franchise": "Feluda",
+    "year": 2016,
+    "releaseDate": "2016-12-16",
+    "runtimeMinutes": 116,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "detective-mystery",
+    "tmdbId": 512005,
+    "imdbId": "tt6376380",
+    "posterPath": "/9j1C63wiIc1DCZQAj8uOHQytK3K.jpg",
+    "backdropPath": "/6VdjoLYMnmYSQ1Vs5ycbS8AJkvF.jpg",
+    "tmdbVoteAverage": 8,
+    "tmdbVoteCount": 1,
+    "tmdbPopularity": 0.6794,
+    "genres": [
+      "Mystery",
+      "Crime",
+      "Thriller"
+    ],
+    "director": "Sandip Ray",
+    "leadCast": [
+      "Sabyasachi Chakraborty",
+      "Shaheb Bhattacherjee",
+      "Bratya Basu",
+      "Bhaskar Banerjee"
+    ],
+    "overview": "The movie consists of two Feluda stories by Satyajit Ray, Samaddar-er-Chabi and Golokdham Rahashya, shown on either half of the film. It was a tribute to the 50-year anniversary of Feluda and a sequel to Royal Bengal Rahashya (2011).",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Letterboxd",
+      "Eros Now"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Hit",
+      "youtubeOfficialViews": 1500000,
+      "soundtrackLabel": "Eros Now",
+      "imdbRating": 6.7,
+      "imdbVotes": 507,
+      "letterboxdWatches": 405,
+      "letterboxdRating": 3.2,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "50th anniversary Feluda double-feature bringing back Sabyasachi Chakraborty"
+    }
+  },
+  {
+    "slug": "aschhe-abar-shabor-2018",
+    "title": "Aschhe Abar Shabor",
+    "track": "detective",
+    "franchise": "Shabor",
+    "year": 2018,
+    "releaseDate": "2018-01-19",
+    "runtimeMinutes": 128,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "detective-mystery",
+    "tmdbId": 519011,
+    "imdbId": "tt7994188",
+    "posterPath": "/fFiEQdkNzFJvrSflqoJoCsqcNAM.jpg",
+    "backdropPath": "/fE9GgubsLZA6E7fznp5b01Zte7e.jpg",
+    "tmdbVoteAverage": 4.8,
+    "tmdbVoteCount": 8,
+    "tmdbPopularity": 0.5772,
+    "genres": [
+      "Action",
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "director": "Arindam Sil",
+    "leadCast": [
+      "Saswata Chatterjee",
+      "Diti Saha",
+      "Indraneil Sengupta",
+      "Anamika Chakraborty"
+    ],
+    "overview": "This movie is a mystery about continuous murders at Kolkata and Chandan Nagar.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Letterboxd",
+      "SVF Music"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Super Hit",
+      "youtubeOfficialViews": 2500000,
+      "soundtrackLabel": "SVF Music",
+      "imdbRating": 6.4,
+      "imdbVotes": 831,
+      "letterboxdWatches": 222,
+      "letterboxdRating": 3.1,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "Third Goenda Shabor theatrical blockbuster grossing ~7.7 crore"
+    }
+  },
+  {
+    "slug": "byomkesh-gotro-2018",
+    "title": "Byomkesh Gotro",
+    "track": "detective",
+    "franchise": "Byomkesh Bakshi",
+    "year": 2018,
+    "releaseDate": "2018-10-12",
+    "runtimeMinutes": 136,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "detective-mystery",
+    "tmdbId": 546219,
+    "imdbId": "tt8665794",
+    "posterPath": "/iFTONcQuVNivSDZMV7Uao1AePq2.jpg",
+    "backdropPath": "/eeDBEuixssx6E8SKOxghqI38R7c.jpg",
+    "tmdbVoteAverage": 7.8,
+    "tmdbVoteCount": 5,
+    "tmdbPopularity": 1.6323,
+    "genres": [
+      "Mystery",
+      "Thriller"
+    ],
+    "director": "Arindam Sil",
+    "leadCast": [
+      "Abir Chatterjee",
+      "Arjun Chakrabarty",
+      "Sohini Sarkar",
+      "Anjan Dutt"
+    ],
+    "overview": "Convinced that his life is in jeopardy, Satyakam, the son of a business magnate hailing from Mussoorie, approaches Byomkesh with a plea for help. The legendary detective soon heads to Mussoorie, where he finds out that the youngsters worst fears have come true. Can Byomkesh unravel the mystery shrouding Satyakam's murder before it is too late?",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Letterboxd",
+      "SVF Music"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Super Hit",
+      "youtubeOfficialViews": 4000000,
+      "soundtrackLabel": "SVF Music",
+      "imdbRating": 6.4,
+      "imdbVotes": 844,
+      "letterboxdWatches": 418,
+      "letterboxdRating": 3.2,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "Durga Puja SVF Byomkesh blockbuster adapted from Rakter Daag"
+    }
+  },
+  {
+    "slug": "shikari-2016",
+    "title": "Shikari",
+    "track": "commercial",
+    "year": 2016,
+    "releaseDate": "2016-07-07",
+    "runtimeMinutes": 145,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "mainstream-masala",
+    "tmdbId": 417093,
+    "imdbId": "tt5830022",
+    "posterPath": "/6PchxWbMFG6NzFwCcE0EYnxyYYc.jpg",
+    "backdropPath": "/wlVgSASkE138zBGZjLc0w9UqMzN.jpg",
+    "tmdbVoteAverage": 6.7,
+    "tmdbVoteCount": 3,
+    "tmdbPopularity": 1.7425,
+    "genres": [
+      "Action",
+      "Drama",
+      "Romance"
+    ],
+    "director": "Joydeep Mukherjee",
+    "leadCast": [
+      "Shakib Khan",
+      "Srabanti Chatterjee",
+      "Rahul Dev",
+      "Mousumi Saha"
+    ],
+    "overview": "A disguised professional assassin with a mysterious past is tasked with assassinating a top government official.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Jaaz Multimedia / Eskay Music"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Blockbuster",
+      "youtubeOfficialViews": 14000000,
+      "soundtrackLabel": "Jaaz Multimedia / Eskay Music",
+      "imdbRating": 7.1,
+      "imdbVotes": 3081,
+      "letterboxdWatches": 0,
+      "letterboxdRating": 0,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "Approved Indo-Bangladesh Eskay-Jaaz blockbuster starring Shakib Khan & Srabanti"
+    }
+  },
+  {
+    "slug": "nabab-2017",
+    "title": "Nabab",
+    "track": "commercial",
+    "year": 2017,
+    "releaseDate": "2017-06-26",
+    "runtimeMinutes": 140,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "mainstream-masala",
+    "tmdbId": 520211,
+    "imdbId": "tt6660112",
+    "posterPath": "/8OSQodKHx1Fdsn9hdZgPPqntlJF.jpg",
+    "backdropPath": "/eVr5iF9CZn1AEgmLaig1sMLYD0x.jpg",
+    "tmdbVoteAverage": 4.3,
+    "tmdbVoteCount": 3,
+    "tmdbPopularity": 0.883,
+    "genres": [
+      "Comedy",
+      "Romance",
+      "Thriller"
+    ],
+    "director": "Joydeep Mukherjee",
+    "leadCast": [
+      "Shakib Khan",
+      "Subhashree Ganguly",
+      "Aparajita Adhya",
+      "Mahmudul Hasan Alpon"
+    ],
+    "overview": "An intelligence agent from Bangladesh is tasked with a secret operation in West Bengal, India.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Eskay Music / Jaaz Multimedia"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Blockbuster",
+      "youtubeOfficialViews": 15000000,
+      "soundtrackLabel": "Eskay Music / Jaaz Multimedia",
+      "imdbRating": 7.5,
+      "imdbVotes": 2837,
+      "letterboxdWatches": 0,
+      "letterboxdRating": 0,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "Approved Indo-Bangladesh Eskay-Jaaz blockbuster (~9.10 crore)"
+    }
+  },
+  {
+    "slug": "moner-manush-2010",
+    "title": "Moner Manush",
+    "track": "commercial",
+    "year": 2010,
+    "releaseDate": "2010-12-03",
+    "runtimeMinutes": 150,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "commercial-crossover",
+    "tmdbId": 54323,
+    "imdbId": "tt1815837",
+    "posterPath": "/wvILsBmyRxJAGb8y5HK85O3pbHM.jpg",
+    "backdropPath": "/sf8SQHhh0bu0KOnZZtIhhWoX0MF.jpg",
+    "tmdbVoteAverage": 7.5,
+    "tmdbVoteCount": 13,
+    "tmdbPopularity": 0.3456,
+    "genres": [
+      "Drama",
+      "History",
+      "Music"
+    ],
+    "director": "Goutam Ghose",
+    "leadCast": [
+      "Prosenjit Chatterjee",
+      "Raisul Islam Asad",
+      "Chanchal Chowdhury",
+      "Priyanshu Chatterjee"
+    ],
+    "overview": "The movie is about a poet and singer Lalon Fakir who belongs to a cult called baul and who believes and inculcates that the value of a human being is above the narrow belief of religions.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Letterboxd",
+      "Rosevalley / Impress"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Hit",
+      "youtubeOfficialViews": 4000000,
+      "soundtrackLabel": "Rosevalley / Impress",
+      "imdbRating": 7.9,
+      "imdbVotes": 1570,
+      "letterboxdWatches": 400,
+      "letterboxdRating": 3.5,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "Approved Indo-Bangladesh Goutam Ghose biopic winning IFFI Golden Peacock"
+    }
+  },
+  {
+    "slug": "aami-shudhu-cheyechhi-tomay-2014",
+    "title": "Aami Shudhu Cheyechhi Tomay",
+    "bengaliTitle": "আমি শুধু চেয়েছি তোমায়",
+    "track": "commercial",
+    "year": 2014,
+    "releaseDate": "2014-05-16",
+    "runtimeMinutes": 135,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "mainstream-masala",
+    "tmdbId": 554602,
+    "imdbId": "tt5475078",
+    "posterPath": "/ldtYqKbIoGFQvjOOgClhtNuuRXL.jpg",
+    "backdropPath": "/qyUjZwhXZExEZus4c46MT7uRZ9T.jpg",
+    "tmdbVoteAverage": 5.3,
+    "tmdbVoteCount": 3,
+    "tmdbPopularity": 1.219,
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Romance"
+    ],
+    "director": "Anonno Mamun",
+    "leadCast": [
+      "Ankush Hazra",
+      "Subhashree Ganguly",
+      "Vikram Chatterjee",
+      "Misha Sawdagor"
+    ],
+    "overview": "Abhi (Ankush Hazra), son of a rich business man loves Bhoomika (Subhasree Ganguly) since childhood. Though people think him as a spoilt brat, but actually he is a good person by heart. He doesn't care what people think about him. He loves Bhoomika and can do anything for his love. However, Bhoomika does not like him. She joins a college in Darjeeling to pursue higher studies. Meanwhile, Abhi also takes admission in the same college in pursuit to win his love.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Eskay Music"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Hit",
+      "youtubeOfficialViews": 8500000,
+      "soundtrackLabel": "Eskay Music",
+      "imdbRating": 5.6,
+      "imdbVotes": 260,
+      "letterboxdWatches": 0,
+      "letterboxdRating": 0,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "Approved Indo-Bangladesh joint venture starring Ankush & Subhashree"
+    }
+  },
+  {
+    "slug": "romeo-vs-juliet-2015",
+    "title": "Romeo Vs Juliet",
+    "track": "commercial",
+    "year": 2015,
+    "releaseDate": "2015-01-23",
+    "runtimeMinutes": 150,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "mainstream-masala",
+    "tmdbId": 579234,
+    "imdbId": "tt4208710",
+    "posterPath": "/8UpPht8N1NcXI2Zv2L4qc1gV4Xx.jpg",
+    "backdropPath": "/homJRSmSw0tkhOj8g3mVTeVwNpR.jpg",
+    "tmdbVoteAverage": 0,
+    "tmdbVoteCount": 0,
+    "tmdbPopularity": 0.4166,
+    "genres": [
+      "Romance",
+      "Comedy"
+    ],
+    "director": "Ashok Pati",
+    "leadCast": [
+      "Ankush Hazra",
+      "Mahiya Mahi",
+      "Tulika Basu",
+      "Supriyo Dutta"
+    ],
+    "overview": "Romeo is an unruly youth in his local village. He goes to London after seeing his dream girl on Facebook to win her heart.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Eskay Music / Jaaz"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Hit",
+      "youtubeOfficialViews": 7500000,
+      "soundtrackLabel": "Eskay Music / Jaaz",
+      "imdbRating": 4.8,
+      "imdbVotes": 326,
+      "letterboxdWatches": 0,
+      "letterboxdRating": 0,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": false
+    }
+  },
+  {
+    "slug": "aashiqui-true-love-2015",
+    "title": "Aashiqui - True Love",
+    "track": "commercial",
+    "year": 2015,
+    "releaseDate": "2015-09-18",
+    "runtimeMinutes": 128,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "mainstream-masala",
+    "tmdbId": 512387,
+    "imdbId": "tt5143402",
+    "posterPath": "/n0FxBb0ZG2sVdVyt0ZeO58j1S4T.jpg",
+    "backdropPath": "/dsUvzplQVJ4hDw8Zgaurpzlv7wN.jpg",
+    "tmdbVoteAverage": 5.5,
+    "tmdbVoteCount": 2,
+    "tmdbPopularity": 0.5949,
+    "genres": [
+      "Romance",
+      "Music"
+    ],
+    "director": "Ashok Pati",
+    "leadCast": [
+      "Ankush Hazra",
+      "Nusraat Faria Mazhar",
+      "Cali Nelle",
+      "Rajatabha Dutta"
+    ],
+    "overview": "In this remake of the Telugu film 'Ishq,' three young people find they are connected not only by love but by a dark history that threatens to destroy any hope of happiness.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Eskay Music / Jaaz"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Semi-Hit",
+      "youtubeOfficialViews": 6000000,
+      "soundtrackLabel": "Eskay Music / Jaaz",
+      "imdbRating": 5,
+      "imdbVotes": 154,
+      "letterboxdWatches": 0,
+      "letterboxdRating": 0,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": false
+    }
   }
 ];

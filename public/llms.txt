@@ -3,12 +3,12 @@
 > Rule-based Bengali cinema archive, 5-row web showcase, and single-catalog daily-shuffled Stremio & Nuvio addon.
 
 ## Key Surfaces
-- `/` — Single-catalog 1-year tokenized (`dm1.`) Stremio & Nuvio install card, 5-row showcase (`Today's Home-Screen Mix`, `Golden Masala Peak`, `Bengali Detective & Mystery`, `Satyajit Ray Classics Top 5`, `Foundation & Late Commercial Wave`), and complete searchable archive (`95` films).
-- `/summary` — Full public transparency ledger showing all `122` considered titles, gates (`G1–G5` with strict `>= 2000` non-Ray cutoff), 100-point `Dupur Score` (`>= 70.0` floor + selective post-2018 Kakababu & Eken Babu detective entries), deterministic Top-5 Ray cap, excluded log (`27`), and today's opening Stremio home-row cards (`70%` Hit/Golden + `30%` Others).
+- `/` — Single-catalog 1-year tokenized (`dm1.`) Stremio & Nuvio install card, 5-row showcase (`Today's Home-Screen Mix`, `Golden Masala Peak`, `Bengali Detective & Mystery`, `Satyajit Ray Classics Top 5`, `Foundation & Late Commercial Wave`), and complete searchable archive (`132` films).
+- `/summary` — Full public transparency ledger showing all `158` considered titles, gates (`G1–G5` with strict `>= 2000` non-Ray cutoff), 100-point `Dupur Score` (`>= 65.0` floor + selective post-2018 Kakababu & Eken Babu detective entries), deterministic Top-5 Ray cap, excluded log (`26`), and today's opening Stremio home-row cards (`70%` Hit/Golden + `30%` Others).
 - `/<token>/manifest.json` — Authenticated single-catalog Stremio & Nuvio addon manifest (`dupur.catalog`, 1-year `dm1.` HKDF+AES-256-GCM token) with genre filtering, search, and pagination.
 - `/api/install`, `/api/summary` & `/api/collection` — Same-origin 1-year token minting & JSON endpoints backed dynamically by `RulebookEngine`.
 
 ## Rulebook Summary (v2.3.0)
 - **Tracks:** Commercial Tollywood (`2002–2018`), Bengali Detective & Mystery (`>= 2000` with Kakababu & Eken Babu extending past `2018`, plus pre-2000 Satyajit Ray Feludas), Satyajit Ray Masterworks (`1950–1992`, deterministic Top `5` cap). Strictly nothing non-Satyajit Ray before `2000`.
-- **Scoring (`0–100`):** Box Office Verdict (`30`), Music & Soundtrack Reach (`25`), Audience Reach & Re-evaluation (`25`), Rerun & Archival Footprint (`20`). Inclusion threshold: `>= 70.0`.
+- **Scoring (`0–100`):** Box Office Verdict (`30`), Music & Soundtrack Reach (`25`), Audience Reach & Re-evaluation (`25`), Rerun & Archival Footprint (`20`). Inclusion threshold: `>= 65.0`.
 - **70/30 Tiered Home-Screen Shuffle:** Opening Stremio/Nuvio cards rotate daily at `00:00 IST` using a `70%` Hit/Golden Hit + `30%` Detective/Ray/Other cadence (`15` Hit/Golden + `6` Other per **`21`-card** home page) with Headliner priority and anti-repeat protection.
