@@ -6,7 +6,7 @@
   <p><strong>Rule-Based Bengali Cinema Archive &amp; Single-Catalog Stremio / Nuvio Addon</strong></p>
 
   <p>
-    <a href="#stremio--nuvio-addon">Install Addon</a> ·
+    <a href="#stremio-vidhub--nuvio-addon">Install Addon</a> ·
     <a href="docs/RULEBOOK.md">Rulebook (v2.3.0)</a> ·
     <a href="docs/ARCHITECTURE.md">Architecture</a> ·
     <a href="SECURITY.md">Security</a> ·
@@ -50,11 +50,12 @@ Every inclusion, Featured badge, exclusion reason, and daily home-screen order i
 
 ---
 
-## Stremio & Nuvio Addon
+## Stremio, VidHub & Nuvio Addon
 
-Install once to get **one clean catalog row** (`Dupur Matinee`) on your home screen, with built-in genre filters (`Featured`, `Golden Peak (2007-2013)`, `Detective & Mystery`, `Satyajit Ray Classics`, `Foundation (2002-2006)`, `Late Wave (2014-2018)`):
+Install once to get **one clean catalog row** (`Dupur Matinee`) on your home screen across **Stremio**, **VidHub**, **Nuvio**, and external addon managers, with built-in genre filters (`Featured`, `Golden Peak (2007-2013)`, `Detective & Mystery`, `Satyajit Ray Classics`, `Foundation (2002-2006)`, `Late Wave (2014-2018)`):
 
 - **1-Year Encrypted Manifest URL:** Clicking **Install in Stremio** or copying the card URL uses a stateless HKDF-SHA-256 + AES-256-GCM token (`https://<your-worker-host>/dm1.<token>/manifest.json`) valid for **365 days** with explicit expiration date & time displayed on screen (`private, no-store` response headers, same-origin & rate-limit guards matching UnifiedMeta).
+- **Addon Branding & Cross-Origin Delivery:** Emits a `512×512` raster logo (`/icon-512.png`) and dark `1920×1080` backdrop (`/addon-background.png`) with `Access-Control-Allow-Origin: *` and `Cross-Origin-Resource-Policy: cross-origin` headers ([`_headers`](public/_headers)) for crisp display across Stremio, VidHub, and addon managers.
 - **70/30 Tiered Daily Shuffle:** At `00:00 IST`, opening home-screen cards rotate deterministically using a **70% Hit / Golden Hit (`21` per `30` cards) + 30% Detective, Satyajit Ray & Other canon (`9` per `30` cards)** cadence prioritizing verified **Headliners** (`Featured` or `>= 84.0` score) with anti-repeat protection against yesterday's top leads.
 
 ### Pre-Built Poster Service

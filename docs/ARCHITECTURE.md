@@ -15,7 +15,9 @@ Dupur Matinee is engineered with strict TypeScript, SOLID abstractions, and zero
 | Rules | [`src/rules/engine.ts`](../src/rules/engine.ts) | `RulebookEngine` computing canon, Top-5 Ray cap & full considered ledger |
 | Catalog | [`src/catalog/shuffler.ts`](../src/catalog/shuffler.ts) | `IShuffleStrategy` + `IstDailyAntiRepeatShuffler` (Headliner-first rotation) |
 | Catalog | [`src/catalog/catalogs.ts`](../src/catalog/catalogs.ts) | Single unified catalog (`dupur.catalog`) + 5-row web showcase definitions |
-| Protocol | [`src/stremio/protocol.ts`](../src/stremio/protocol.ts) | `StremioProtocolHandler` for single-catalog manifest, catalog & meta JSON |
+| Protocol | [`src/stremio/protocol.ts`](../src/stremio/protocol.ts) | `StremioProtocolHandler` for single-catalog manifest (`/icon-512.png`, `/addon-background.png`), catalog & meta JSON |
+| Security | [`src/security/installToken.ts`](../src/security/installToken.ts) | HKDF-SHA-256 + AES-256-GCM 1-year `dm1.` tokens, timing-safe `INSTALL_TOKEN`, and HMAC poster signing |
+| Security | [`src/security/http.ts`](../src/security/http.ts) | Security headers (`private, no-store`, `nosniff`, `DENY`), HEAD handling & secret scrubbing |
 | Artwork | [`src/artwork/posterService.ts`](../src/artwork/posterService.ts) | `PosterService`, `PostersPlusProvider`, `CloudflareEdgeArtworkCache` |
 | Facade | [`src/services/ArchiveService.ts`](../src/services/ArchiveService.ts) | Unified application facade consumed by Worker & tests |
 | Worker | [`src/worker/index.ts`](../src/worker/index.ts) | HTTP router, static assets fallback, CORS, rate-limiting & sitemap |
@@ -29,4 +31,5 @@ Dupur Matinee is engineered with strict TypeScript, SOLID abstractions, and zero
 - `GET /<token>/catalog/movie/dupur.catalog(/:extra)?.json` — 70/30 daily-shuffled catalog (`genre`, `search`, `skip`)
 - `GET /<token>/meta/movie/:id.json` — Movie metadata details for canon titles
 - `GET /<token>/poster/:id` & HMAC-signed `GET /poster/:id?exp=...&sig=...` — Allowlisted, edge-cached PostersPlus proxy with TMDB fallback
+- `GET /icon-512.png` & `GET /addon-background.png` — Cross-origin enabled (`ACAO: *`, `CORP: cross-origin`) Stremio, VidHub & addon-manager branding
 - `GET /api/health`, `GET /api/summary`, `GET /api/collection` — Structured JSON endpoints
