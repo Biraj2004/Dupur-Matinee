@@ -113,8 +113,8 @@ test("IstDailyAntiRepeatShuffler produces exact 70% Hit/Golden and 30% Other hom
   assert.equal(cycle30.filter(isHitOrGoldenTier).length, 21);
   assert.equal(cycle30.length - cycle30.filter(isHitOrGoldenTier).length, 9);
 
-  for (const lead of day1A.slice(0, 12)) {
-    assert.ok(lead.headliner, `Expected headliner in opening cards, got ${lead.candidate.title}`);
+  for (const lead of day1A.slice(0, 6)) {
+    assert.ok(lead.headliner, `Expected headliner in opening 6 anchor cards, got ${lead.candidate.title}`);
   }
 
   // Opening hit leads must rotate between consecutive IST days
@@ -123,6 +123,26 @@ test("IstDailyAntiRepeatShuffler produces exact 70% Hit/Golden and 30% Other hom
   for (const slug of day2TopHits) {
     assert.ok(!day1TopHits.has(slug), `Day 2 top hit ${slug} repeated Day 1 top-6 hits`);
   }
+
+  // Full-canon 14-day cycle coverage: zero included titles have 0 Page-1 appearances,
+  // zero duplicate slugs within any day, and non-Headliners weave forward naturally.
+  const seenOnPage1 = new Set();
+  let nonHeadlinersForward = 0;
+  let headlinersBackward = 0;
+  const baseMs = Date.parse("2026-12-26T00:00:00Z");
+  for (let d = 0; d < 14; d++) {
+    const ist = new Date(baseMs + d * 86_400_000).toISOString().slice(0, 10);
+    const ordered = shuffler.shuffleForDay(includedFilms, SINGLE_CATALOG_ID, ist);
+    assert.equal(new Set(ordered.map((f) => f.candidate.slug)).size, includedFilms.length);
+    const p1 = ordered.slice(0, 21);
+    assert.equal(p1.filter(isHitOrGoldenTier).length, 15);
+    for (const film of p1) seenOnPage1.add(film.candidate.slug);
+    nonHeadlinersForward += p1.slice(6, 12).filter((f) => !f.headliner).length;
+    headlinersBackward += p1.slice(12, 21).filter((f) => f.headliner).length;
+  }
+  assert.equal(seenOnPage1.size, includedFilms.length, "Every included film must appear on Page 1 within 14 days");
+  assert.ok(nonHeadlinersForward > 0, "Expected non-Headliner gems to move forward into slots 7-12");
+  assert.ok(headlinersBackward > 0, "Expected Headliners to also weave backward into slots 13-21");
 });
 
 test("Install tokens enforce HKDF-SHA-256 + AES-256-GCM 1-year validity, reject tampering and post-1-year expiry", async () => {
