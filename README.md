@@ -6,6 +6,8 @@
   <p><strong>Rule-Based Bengali Cinema Archive &amp; Single-Catalog Stremio / Nuvio Addon</strong></p>
 
   <p>
+    <a href="https://dupur-matinee.newkid.workers.dev/">Live Website</a> ·
+    <a href="https://dupur-matinee.newkid.workers.dev/summary">Public /summary Ledger</a> ·
     <a href="#stremio-vidhub--nuvio-addon">Install Addon</a> ·
     <a href="docs/RULEBOOK.md">Rulebook (v2.3.0)</a> ·
     <a href="docs/ARCHITECTURE.md">Architecture</a> ·

@@ -6,7 +6,23 @@
     "name": "Biraj Sarkar",
     "url": "https://iambiraj.vercel.app"
   },
-  "homepage": "https://github.com/Biraj2004/Dupur-Matinee#readme",
+  "homepage": "https://dupur-matinee.newkid.workers.dev/",
+  "keywords": [
+    "stremio-addon",
+    "nuvio",
+    "vidhub",
+    "bengali-cinema",
+    "tollywood",
+    "bengali-movies",
+    "satyajit-ray",
+    "movie-catalog",
+    "rule-based",
+    "cloudflare-workers",
+    "typescript",
+    "tailwindcss",
+    "tmdb",
+    "postersplus"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Biraj2004/Dupur-Matinee.git"
