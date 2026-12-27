@@ -78,7 +78,7 @@ export class StremioProtocolHandler {
       version: "2.3.0",
       name: "Dupur Matinee",
       description:
-        "Rule-based Bengali cinema archive in one daily-shuffled catalog (70% Hit/Golden Peak Tollywood, 30% Bengali Detectives including Kakababu & Eken Babu + Top 5 Satyajit Ray).",
+        "Rule-based Bengali cinema archive in one daily-shuffled catalog (70% Hit/Golden Peak Tollywood, 30% Bengali Detectives including Kakababu & Eken Babu + Top 6 Satyajit Ray).",
       logo: `${selfOrigin}/icon-512.png`,
       background: `${selfOrigin}/addon-background.png`,
       types: ["movie"],

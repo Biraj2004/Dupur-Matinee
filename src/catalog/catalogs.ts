@@ -35,8 +35,8 @@ export const WEBSITE_SHOWCASE_ROWS: readonly WebsiteShowcaseRowSpec[] = [
   },
   {
     id: "ray-classics",
-    title: "Satyajit Ray Classics (Top 5)",
-    subtitle: "Highest-scoring Ray masterworks capped deterministically at 5 titles",
+    title: "Satyajit Ray Classics (Top 6)",
+    subtitle: "Highest-scoring Ray masterworks capped deterministically at 6 titles",
     filter: (film) => film.segment === "ray-classics",
   },
   {

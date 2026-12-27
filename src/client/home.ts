@@ -613,7 +613,7 @@ function hydrateCollection(data: Partial<CollectionResponse>): void {
   collectionDateEl.textContent = `IST ${data.istDate ?? "Daily"}`;
   collectionTotalBadgeEl.textContent = String(totalIncluded);
   installStatsLineEl.textContent =
-    `${totalIncluded} verified films (${totalFeatured} Featured · Top 5 Ray · Kakababu & Eken Babu >= 2000 · ${totalExcluded} excluded from ${totalConsidered} considered).`;
+    `${totalIncluded} verified films (${totalFeatured} Featured · Top 6 Ray · Kakababu & Eken Babu >= 2000 · ${totalExcluded} excluded from ${totalConsidered} considered).`;
 
   renderShowcaseRows(data.showcaseRows);
   renderCollection();

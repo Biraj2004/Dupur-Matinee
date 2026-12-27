@@ -23,10 +23,10 @@ test("RulebookEngine v2.3 enforces >= 2000 non-Ray cutoff while allowing Satyaji
 
   assert.equal(out.rulebook.version, "2.3.0");
   assert.equal(out.rulebook.inclusionScoreThreshold, 65);
-  assert.equal(out.totalCandidatesEvaluated, 162);
-  assert.equal(out.allConsidered.length, 162);
-  assert.equal(out.includedFilms.length, 136);
-  assert.equal(out.excludedFilms.length, 26);
+  assert.equal(out.totalCandidatesEvaluated, 163);
+  assert.equal(out.allConsidered.length, 163);
+  assert.equal(out.includedFilms.length, 138);
+  assert.equal(out.excludedFilms.length, 25);
 
   // Strictly no non-Satyajit Ray film before 2000 may enter the included canon
   for (const film of out.includedFilms) {
@@ -44,7 +44,7 @@ test("RulebookEngine v2.3 enforces >= 2000 non-Ray cutoff while allowing Satyaji
   const kakababuIncluded = detectiveIncluded.filter((f) => f.candidate.franchise === "Kakababu");
   const ekenIncluded = detectiveIncluded.filter((f) => f.candidate.franchise === "Eken Babu");
 
-  assert.equal(rayIncluded.length, 5);
+  assert.equal(rayIncluded.length, 6);
   assert.equal(detectiveIncluded.length, 28);
   assert.equal(kakababuIncluded.length, 5);
   assert.equal(ekenIncluded.length, 4);
@@ -55,9 +55,11 @@ test("RulebookEngine v2.3 enforces >= 2000 non-Ray cutoff while allowing Satyaji
   assert.equal(includedByTitle.get("Shontaan")?.segment, "late");
   assert.equal(includedByTitle.get("Prem Amar")?.segment, "golden");
   assert.equal(includedByTitle.get("Abhimaan")?.segment, "late");
+  assert.equal(includedByTitle.get("Dwitiyo Purush")?.segment, "late");
   assert.equal(includedByTitle.get("Dawshom Awbotaar")?.segment, "late");
   assert.equal(includedByTitle.get("Raktabeej")?.segment, "late");
   assert.equal(includedByTitle.get("Raktabeej 2")?.segment, "late");
+  assert.equal(includedByTitle.get("Charulata")?.segment, "ray-classics");
   assert.equal(includedByTitle.get("One")?.segment, "late");
   assert.equal(includedByTitle.get("Haami")?.featured, true);
   assert.equal(includedByTitle.get("Game")?.segment, "late"); // Included under >= 65.0 threshold
@@ -72,7 +74,7 @@ test("RulebookEngine v2.3 enforces >= 2000 non-Ray cutoff while allowing Satyaji
   assert.equal(excludedByTitle.get("Refugee")?.reasonCode, "score_below_inclusion_threshold");
   assert.equal(excludedByTitle.get("Haripada Bandwala")?.reasonCode, "score_below_inclusion_threshold");
   assert.equal(excludedByTitle.get("Amanush 2")?.reasonCode, "score_below_inclusion_threshold");
-  assert.equal(excludedByTitle.get("The Hero")?.reasonCode, "ray_top_5_cap_exceeded");
+  assert.equal(excludedByTitle.get("The Hero")?.reasonCode, "ray_top_6_cap_exceeded");
 });
 
 test("SegmentBalancedFeaturedSelector enforces threshold, multi-pillar balance, and segment cap", () => {
@@ -295,7 +297,7 @@ test("Worker enforces UnifiedMeta token security, 1-year minting, signed posters
   );
   assert.equal(rayCatRes.status, 200);
   const rayCat = await rayCatRes.json();
-  assert.equal(rayCat.metas.length, 5);
+  assert.equal(rayCat.metas.length, 6);
 
   const metaRes = await handleWorkerRequest(
     new Request(`https://dupur.example/${token}/meta/movie/tt0048473.json`),
@@ -317,7 +319,7 @@ test("Worker enforces UnifiedMeta token security, 1-year minting, signed posters
   );
   assert.equal(aioQueryCatRes.status, 200);
   const aioQueryCat = await aioQueryCatRes.json();
-  assert.equal(aioQueryCat.metas.length, 4);
+  assert.equal(aioQueryCat.metas.length, 5);
   assert.ok(aioQueryCat.metas.every((m) => m.id.startsWith("tt")));
 
   // Static timing-safe INSTALL_TOKEN works too
@@ -334,13 +336,13 @@ test("Worker enforces UnifiedMeta token security, 1-year minting, signed posters
   );
   assert.equal(badTokenRes.status, 404);
 
-  // /api/collection emits all 136 films with unique dailyRank 1..136, HMAC poster URLs, and 304 ETag
+  // /api/collection emits all 138 films with unique dailyRank 1..138, HMAC poster URLs, and 304 ETag
   const colRes = await handleWorkerRequest(new Request("https://dupur.example/api/collection"), testEnv);
   assert.equal(colRes.status, 200);
   const colJson = await colRes.json();
-  assert.equal(colJson.totalIncluded, 136);
-  assert.equal(colJson.films.length, 136);
-  assert.equal(new Set(colJson.films.map((f) => f.dailyRank)).size, 136);
+  assert.equal(colJson.totalIncluded, 138);
+  assert.equal(colJson.films.length, 138);
+  assert.equal(new Set(colJson.films.map((f) => f.dailyRank)).size, 138);
   assert.match(colJson.films[0].posterUrl, /^\/poster\/.+\?exp=\d+&sig=[A-Za-z0-9_-]+$/);
 
   const colEtag = colRes.headers.get("etag");
@@ -354,15 +356,15 @@ test("Worker enforces UnifiedMeta token security, 1-year minting, signed posters
   const sumRes = await handleWorkerRequest(new Request("https://dupur.example/api/summary"), testEnv);
   assert.equal(sumRes.status, 200);
   const sumJson = await sumRes.json();
-  assert.equal(sumJson.totalCandidatesEvaluated, 162);
-  assert.equal(sumJson.includedCount, 136);
-  assert.equal(sumJson.excludedCount, 26);
-  assert.equal(sumJson.allConsidered.length, 162);
+  assert.equal(sumJson.totalCandidatesEvaluated, 163);
+  assert.equal(sumJson.includedCount, 138);
+  assert.equal(sumJson.excludedCount, 25);
+  assert.equal(sumJson.allConsidered.length, 163);
   assert.equal(sumJson.homeRowSnapshot.pageSizeAnalyzed, 21);
   assert.equal(sumJson.homeRowSnapshot.topPreviewTitles.length, 21);
   assert.equal(sumJson.homeRowSnapshot.hitGoldenCountInPage, 15);
   assert.equal(sumJson.homeRowSnapshot.otherCountInPage, 6);
-  assert.ok(sumJson.verificationSummary.includes("162 Considered -> 136 Included"));
+  assert.ok(sumJson.verificationSummary.includes("163 Considered -> 138 Included"));
 
   const sumEtag = sumRes.headers.get("etag");
   assert.ok(sumEtag);

@@ -28,7 +28,7 @@ export const DEFAULT_RULEBOOK_CONFIG: EvaluatableRulebookConfig = {
   featuredMinPillarsAtHalf: 3,
   featuredMinCommercialPoints: 18,
   featuredPerSegmentCap: 4,
-  rayTopCap: 5,
+  rayTopCap: 6,
   headlinerFloorScore: 84,
 };
 
@@ -45,7 +45,7 @@ export interface RuleEvaluationOutput {
 
 /**
  * Deterministic rule engine transforming raw candidate snapshots into
- * an auditable single-catalog canon, Top-5 Ray cap, featured icons, and exclusion log.
+ * an auditable single-catalog canon, Top-6 Ray cap, featured icons, and exclusion log.
  */
 export class RulebookEngine {
   private readonly gates: readonly IEligibilityGate[];
@@ -122,7 +122,7 @@ export class RulebookEngine {
       });
     }
 
-    // Apply deterministic Top-5 cap on Satyajit Ray Masterworks track.
+    // Apply deterministic cap on Satyajit Ray Masterworks track.
     const rayCandidates = scoredPassed
       .filter((f) => f.segment === "ray-classics")
       .sort((a, b) => b.totalScore - a.totalScore || a.candidate.year - b.candidate.year);
@@ -133,8 +133,8 @@ export class RulebookEngine {
       if (film.segment === "ray-classics" && !keptRaySlugs.has(film.candidate.slug)) {
         excludedFilms.push({
           candidate: film.candidate,
-          stageDropped: "Ray Top-5 Cap",
-          reasonCode: "ray_top_5_cap_exceeded",
+          stageDropped: `Ray Top-${this.config.rayTopCap} Cap`,
+          reasonCode: `ray_top_${this.config.rayTopCap}_cap_exceeded`,
           exactReason: `Ranked outside top ${this.config.rayTopCap} Satyajit Ray classics (${film.totalScore.toFixed(1)} pts)`,
           partialScore: film.totalScore,
         });
@@ -197,7 +197,7 @@ export class RulebookEngine {
       { segment: "golden", label: "Golden Peak", yearRange: "2007-2013" },
       { segment: "late", label: "Late Wave", yearRange: "2014-2018" },
       { segment: "detective", label: "Detective & Mystery", yearRange: "1974-2026" },
-      { segment: "ray-classics", label: "Satyajit Ray Classics (Top 5)", yearRange: "1955-1980" },
+      { segment: "ray-classics", label: "Satyajit Ray Classics (Top 6)", yearRange: "1955-1980" },
     ];
 
     return definitions.map((def) => {
@@ -244,7 +244,7 @@ export class RulebookEngine {
       },
       {
         source: "TMDB + Criterion/IMDb",
-        tableName: "Satyajit Ray Masterworks Pool (Top 5 Deterministic Cap)",
+        tableName: `Satyajit Ray Masterworks Pool (Top ${this.config.rayTopCap} Deterministic Cap)`,
         status: "USED",
         rawRows: rayConsidered,
         reason: `Top ${this.config.rayTopCap} highest-scoring Ray features included; others logged`,

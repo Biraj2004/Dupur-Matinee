@@ -30,13 +30,13 @@
 
 ## Overview
 
-**Dupur Matinee** curates the defining Bengali cinema archive across three transparent, rule-verified tracks (**`162` candidates evaluated → `136` included**, strictly `>= 2000` except Satyajit Ray):
+**Dupur Matinee** curates the defining Bengali cinema archive across three transparent, rule-verified tracks (**`163` candidates evaluated → `138` included**, strictly `>= 2000` except Satyajit Ray):
 
-1. **Peak Commercial Tollywood (`2002–2018`):** Single-screen & TV-era staples starring Dev, Jeet, and contemporaries (`Foundation 2002–2006`, `Golden Peak 2007–2013`, `Late Wave 2014–2018`).
+1. **Peak Commercial Tollywood (`2002–2018` + selective `2019–2025` standouts):** Single-screen & TV-era staples starring Dev, Jeet, and contemporaries (`Foundation 2002–2006`, `Golden Peak 2007–2013`, `Late Wave 2014–2018` + approved post-2018 theatrical hits).
 2. **Bengali Detective & Mystery (`>= 2000` + Ray Feludas):** Feluda, Byomkesh Bakshi, Shabor, Sonada, Kakababu (`>= 2000`, extending beyond 2018), and all `4` Eken Babu theatrical films. Pre-2000 films remain strictly reserved for Satyajit Ray.
-3. **Satyajit Ray Classics (Top 5 Cap):** Top 5 highest-scoring Satyajit Ray masterworks selected deterministically.
+3. **Satyajit Ray Classics (Top 6 Cap):** Top 6 highest-scoring Satyajit Ray masterworks selected deterministically.
 
-Every inclusion, Featured badge, exclusion reason, and daily home-screen order is computed dynamically by [`RulebookEngine`](src/rules/engine.ts) and audited publicly on `/summary`.
+> **Rule-Based Catalog, Not Search Gatekeeping:** Every inclusion, Featured badge, exclusion reason, and daily home-screen order is computed dynamically by [`RulebookEngine`](src/rules/engine.ts) and audited publicly on `/summary`. Anyone looking for Bengali films outside this curated archive can search directly in Stremio, Nuvio, AIOMetadata, or UnifiedMeta.
 
 ---
 
@@ -58,7 +58,7 @@ Install once to get **one clean catalog row** (`Dupur Bengali`, displayed as `Du
 
 - **1-Year Encrypted Manifest URL:** Clicking **Install in Stremio** or copying the card URL uses a stateless HKDF-SHA-256 + AES-256-GCM token (`https://<your-worker-host>/dm1.<token>/manifest.json`) valid for **365 days** with explicit expiration date & time displayed on screen (`private, no-store` response headers, same-origin & rate-limit guards matching UnifiedMeta).
 - **Addon Branding & Cross-Origin Delivery:** Emits a `512×512` raster logo (`/icon-512.png`) and dark `1920×1080` backdrop (`/addon-background.png`) with `Access-Control-Allow-Origin: *` and `Cross-Origin-Resource-Policy: cross-origin` headers ([`_headers`](public/_headers)) for crisp display across Stremio, VidHub, and addon managers.
-- **70/30 Tiered Daily Shuffle:** At `00:00 IST`, the **`21`-card** home-screen page rotates deterministically using a 70/30 cadence (**`15` Hit / Golden Hit + `6` Detective, Satyajit Ray & Other** per `21`-card page). Continuous **Epoch Deck Rotation** keeps 6 opening Headliner anchors while weaving remaining Headliners and rotating canon across slots `7–21` so **100% of all `136` canon titles appear on Page 1 within every 14-day cycle** (`0` titles missed). Changes deploy live without requiring Stremio/Nuvio link reinstallation.
+- **70/30 Tiered Daily Shuffle:** At `00:00 IST`, the **`21`-card** home-screen page rotates deterministically using a 70/30 cadence (**`15` Hit / Golden Hit + `6` Detective, Satyajit Ray & Other** per `21`-card page). Continuous **Epoch Deck Rotation** keeps 6 opening Headliner anchors while weaving remaining Headliners and rotating canon across slots `7–21` so **100% of all `138` canon titles appear on Page 1 within every 14-day cycle** (`0` titles missed). Changes deploy live without requiring Stremio/Nuvio link reinstallation.
 - **SEO, AEO & Transparency FAQ:** Full `FAQPage`, `Dataset`, `WebSite`, and `WebApplication` JSON-LD structured data paired with a collapsible FAQ guide on `/`, dynamic `/sitemap.xml`, and machine-readable [`llms.txt`](public/llms.txt).
 
 ### Pre-Built Poster Service & Fast Delivery

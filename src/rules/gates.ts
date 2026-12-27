@@ -40,6 +40,7 @@ export const COMPLETE_DETECTIVE_FRANCHISES: ReadonlySet<string> = new Set([
 export const SELECTIVE_POST_2018_COMMERCIAL_IMDBS: ReadonlySet<string> = new Set([
   "tt10592082", // Parineeta (2019)
   "tt10541028", // Gotro (2019)
+  "tt10778840", // Dwitiyo Purush (2020)
   "tt27561990", // Dawshom Awbotaar (2023)
   "tt28513338", // Raktabeej (2023)
   "tt34386263", // Shontaan (2024)
@@ -184,7 +185,7 @@ export class ArchiveScopeGate implements IEligibilityGate {
       reasonCode: passed ? "pass" : "outside_track_scope",
       detail: passed
         ? `Verified ${candidate.track} track (${candidate.scope})`
-        : "Parallel/arthouse release outside commercial, detective, and Top-5 Ray tracks",
+        : "Parallel/arthouse release outside commercial, detective, and Top-6 Ray tracks",
     };
   }
 }

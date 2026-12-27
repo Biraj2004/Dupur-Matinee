@@ -8224,5 +8224,57 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "wikipediaArticle": true,
       "culturalMilestone": false
     }
+  },
+  {
+    "slug": "dwitiyo-purush-2020",
+    "title": "Dwitiyo Purush",
+    "bengaliTitle": "দ্বিতীয় পুরুষ",
+    "track": "commercial",
+    "year": 2020,
+    "releaseDate": "2020-01-23",
+    "runtimeMinutes": 129,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "commercial-crossover",
+    "tmdbId": 665671,
+    "imdbId": "tt10778840",
+    "posterPath": "/btD6RnSK5QE0XcI0v1j2H9eUrJD.jpg",
+    "backdropPath": "/jrRiWKrAvzP15WopLQycyFXcHyQ.jpg",
+    "tmdbVoteAverage": 5,
+    "tmdbVoteCount": 13,
+    "tmdbPopularity": 0.8213,
+    "genres": [
+      "Drama",
+      "Mystery",
+      "Thriller"
+    ],
+    "director": "Srijit Mukherji",
+    "leadCast": [
+      "Parambrata Chatterjee",
+      "Raima Sen",
+      "Abir Chatterjee",
+      "Anirban Bhattacharya"
+    ],
+    "overview": "Dwitiyo Purush is a sequel of Baishe Srabon were Prosenjit Chatterjee dies at the end. In this film we will see Parambrata chattopadhyay as a police inspector who follows the path that Prasenjit Chatterjee showed him in Baishe Srabon to fight with criminals in various regions of kolkata.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Letterboxd",
+      "SVF Music"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Hit",
+      "youtubeOfficialViews": 8100000,
+      "soundtrackLabel": "SVF Music",
+      "imdbRating": 6.2,
+      "imdbVotes": 3040,
+      "letterboxdWatches": 1752,
+      "letterboxdRating": 3,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "Baishe Srabon sequel & 50-day theatrical hit"
+    }
   }
 ];
