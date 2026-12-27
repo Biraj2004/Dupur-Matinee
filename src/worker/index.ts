@@ -321,15 +321,15 @@ export async function handleWorkerRequest(
     if (request.method !== "GET" && request.method !== "HEAD") {
       return finishHead(apiJson({ error: "method_not_allowed" }, 405, { allow: "GET, HEAD" }), request.method);
     }
-    const { istDate, secondsUntilMidnight } = archiveService.getIstTiming();
+    const { istDate } = archiveService.getIstTiming();
+    const report = archiveService.getDailyRunReport();
     const windowBucket = Math.floor(Date.now() / 21_600_000);
-    const etag = `"col-${archiveService.getDailyRunReport().rulebook.version}-${istDate}-${windowBucket}"`;
-    const maxAge = Math.max(30, Math.min(300, secondsUntilMidnight));
+    const etag = `"col-${report.rulebook.version}-${istDate}-${report.includedCount}-${windowBucket}"`;
     if (request.headers.get("if-none-match") === etag) {
       return new Response(null, {
         status: 304,
         headers: {
-          "cache-control": `private, max-age=${maxAge}`,
+          "cache-control": "no-cache, must-revalidate",
           etag,
         },
       });
@@ -339,7 +339,7 @@ export async function handleWorkerRequest(
     });
     return finishHead(
       apiJson(payload, 200, {
-        "cache-control": `private, max-age=${maxAge}`,
+        "cache-control": "no-cache, must-revalidate",
         etag,
       }),
       request.method,

@@ -32,4 +32,4 @@ Dupur Matinee is engineered with strict TypeScript, SOLID abstractions, and zero
 - `GET /<token>/meta/movie/:id.json` — Movie metadata details for canon titles
 - `GET /<token>/poster/:id` & 6h-window HMAC-signed `GET /poster/:id?exp=...&sig=...` — Allowlisted, edge-cached PostersPlus proxy (`2.8 s` TMDB fallback)
 - `GET /icon-512.png`, `GET /addon-background.png`, `GET /robots.txt`, `GET /sitemap.xml` & `GET /llms.txt` — Branding, SEO & AEO machine-readable endpoints
-- `GET /api/health`, `GET /api/summary`, `GET /api/collection` — Structured JSON endpoints (`ETag` / `304 Not Modified` on `/api/summary` and `/api/collection`, `private, max-age=300` on collection)
+- `GET /api/health`, `GET /api/summary`, `GET /api/collection` — Structured JSON endpoints (`ETag` / `304 Not Modified` with `no-cache, must-revalidate` on `/api/summary` and `/api/collection`)
