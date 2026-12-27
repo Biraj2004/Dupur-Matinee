@@ -66,6 +66,22 @@ Install once to get **one clean catalog row** (`Dupur Bengali`, displayed as `Du
 - **Edge-Cached Poster Proxy:** Movie posters across both the web archive and Stremio/Nuvio cards are served through `/poster/:id` backed by **PostersPlus**, Cloudflare Edge Cache (`caches.default`, `24h + 7d SWR`), SHA-256 placeholder protection, and a `2.8 s` failover timeout to verified TMDB artwork (`image.tmdb.org`). Only allowlisted canon IDs are served, and upstream API keys stay exclusively in Cloudflare Secrets.
 - **Sub-Millisecond Runtime & Network Discipline:** Isolate-cached HKDF keys, `O(1)` daily catalog memoization (`< 0.5 ms` p95 Worker CPU on addon endpoints), `6h` aligned web poster HMAC URLs, `localStorage` 1-year link reuse, `304 Not Modified` ETags, and `24`-card progressive archive pagination keep both Worker CPU and API calls tightly controlled.
 
+### Combine With Other Catalogs via AIOMetadata & UnifiedMeta (1-Addon Setup)
+
+Prefer keeping all discovery rows inside **one single addon** in Stremio, VidHub, or Nuvio? **Dupur Matinee** (`dupur.catalog`) is engineered to compose cleanly with **AIOMetadata** and **[UnifiedMeta](https://uni-metadata-sync.newkid.workers.dev/)**:
+
+1. **Copy your 1-year `dm1.` manifest URL** from the Dupur Matinee home card (`https://<host>/dm1.<token>/manifest.json`).
+2. **Import into AIOMetadata:** Paste it into AIOMetadata under **Custom Manifests / Custom Catalogs** alongside your TMDB, Trakt, or Letterboxd lists (and mirror it into your Backup AIOMetadata profile).
+3. **Unify inside UnifiedMeta:** Connect Primary AIOMetadata, Backup AIOMetadata, and AniSync at [uni-metadata-sync.newkid.workers.dev](https://uni-metadata-sync.newkid.workers.dev/). `Dupur Bengali Movies` (`genre`, `search`, `skip`, `tt*` / `tmdb:*` IDs, plus query/path extra compatibility) forwards first among your movie catalogs inside **one unified addon**, preserving the daily `00:00 IST` shuffle and optional **[UnifiedPoster](https://github.com/Biraj2004/Unified-Poster--Addon)** styling.
+
+| Companion Project | Role in Stack | Link |
+| --- | --- | --- |
+| **Dupur Matinee (`this repository`)** | Single-catalog rule-based Bengali cinema archive (`2002–2018` + Detectives + Ray) | [dupur-matinee.newkid.workers.dev](https://dupur-matinee.newkid.workers.dev/) |
+| **UnifiedMeta (`UNI-Metadata-Sync`)** | Stateless Primary/Backup AIOMetadata + AniSync gateway (`1` addon install for all catalogs) | [uni-metadata-sync.newkid.workers.dev](https://uni-metadata-sync.newkid.workers.dev/) · [GitHub](https://github.com/Biraj2004/UNI-Metadata-Sync) |
+| **UnifiedPoster** | Optional logo-composited textless posters, transparent logos & cleaned episode stills | [GitHub](https://github.com/Biraj2004/Unified-Poster--Addon) |
+| **Nuvio Web Enhanced** | Web streaming client compatible with Dupur Matinee & UnifiedMeta catalogs | [nuvio-web-enhanced-rho.vercel.app](https://nuvio-web-enhanced-rho.vercel.app/) |
+| **Nuvio for Google Search** | One-click **Watch on Nuvio** shortcut across Google, DuckDuckGo & Brave Search | [GitHub](https://github.com/Biraj2004/nuvio-google-search) |
+
 ---
 
 ## Local Development & Deployment

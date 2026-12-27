@@ -301,6 +301,21 @@ test("Worker enforces UnifiedMeta token security, 1-year minting, signed posters
   const metaJson = await metaRes.json();
   assert.equal(metaJson.meta.name, "Pather Panchali");
 
+  // AIOMetadata / custom-importer compatibility: benign query cache-busters & query-string extras work cleanly
+  const aioManifestRes = await handleWorkerRequest(
+    new Request(`https://dupur.example/${token}/manifest.json?v=aiometa`),
+    testEnv,
+  );
+  assert.equal(aioManifestRes.status, 200);
+  const aioQueryCatRes = await handleWorkerRequest(
+    new Request(`https://dupur.example/${token}/catalog/movie/dupur.catalog.json?genre=Satyajit%20Ray%20Classics&skip=1`),
+    testEnv,
+  );
+  assert.equal(aioQueryCatRes.status, 200);
+  const aioQueryCat = await aioQueryCatRes.json();
+  assert.equal(aioQueryCat.metas.length, 4);
+  assert.ok(aioQueryCat.metas.every((m) => m.id.startsWith("tt")));
+
   // Static timing-safe INSTALL_TOKEN works too
   const staticManifestRes = await handleWorkerRequest(
     new Request(`https://dupur.example/${testEnv.INSTALL_TOKEN}/manifest.json`),

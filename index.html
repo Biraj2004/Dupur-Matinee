@@ -128,6 +128,14 @@
                   "@type": "Answer",
                   "text": "Clicking Install in Stremio mints a stateless dm1. token sealed with HKDF-SHA-256 and AES-256-GCM valid for 365 days with explicit IST expiry visibility, no database, disabled Worker logs, and private no-store cache headers. Posters load through an allowlisted, HMAC/token-gated edge proxy with TMDB fallback so upstream API keys are never exposed."
                 }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I combine Dupur Matinee with my other catalogs via AIOMetadata and UnifiedMeta?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. You can use Dupur Matinee standalone or paste your 1-year dm1. manifest URL into AIOMetadata as a custom catalog alongside your other movie, TV, and Trakt/Letterboxd lists, then pass your AIOMetadata + AniSync links into UnifiedMeta (https://uni-metadata-sync.newkid.workers.dev/) so Dupur Bengali Movies and every other catalog load together inside one single Stremio or Nuvio addon."
+                }
               }
             ]
           }
@@ -278,6 +286,29 @@
             </div>
             <a href="/summary" class="font-semibold text-accent hover:underline">Inspect all considered titles →</a>
           </div>
+
+          <div class="border-t border-rule bg-paper/80 px-5 py-4 sm:px-6">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div class="space-y-1 text-xs leading-relaxed text-ink-muted">
+                <p class="font-semibold text-ink">
+                  Want all your catalogs inside one addon? Combine with AIOMetadata &amp; UnifiedMeta
+                </p>
+                <p class="max-w-2xl">
+                  Use Dupur Matinee standalone, or paste your 1-year manifest link into <a href="https://aiometadata.elfhosted.com/configure/" target="_blank" rel="noopener noreferrer" class="font-medium text-ink underline decoration-rule underline-offset-4 hover:text-accent">AIOMetadata</a> under custom manifests alongside your other lists—then bundle Primary + Backup AIOMetadata and AniSync inside <a href="https://uni-metadata-sync.newkid.workers.dev/" target="_blank" rel="noopener noreferrer" class="font-semibold text-accent hover:underline">UnifiedMeta ↗</a> as one single Stremio &amp; Nuvio addon.
+                </p>
+              </div>
+              <div class="flex shrink-0 flex-wrap gap-2">
+                <a href="https://uni-metadata-sync.newkid.workers.dev/" target="_blank" rel="noopener noreferrer" class="btn-tactile btn-secondary focus-ring inline-flex min-h-9 items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-[11px] font-semibold">
+                  <span>UnifiedMeta</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a href="https://github.com/Biraj2004/Unified-Poster--Addon" target="_blank" rel="noopener noreferrer" class="btn-tactile btn-secondary focus-ring inline-flex min-h-9 items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-[11px] font-semibold">
+                  <span>UnifiedPoster</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -426,6 +457,18 @@
                 Following UnifiedMeta’s security model, clicking <strong class="text-ink">Install in Stremio</strong> mints a stateless <code class="font-mono-tabular text-ink">dm1.</code> token sealed via <strong class="text-ink">HKDF-SHA-256 + AES-256-GCM</strong> valid for exactly <strong class="text-ink">1 year (365 days)</strong>, showing the exact IST expiry date before install. Bare unauthenticated addon routes return <code class="font-mono-tabular">404</code>, Worker observability logs are turned off, zero cookies or watch-history trackers exist, and upstream TMDB/MDBList keys live strictly in encrypted Cloudflare Secrets behind a strict allowlisted &amp; placeholder-checked edge poster proxy.
               </div>
             </details>
+
+            <details class="group card-elevation rounded-2xl border border-rule bg-surface transition-colors hover:border-brass/60">
+              <summary class="focus-ring flex select-none list-none items-center justify-between gap-4 rounded-2xl px-5 py-4 text-sm font-semibold text-ink sm:px-6 [&amp;::-webkit-details-marker]:hidden">
+                <span>7. Can I bundle Dupur Matinee with my other catalogs inside AIOMetadata &amp; UnifiedMeta?</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" class="shrink-0 text-ink-muted transition-transform duration-200 group-open:rotate-180">
+                  <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </summary>
+              <div class="border-t border-rule/70 px-5 py-4 text-xs leading-relaxed text-ink-muted sm:px-6 sm:text-sm">
+                Yes. Dupur Matinee exposes standard Stremio movie IDs (<code class="font-mono-tabular text-ink">tt*</code> / <code class="font-mono-tabular text-ink">tmdb:*</code>), <code class="font-mono-tabular text-ink">genre</code>, <code class="font-mono-tabular text-ink">search</code>, and <code class="font-mono-tabular text-ink">skip</code> extras specifically so you can merge it cleanly: <strong class="text-ink">(1)</strong> copy your 1-year <code class="font-mono-tabular text-ink">dm1.</code> manifest URL above, <strong class="text-ink">(2)</strong> import it inside <a href="https://aiometadata.elfhosted.com/configure/" target="_blank" rel="noopener noreferrer" class="font-semibold text-accent hover:underline">AIOMetadata Configure ↗</a> under Custom Catalogs alongside your other movie, series, and Trakt/Letterboxd lists (repeat on your Backup AIOMetadata config for parity), and <strong class="text-ink">(3)</strong> pass those manifests into <a href="https://uni-metadata-sync.newkid.workers.dev/" target="_blank" rel="noopener noreferrer" class="font-semibold text-accent hover:underline">UnifiedMeta ↗</a>. <strong class="text-ink">Dupur Bengali Movies</strong> will load first with your AIOMetadata rows alongside AniSync inside <strong class="text-ink">one single addon</strong> in Stremio, VidHub, and Nuvio—keeping the daily 00:00 IST shuffle intact, with native PostersPlus art or optional <a href="https://github.com/Biraj2004/Unified-Poster--Addon" target="_blank" rel="noopener noreferrer" class="font-semibold text-accent hover:underline">UnifiedPoster ↗</a> overrides.
+              </div>
+            </details>
           </div>
         </div>
       </section>
@@ -465,15 +508,19 @@
           </div>
 
           <div class="space-y-2 text-xs">
-            <h3 class="font-mono-tabular text-[11px] font-bold tracking-wider text-ink uppercase">Explore &amp; Source</h3>
+            <h3 class="font-mono-tabular text-[11px] font-bold tracking-wider text-ink uppercase">Explore &amp; Companion Stack</h3>
             <div class="grid grid-cols-2 gap-x-4 gap-y-2 font-medium text-ink">
               <a href="#showcase" class="hover:text-accent hover:underline">5-Row Showcase</a>
-              <a id="footer-manifest-link" href="#install-heading" class="hover:text-accent hover:underline">1-Year Manifest Link</a>
+              <a href="https://uni-metadata-sync.newkid.workers.dev/" target="_blank" rel="noopener noreferrer" class="hover:text-accent hover:underline">UnifiedMeta ↗</a>
               <a href="#collection" class="hover:text-accent hover:underline">Archive Collection</a>
-              <a href="/llms.txt" target="_blank" rel="noopener noreferrer" class="hover:text-accent hover:underline">llms.txt ↗</a>
+              <a href="https://github.com/Biraj2004/Unified-Poster--Addon" target="_blank" rel="noopener noreferrer" class="hover:text-accent hover:underline">UnifiedPoster ↗</a>
               <a href="#faq" class="hover:text-accent hover:underline">Rulebook FAQ</a>
+              <a href="https://nuvio-web-enhanced-rho.vercel.app/" target="_blank" rel="noopener noreferrer" class="hover:text-accent hover:underline">Nuvio Web ↗</a>
               <a href="/summary" class="hover:text-accent hover:underline">Rulebook Summary</a>
+              <a href="https://github.com/Biraj2004/nuvio-google-search" target="_blank" rel="noopener noreferrer" class="hover:text-accent hover:underline">Nuvio Search Ext ↗</a>
+              <a id="footer-manifest-link" href="#install-heading" class="hover:text-accent hover:underline">1-Year Manifest Link</a>
               <a href="https://github.com/Biraj2004/Dupur-Matinee" target="_blank" rel="noopener noreferrer" class="hover:text-accent hover:underline">GitHub Repo ↗</a>
+              <a href="/llms.txt" target="_blank" rel="noopener noreferrer" class="hover:text-accent hover:underline">llms.txt ↗</a>
             </div>
           </div>
         </div>

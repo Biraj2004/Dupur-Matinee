@@ -28,7 +28,7 @@ Dupur Matinee is engineered with strict TypeScript, SOLID abstractions, and zero
 - `GET /summary` — Forensic transparency ledger showing all `158` considered titles (`20` Featured, `26` exclusions), gates, scoring (`>= 65.0`) & today's `70/30` front-row order
 - `POST /api/install` — Same-origin + rate-limited minting of stateless HKDF-SHA-256 + AES-256-GCM `dm1.` 1-year manifest URLs
 - `GET /<token>/manifest.json` — Authenticated single-catalog Stremio/Nuvio addon manifest (`dupur.catalog` with genre filters, `private, no-store`)
-- `GET /<token>/catalog/movie/dupur.catalog(/:extra)?.json` — `21`-card `70/30` daily-shuffled catalog (`genre`, `search`, `skip`, `< 0.5 ms` p95 Worker CPU)
+- `GET /<token>/catalog/movie/dupur.catalog(/:extra)?.json` — `21`-card `70/30` daily-shuffled catalog (`genre`, `search`, `skip` parsed cleanly from both Stremio path extras and bounded query parameters for AIOMetadata / UnifiedMeta compatibility, `< 0.5 ms` p95 Worker CPU)
 - `GET /<token>/meta/movie/:id.json` — Movie metadata details for canon titles
 - `GET /<token>/poster/:id` & 6h-window HMAC-signed `GET /poster/:id?exp=...&sig=...` — Allowlisted, edge-cached PostersPlus proxy (`2.8 s` TMDB fallback)
 - `GET /icon-512.png`, `GET /addon-background.png`, `GET /robots.txt`, `GET /sitemap.xml` & `GET /llms.txt` — Branding, SEO & AEO machine-readable endpoints

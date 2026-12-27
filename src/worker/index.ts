@@ -63,6 +63,22 @@ function clientIpKey(request: Request): string {
   return request.headers.get("cf-connecting-ip")?.trim() || "local";
 }
 
+function safeDecodeSegment(value: string): string | undefined {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return undefined;
+  }
+}
+
+function hasControlChars(value: string): boolean {
+  for (let i = 0; i < value.length; i++) {
+    const code = value.charCodeAt(i);
+    if (code < 32 || code === 127) return true;
+  }
+  return false;
+}
+
 async function handleStremioProtocol(
   request: Request,
   url: URL,
@@ -101,7 +117,11 @@ async function handleStremioProtocol(
   if (request.method !== "GET" && request.method !== "HEAD") {
     return stremioJson({ error: "method_not_allowed" }, 405, { allow: "GET, HEAD, OPTIONS" });
   }
-  if (url.search || !url.pathname.endsWith(".json")) {
+  if (
+    !url.pathname.endsWith(".json") ||
+    url.search.length > 512 ||
+    hasControlChars(url.search)
+  ) {
     return finishHead(stremioJson({}, 400), request.method);
   }
 
@@ -137,8 +157,18 @@ async function handleStremioProtocol(
   const subPath = `/${segments.join("/")}`;
   const catalogMatch = subPath.match(/^\/catalog\/movie\/([^/]+?)(?:\/([^/]+))?\.json$/i);
   if (catalogMatch) {
-    const catalogId = decodeURIComponent(catalogMatch[1]);
-    const extra = parseStremioExtra(catalogMatch[2] ? decodeURIComponent(catalogMatch[2]) : undefined);
+    const catalogId = safeDecodeSegment(catalogMatch[1]);
+    const rawPathExtra = catalogMatch[2] ? safeDecodeSegment(catalogMatch[2]) : undefined;
+    if (catalogId === undefined || (catalogMatch[2] && rawPathExtra === undefined)) {
+      return finishHead(stremioJson({}, 400), request.method);
+    }
+    const pathExtra = parseStremioExtra(rawPathExtra);
+    const queryExtra = parseStremioExtra(url.search ? url.search.slice(1) : undefined);
+    const extra = {
+      genre: pathExtra.genre ?? queryExtra.genre,
+      search: pathExtra.search ?? queryExtra.search,
+      skip: pathExtra.skip ?? queryExtra.skip,
+    };
     const { metas, found } = archiveService.getCatalogMetas(url.origin, catalogId, {
       ...extra,
       posterBaseUrl: tokenPosterBase,
@@ -160,7 +190,10 @@ async function handleStremioProtocol(
 
   const metaMatch = subPath.match(/^\/meta\/movie\/([^/]+)\.json$/i);
   if (metaMatch) {
-    const rawId = decodeURIComponent(metaMatch[1]);
+    const rawId = safeDecodeSegment(metaMatch[1]);
+    if (rawId === undefined) {
+      return finishHead(stremioJson({}, 400), request.method);
+    }
     const meta = archiveService.getMetaDetail(url.origin, rawId, tokenPosterBase);
     if (!meta) {
       return finishHead(stremioJson({ meta: {} }, 404), request.method);
