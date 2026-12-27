@@ -338,7 +338,7 @@
                 Complete Archive Collection
               </h2>
               <p class="mt-1 max-w-2xl text-sm text-ink-muted">
-                Every film below passed Rulebook v2.3.0 (<span class="font-mono-tabular font-semibold text-ink">&gt;= 2000</span> floor except Satyajit Ray, Dupur Score <span class="font-mono-tabular font-semibold text-ink">&gt;= 65.0</span>, Top 6 Ray cap, or Kakababu/Eken Babu detective entries <span class="font-mono-tabular font-semibold text-ink">&gt;= 2000</span>). We operate strictly as a rule-based catalog provider without gatekeeping global search—for any movie outside this canon, viewers can search directly in Stremio, Nuvio, AIOMetadata, or UnifiedMeta.
+                Every film below passed Rulebook v2.3.0 (<span class="font-mono-tabular font-semibold text-ink">&gt;= 2000</span> floor except Satyajit Ray, Dupur Score <span class="font-mono-tabular font-semibold text-ink">&gt;= 65.0</span>, Top <span data-stat="ray">6</span> Ray cap, or Kakababu/Eken Babu detective entries <span class="font-mono-tabular font-semibold text-ink">&gt;= 2000</span>). We operate strictly as a rule-based catalog provider without gatekeeping global search—for any movie outside this canon, viewers can search directly in Stremio, Nuvio, AIOMetadata, or UnifiedMeta.
               </p>
             </div>
             <div class="flex flex-col gap-2 sm:flex-row sm:flex-nowrap sm:items-center lg:shrink-0">
@@ -358,7 +358,7 @@
             <button type="button" data-segment-filter="featured" class="btn-tactile btn-secondary focus-ring min-h-10 rounded-full px-4 py-1.5 text-xs font-semibold">Featured Icons</button>
             <button type="button" data-segment-filter="golden" class="btn-tactile btn-secondary focus-ring min-h-10 rounded-full px-4 py-1.5 text-xs font-semibold">Golden Peak (2007–2013)</button>
             <button type="button" data-segment-filter="detective" class="btn-tactile btn-secondary focus-ring min-h-10 rounded-full px-4 py-1.5 text-xs font-semibold">Detective &amp; Mystery</button>
-            <button type="button" data-segment-filter="ray-classics" class="btn-tactile btn-secondary focus-ring min-h-10 rounded-full px-4 py-1.5 text-xs font-semibold">Satyajit Ray (Top 6)</button>
+            <button type="button" data-segment-filter="ray-classics" class="btn-tactile btn-secondary focus-ring min-h-10 rounded-full px-4 py-1.5 text-xs font-semibold">Satyajit Ray (Top <span data-stat="ray">6</span>)</button>
             <button type="button" data-segment-filter="foundation" class="btn-tactile btn-secondary focus-ring min-h-10 rounded-full px-4 py-1.5 text-xs font-semibold">Foundation (2002–2006)</button>
             <button type="button" data-segment-filter="late" class="btn-tactile btn-secondary focus-ring min-h-10 rounded-full px-4 py-1.5 text-xs font-semibold">Late Wave (2014–2018)</button>
           </div>
@@ -389,7 +389,7 @@
                 </svg>
               </summary>
               <div class="border-t border-rule/70 px-5 py-4 text-xs leading-relaxed text-ink-muted sm:px-6 sm:text-sm">
-                Dupur Matinee is a rule-based Bengali cinema archive and <strong class="text-ink">single-catalog Stremio, Nuvio &amp; VidHub addon</strong> preserving <strong class="text-ink">138 verified titles</strong> out of <strong class="text-ink">163 candidates</strong>. Generic databases drown regional classics under global IMDb snobbery or clutter your home screen with 6–10 unranked rows. Here you get <strong class="text-ink">one clean home shelf</strong> with a daily <strong class="text-ink">70% Hit/Golden + 30% Detective/Ray</strong> mix, edge-cached PostersPlus artwork, genre filters inside the single catalog, zero database overhead, and a live <a href="/summary" class="font-semibold text-accent hover:underline">/summary transparency ledger</a>. It is strictly a rule-based catalog provider and never gatekeeps search—if you want to watch any title outside this canon, simply search for it directly inside Stremio, Nuvio, AIOMetadata, or UnifiedMeta.
+                Dupur Matinee is a rule-based Bengali cinema archive and <strong class="text-ink">single-catalog Stremio, Nuvio &amp; VidHub addon</strong> preserving <strong class="text-ink"><span data-stat="included">138</span> verified titles</strong> out of <strong class="text-ink"><span data-stat="considered">163</span> candidates</strong>. Generic databases drown regional classics under global IMDb snobbery or clutter your home screen with 6–10 unranked rows. Here you get <strong class="text-ink">one clean home shelf</strong> with a daily <strong class="text-ink">70% Hit/Golden + 30% Detective/Ray</strong> mix, edge-cached PostersPlus artwork, genre filters inside the single catalog, zero database overhead, and a live <a href="/summary" class="font-semibold text-accent hover:underline">/summary transparency ledger</a>. It is strictly a rule-based catalog provider and never gatekeeps search—if you want to watch any title outside this canon, simply search for it directly inside Stremio, Nuvio, AIOMetadata, or UnifiedMeta.
               </div>
             </details>
 
@@ -407,13 +407,13 @@
 
             <details class="group card-elevation rounded-2xl border border-rule bg-surface transition-colors hover:border-brass/60">
               <summary class="focus-ring flex select-none list-none items-center justify-between gap-4 rounded-2xl px-5 py-4 text-sm font-semibold text-ink sm:px-6 [&amp;::-webkit-details-marker]:hidden">
-                <span>3. What tracks, actors &amp; detectives are included (and how are Featured &amp; Top 6 Ray selected)?</span>
+                <span>3. What tracks, actors &amp; detectives are included (and how are Featured &amp; Top <span data-stat="ray">6</span> Ray selected)?</span>
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" class="shrink-0 text-ink-muted transition-transform duration-200 group-open:rotate-180">
                   <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </summary>
               <div class="border-t border-rule/70 px-5 py-4 text-xs leading-relaxed text-ink-muted sm:px-6 sm:text-sm">
-                The single catalog unifies three tracks: <strong class="text-ink">(1) Peak Commercial Tollywood (2002–2018 + selective post-2018 standouts)</strong> spanning Dev, Jeet, Prosenjit Chatterjee, Mithun Chakraborty, Soham, Ankush, Bonny, Yash, and Windows Production blockbusters; <strong class="text-ink">(2) Bengali Detective &amp; Mystery (28 titles)</strong> covering Feluda, Byomkesh Bakshi, Shabor, Sonada, plus complete post-2000 <em>Kakababu</em> and <em>Eken Babu</em> series; and <strong class="text-ink">(3) Top 6 Satyajit Ray Classics</strong> ranked on the exact same 100-point rubric. <strong class="text-ink">Featured Icons (20 films)</strong> require <code class="font-mono-tabular text-ink">&gt;= 82.0</code> score, <code class="font-mono-tabular text-ink">&gt;= 18</code> box-office points, <code class="font-mono-tabular text-ink">&gt;= 3/4</code> pillars above 50%, and a cap of <strong class="text-ink">4 Featured titles per segment</strong>.
+                The single catalog unifies three tracks: <strong class="text-ink">(1) Peak Commercial Tollywood (2002–2018 + selective post-2018 standouts)</strong> spanning Dev, Jeet, Prosenjit Chatterjee, Mithun Chakraborty, Soham, Ankush, Bonny, Yash, and Windows Production blockbusters; <strong class="text-ink">(2) Bengali Detective &amp; Mystery (<span data-stat="detective">28</span> titles)</strong> covering Feluda, Byomkesh Bakshi, Shabor, Sonada, plus complete post-2000 <em>Kakababu</em> and <em>Eken Babu</em> series; and <strong class="text-ink">(3) Top <span data-stat="ray">6</span> Satyajit Ray Classics</strong> ranked on the exact same 100-point rubric. <strong class="text-ink">Featured Icons (<span data-stat="featured">20</span> films)</strong> require <code class="font-mono-tabular text-ink">&gt;= 82.0</code> score, <code class="font-mono-tabular text-ink">&gt;= 18</code> box-office points, <code class="font-mono-tabular text-ink">&gt;= 3/4</code> pillars above 50%, and a cap of <strong class="text-ink">4 Featured titles per segment</strong>.
               </div>
             </details>
 
@@ -442,7 +442,7 @@
                 </svg>
               </summary>
               <div class="border-t border-rule/70 px-5 py-4 text-xs leading-relaxed text-ink-muted sm:px-6 sm:text-sm">
-                The catalog shuffles deterministically once per day at <strong class="text-ink">00:00 IST (18:30 UTC)</strong> using continuous <strong class="text-ink">Epoch Deck Rotation</strong>. Page 1 displays <strong class="text-ink">21 cards</strong> in an exact <strong class="text-ink">70/30</strong> split — <strong class="text-ink">15 Hit / Golden Peak titles + 6 Detective, Satyajit Ray &amp; canon picks</strong>. Cards 1–6 stay anchored by marquee Headliners, while slots 7–21 weave Headliners and rotating gems forward and backward so <strong class="text-ink">every single included film (100% of the 138 canon) rotates onto the 21-card home screen within 14 days</strong> with zero titles skipped. <strong class="text-ink">You never need to reinstall</strong> when updates deploy.
+                The catalog shuffles deterministically once per day at <strong class="text-ink">00:00 IST (18:30 UTC)</strong> using continuous <strong class="text-ink">Epoch Deck Rotation</strong>. Page 1 displays <strong class="text-ink">21 cards</strong> in an exact <strong class="text-ink">70/30</strong> split — <strong class="text-ink">15 Hit / Golden Peak titles + 6 Detective, Satyajit Ray &amp; canon picks</strong>. Cards 1–6 stay anchored by marquee Headliners, while slots 7–21 weave Headliners and rotating gems forward and backward so <strong class="text-ink">every single included film (100% of the <span data-stat="included">138</span> canon) rotates onto the 21-card home screen within 14 days</strong> with zero titles skipped. <strong class="text-ink">You never need to reinstall</strong> when updates deploy.
               </div>
             </details>
 

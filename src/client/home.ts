@@ -77,7 +77,7 @@ const movieGridEl = document.getElementById("movie-grid") as HTMLDivElement;
 const collectionPaginationEl = document.getElementById("collection-pagination") as HTMLDivElement | null;
 
 const INSTALL_STORAGE_KEY = "dupur_install_token_v1";
-const COLLECTION_SESSION_KEY = "dupur_collection_v230";
+const COLLECTION_SESSION_KEY = "dupur_collection_v2";
 const ARCHIVE_PAGE_STEP = 24;
 
 const modalBackdropEl = document.getElementById("audit-modal-backdrop") as HTMLDivElement;
@@ -604,6 +604,8 @@ function hydrateCollection(data: Partial<CollectionResponse>): void {
   const totalConsidered = data.totalConsidered ?? data.films.length;
   const totalFeatured = data.totalFeatured ?? data.films.filter((f) => f.featured).length;
   const totalExcluded = data.totalExcluded ?? Math.max(0, totalConsidered - totalIncluded);
+  const detectiveCount = data.films.filter((f) => f.segment === "detective").length;
+  const rayCount = data.films.filter((f) => f.segment === "ray-classics").length;
 
   navArchiveCountEl.textContent = String(totalIncluded);
   if (mobileArchiveCountEl) mobileArchiveCountEl.textContent = String(totalIncluded);
@@ -613,7 +615,22 @@ function hydrateCollection(data: Partial<CollectionResponse>): void {
   collectionDateEl.textContent = `IST ${data.istDate ?? "Daily"}`;
   collectionTotalBadgeEl.textContent = String(totalIncluded);
   installStatsLineEl.textContent =
-    `${totalIncluded} verified films (${totalFeatured} Featured · Top 6 Ray · Kakababu & Eken Babu >= 2000 · ${totalExcluded} excluded from ${totalConsidered} considered).`;
+    `${totalIncluded} verified films (${totalFeatured} Featured · Top ${rayCount} Ray · Kakababu & Eken Babu >= 2000 · ${totalExcluded} excluded from ${totalConsidered} considered).`;
+
+  const statValues: Record<string, string> = {
+    included: String(totalIncluded),
+    considered: String(totalConsidered),
+    featured: String(totalFeatured),
+    excluded: String(totalExcluded),
+    detective: String(detectiveCount),
+    ray: String(rayCount),
+  };
+  for (const el of Array.from(document.querySelectorAll<HTMLElement>("[data-stat]"))) {
+    const key = el.dataset.stat;
+    if (key && statValues[key] !== undefined) {
+      el.textContent = statValues[key];
+    }
+  }
 
   renderShowcaseRows(data.showcaseRows);
   renderCollection();
@@ -625,21 +642,30 @@ async function init(): Promise<void> {
   const cachedCollection = readCachedCollection();
   if (cachedCollection) {
     hydrateCollection(cachedCollection);
-    return;
   }
 
   try {
-    const response = await fetch("/api/collection?v=2.3.0");
+    const response = await fetch("/api/collection", { cache: "no-cache" });
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
     }
     const data = (await response.json()) as Partial<CollectionResponse>;
-    hydrateCollection(data);
+    const changed =
+      !cachedCollection ||
+      cachedCollection.totalIncluded !== data.totalIncluded ||
+      cachedCollection.totalConsidered !== data.totalConsidered ||
+      cachedCollection.istDate !== data.istDate ||
+      (cachedCollection.films?.length ?? 0) !== (data.films?.length ?? 0);
+    if (changed) {
+      hydrateCollection(data);
+    }
     saveCachedCollection(data);
   } catch {
-    installStatsLineEl.textContent = "Unable to load live archive data. Refresh to retry.";
-    collectionTotalBadgeEl.textContent = "0";
-    navArchiveCountEl.textContent = "0";
+    if (!cachedCollection) {
+      installStatsLineEl.textContent = "Unable to load live archive data. Refresh to retry.";
+      collectionTotalBadgeEl.textContent = "0";
+      navArchiveCountEl.textContent = "0";
+    }
   }
 }
 
