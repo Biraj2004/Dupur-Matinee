@@ -23,9 +23,9 @@ test("RulebookEngine v2.3 enforces >= 2000 non-Ray cutoff while allowing Satyaji
 
   assert.equal(out.rulebook.version, "2.3.0");
   assert.equal(out.rulebook.inclusionScoreThreshold, 65);
-  assert.equal(out.totalCandidatesEvaluated, 158);
-  assert.equal(out.allConsidered.length, 158);
-  assert.equal(out.includedFilms.length, 132);
+  assert.equal(out.totalCandidatesEvaluated, 162);
+  assert.equal(out.allConsidered.length, 162);
+  assert.equal(out.includedFilms.length, 136);
   assert.equal(out.excludedFilms.length, 26);
 
   // Strictly no non-Satyajit Ray film before 2000 may enter the included canon
@@ -54,6 +54,10 @@ test("RulebookEngine v2.3 enforces >= 2000 non-Ray cutoff while allowing Satyaji
   assert.equal(includedByTitle.get("Gotro")?.segment, "late");
   assert.equal(includedByTitle.get("Shontaan")?.segment, "late");
   assert.equal(includedByTitle.get("Prem Amar")?.segment, "golden");
+  assert.equal(includedByTitle.get("Abhimaan")?.segment, "late");
+  assert.equal(includedByTitle.get("Dawshom Awbotaar")?.segment, "late");
+  assert.equal(includedByTitle.get("Raktabeej")?.segment, "late");
+  assert.equal(includedByTitle.get("Raktabeej 2")?.segment, "late");
   assert.equal(includedByTitle.get("One")?.segment, "late");
   assert.equal(includedByTitle.get("Haami")?.featured, true);
   assert.equal(includedByTitle.get("Game")?.segment, "late"); // Included under >= 65.0 threshold
@@ -330,13 +334,13 @@ test("Worker enforces UnifiedMeta token security, 1-year minting, signed posters
   );
   assert.equal(badTokenRes.status, 404);
 
-  // /api/collection emits all 132 films with unique dailyRank 1..132, HMAC poster URLs, and 304 ETag
+  // /api/collection emits all 136 films with unique dailyRank 1..136, HMAC poster URLs, and 304 ETag
   const colRes = await handleWorkerRequest(new Request("https://dupur.example/api/collection"), testEnv);
   assert.equal(colRes.status, 200);
   const colJson = await colRes.json();
-  assert.equal(colJson.totalIncluded, 132);
-  assert.equal(colJson.films.length, 132);
-  assert.equal(new Set(colJson.films.map((f) => f.dailyRank)).size, 132);
+  assert.equal(colJson.totalIncluded, 136);
+  assert.equal(colJson.films.length, 136);
+  assert.equal(new Set(colJson.films.map((f) => f.dailyRank)).size, 136);
   assert.match(colJson.films[0].posterUrl, /^\/poster\/.+\?exp=\d+&sig=[A-Za-z0-9_-]+$/);
 
   const colEtag = colRes.headers.get("etag");
@@ -350,15 +354,15 @@ test("Worker enforces UnifiedMeta token security, 1-year minting, signed posters
   const sumRes = await handleWorkerRequest(new Request("https://dupur.example/api/summary"), testEnv);
   assert.equal(sumRes.status, 200);
   const sumJson = await sumRes.json();
-  assert.equal(sumJson.totalCandidatesEvaluated, 158);
-  assert.equal(sumJson.includedCount, 132);
+  assert.equal(sumJson.totalCandidatesEvaluated, 162);
+  assert.equal(sumJson.includedCount, 136);
   assert.equal(sumJson.excludedCount, 26);
-  assert.equal(sumJson.allConsidered.length, 158);
+  assert.equal(sumJson.allConsidered.length, 162);
   assert.equal(sumJson.homeRowSnapshot.pageSizeAnalyzed, 21);
   assert.equal(sumJson.homeRowSnapshot.topPreviewTitles.length, 21);
   assert.equal(sumJson.homeRowSnapshot.hitGoldenCountInPage, 15);
   assert.equal(sumJson.homeRowSnapshot.otherCountInPage, 6);
-  assert.ok(sumJson.verificationSummary.includes("158 Considered -> 132 Included"));
+  assert.ok(sumJson.verificationSummary.includes("162 Considered -> 136 Included"));
 
   const sumEtag = sumRes.headers.get("etag");
   assert.ok(sumEtag);

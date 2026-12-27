@@ -190,7 +190,12 @@ export class IstDailyAntiRepeatShuffler implements IShuffleStrategy {
       return this.shuffleFlatPoolEpoch(pool, seedScope, dayIndex, istDate);
     }
 
-    const hTake = Math.min(headliners.length, headlinerQuota, pageQuota);
+    const minAnchors = Math.min(headliners.length, anchorQuota);
+    const neededNonHeadlinerSlots = Math.ceil(nonHeadliners.length / 11);
+    const hTake = Math.min(
+      headliners.length,
+      Math.max(minAnchors, Math.min(headlinerQuota, pageQuota - neededNonHeadlinerSlots)),
+    );
     const nTake = Math.min(nonHeadliners.length, pageQuota - hTake);
     const effectiveHTake = Math.min(headliners.length, pageQuota - nTake);
 
@@ -282,35 +287,51 @@ export class IstDailyAntiRepeatShuffler implements IShuffleStrategy {
     epoch: number,
     boundaryGap: number,
   ): EvaluatedFilm[] {
-    const perm = this.deterministicPermute(pool, `dupur:epoch-${epoch}:${seedScope}`);
+    const base = this.deterministicPermute(pool, `dupur:deck:${seedScope}`);
+    const radius = Math.min(Math.floor(base.length / 3), Math.max(boundaryGap, 2));
+    const perm = this.boundedLocalPermute(base, `dupur:epoch-${epoch}:${seedScope}`, radius);
     if (epoch <= 0 || boundaryGap <= 0 || perm.length <= boundaryGap) {
       return perm;
     }
 
-    // Read the unshifted base permutation of `epoch - 1` (O(n) without deep recursion)
-    // and ensure the first `boundaryGap` items of `epoch` do not overlap the tail of `epoch - 1`.
-    const prevBase = this.deterministicPermute(pool, `dupur:epoch-${epoch - 1}:${seedScope}`);
+    const prevBase = this.boundedLocalPermute(base, `dupur:epoch-${epoch - 1}:${seedScope}`, radius);
     const prevTailSlugs = new Set(prevBase.slice(-boundaryGap).map((f) => f.candidate.slug));
 
-    // Move any epoch-tail collisions away from [0 .. 2*boundaryGap - 1] and away from the end
-    // of the permutation so neither Day d (seam) nor Day d+1 can ever hit a consecutive repeat.
-    const avoidFront = Math.min(boundaryGap * 2, Math.max(boundaryGap, perm.length - boundaryGap));
-    let swapIdx = Math.max(avoidFront, perm.length - 1 - boundaryGap);
+    // Only keep swaps strictly within local radius so seam protection never stretches
+    // an item across a full 14-day rolling cycle.
+    const avoidFront = Math.min(boundaryGap, perm.length);
     for (let i = 0; i < avoidFront; i++) {
       if (prevTailSlugs.has(perm[i].candidate.slug)) {
-        while (swapIdx > i && prevTailSlugs.has(perm[swapIdx].candidate.slug)) {
-          swapIdx -= 1;
-        }
-        if (swapIdx > i) {
-          const tmp = perm[i];
-          perm[i] = perm[swapIdx];
-          perm[swapIdx] = tmp;
-          swapIdx -= 1;
+        const searchLimit = Math.min(perm.length - 1, avoidFront + Math.max(boundaryGap * 2, 4));
+        for (let j = avoidFront; j <= searchLimit; j++) {
+          if (!prevTailSlugs.has(perm[j].candidate.slug)) {
+            const tmp = perm[i];
+            perm[i] = perm[j];
+            perm[j] = tmp;
+            break;
+          }
         }
       }
     }
 
     return perm;
+  }
+
+  private boundedLocalPermute(
+    base: readonly EvaluatedFilm[],
+    seedString: string,
+    radius: number,
+  ): EvaluatedFilm[] {
+    if (base.length <= 2 || radius <= 0) return [...base];
+    const rand = mulberry32(fnv1a32(seedString));
+    return base
+      .map((film, idx) => ({
+        film,
+        sortKey: idx + (rand() - 0.5) * (2 * radius),
+        tie: rand(),
+      }))
+      .sort((a, b) => a.sortKey - b.sortKey || a.tie - b.tie)
+      .map((entry) => entry.film);
   }
 
   private interleave7030(

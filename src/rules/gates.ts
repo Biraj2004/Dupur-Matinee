@@ -40,7 +40,10 @@ export const COMPLETE_DETECTIVE_FRANCHISES: ReadonlySet<string> = new Set([
 export const SELECTIVE_POST_2018_COMMERCIAL_IMDBS: ReadonlySet<string> = new Set([
   "tt10592082", // Parineeta (2019)
   "tt10541028", // Gotro (2019)
+  "tt27561990", // Dawshom Awbotaar (2023)
+  "tt28513338", // Raktabeej (2023)
   "tt34386263", // Shontaan (2024)
+  "tt36132462", // Raktabeej 2 (2025)
 ]);
 
 export class ReleaseWindowGate implements IEligibilityGate {

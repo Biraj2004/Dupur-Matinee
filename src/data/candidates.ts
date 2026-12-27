@@ -8016,5 +8016,213 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "wikipediaArticle": true,
       "culturalMilestone": false
     }
+  },
+  {
+    "slug": "abhimaan-2016",
+    "title": "Abhimaan",
+    "bengaliTitle": "অভিমান",
+    "track": "commercial",
+    "year": 2016,
+    "releaseDate": "2016-10-06",
+    "runtimeMinutes": 132,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "mainstream-masala",
+    "tmdbId": 579409,
+    "imdbId": "tt8682052",
+    "posterPath": "/ty8N7txQi6iehHwieCcLYpK4x48.jpg",
+    "backdropPath": "/1XqFoiyQezSCIhytGhQ1jEN3teR.jpg",
+    "tmdbVoteAverage": 5,
+    "tmdbVoteCount": 3,
+    "tmdbPopularity": 1.3733,
+    "genres": [
+      "Action",
+      "Drama",
+      "Romance"
+    ],
+    "director": "Raj Chakraborty",
+    "leadCast": [
+      "Jeet",
+      "Subhashree Ganguly",
+      "Sayantika Banerjee",
+      "Sabyasachi Chakrabarty"
+    ],
+    "overview": "Abhimaan is a family drama that tells the story of every family, where there is emotion, love, ego, romance and action in equal measure.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Letterboxd",
+      "Grassroot Entertainment"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Hit",
+      "youtubeOfficialViews": 18000000,
+      "soundtrackLabel": "Grassroot Entertainment",
+      "imdbRating": 6.1,
+      "imdbVotes": 406,
+      "letterboxdWatches": 258,
+      "letterboxdRating": 2.9,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": false,
+      "remakeOf": "Attarintiki Daredi (2013)"
+    }
+  },
+  {
+    "slug": "dawshom-awbotaar-2023",
+    "title": "Dawshom Awbotaar",
+    "bengaliTitle": "দশম অবতার",
+    "track": "commercial",
+    "year": 2023,
+    "releaseDate": "2023-10-20",
+    "runtimeMinutes": 151,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "commercial-crossover",
+    "tmdbId": 1105795,
+    "imdbId": "tt27561990",
+    "posterPath": "/i8OfM0YRzUhNjEusvoK2PaCOls4.jpg",
+    "backdropPath": "/sN9FBbcoxJipuAO9ih2mKuMaOHt.jpg",
+    "tmdbVoteAverage": 6.2,
+    "tmdbVoteCount": 4,
+    "tmdbPopularity": 1.4773,
+    "genres": [
+      "Thriller",
+      "Crime"
+    ],
+    "director": "Srijit Mukherji",
+    "leadCast": [
+      "Prosenjit Chatterjee",
+      "Anirban Bhattacharya",
+      "Jisshu Sengupta",
+      "Jaya Ahsan"
+    ],
+    "overview": "What happens when a serial killer terrorizes the city of Kolkata by mirroring the mythological stories of Vishnu and his ten avatars in his killing methods? A prequel crossover of Baishe Srabon and Vinci Da.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Letterboxd",
+      "SVF Music"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Blockbuster",
+      "youtubeOfficialViews": 9000000,
+      "soundtrackLabel": "SVF Music",
+      "imdbRating": 5.9,
+      "imdbVotes": 1948,
+      "letterboxdWatches": 1398,
+      "letterboxdRating": 3,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "Baishe Srabon & Vinci Da Puja cop-universe prequel"
+    }
+  },
+  {
+    "slug": "raktabeej-2023",
+    "title": "Raktabeej",
+    "bengaliTitle": "রক্তবীজ",
+    "track": "commercial",
+    "year": 2023,
+    "releaseDate": "2023-10-20",
+    "runtimeMinutes": 139,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "commercial-crossover",
+    "tmdbId": 1094073,
+    "imdbId": "tt28513338",
+    "posterPath": "/pZTeEjNwG57KCil9pkyQQCbRaPq.jpg",
+    "backdropPath": "/sbwPcvD1NZbdmRvCJpLKk311cSC.jpg",
+    "tmdbVoteAverage": 4,
+    "tmdbVoteCount": 1,
+    "tmdbPopularity": 0.9702,
+    "genres": [
+      "Thriller",
+      "Crime",
+      "Action",
+      "Drama"
+    ],
+    "director": "Nandita Roy & Shiboprosad Mukherjee",
+    "leadCast": [
+      "Victor Banerjee",
+      "Abir Chatterjee",
+      "Mimi Chakraborty",
+      "Anashua Majumdar"
+    ],
+    "overview": "A thriller revolving around a sudden blast in a Khagragarh firecracker unit, some 70 km away from then president of India's house, ahead of Durga Puja in 2014. Is there more than meets the eye?",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Letterboxd",
+      "Windows Production"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Blockbuster",
+      "youtubeOfficialViews": 6000000,
+      "soundtrackLabel": "Windows Production",
+      "imdbRating": 7.2,
+      "imdbVotes": 2121,
+      "letterboxdWatches": 578,
+      "letterboxdRating": 3.1,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": true,
+      "milestoneNote": "2023 Puja blockbuster political thriller"
+    }
+  },
+  {
+    "slug": "raktabeej-2-2025",
+    "title": "Raktabeej 2",
+    "bengaliTitle": "রক্তবীজ ২",
+    "track": "commercial",
+    "year": 2025,
+    "releaseDate": "2025-09-25",
+    "runtimeMinutes": 151,
+    "language": "bn",
+    "industry": "Tollywood-WB",
+    "scope": "commercial-crossover",
+    "tmdbId": 1390615,
+    "imdbId": "tt36132462",
+    "posterPath": "/9MqXT0ELX5xEhZC1lBERQjOuihy.jpg",
+    "backdropPath": "/ourgXy8bFO2YER2JszrdsVSqW54.jpg",
+    "tmdbVoteAverage": 2,
+    "tmdbVoteCount": 1,
+    "tmdbPopularity": 1.1991,
+    "genres": [
+      "Crime",
+      "Drama",
+      "Thriller",
+      "Action"
+    ],
+    "director": "Nandita Roy & Shiboprosad Mukherjee",
+    "leadCast": [
+      "Abir Chatterjee",
+      "Ankush Hazra",
+      "Mimi Chakraborty",
+      "Koushani Mukherjee"
+    ],
+    "overview": "Months after the failed assassination attempt on President Animesh Chatterjee, investigator Pankaj Sinha and SP Sanjukta Mitra uncover a deadly plot, Mission M2, led by Munir Alam.",
+    "sources": [
+      "TMDB",
+      "IMDb",
+      "Wikipedia",
+      "Letterboxd",
+      "Windows Production"
+    ],
+    "signals": {
+      "boxOfficeVerdict": "Hit",
+      "youtubeOfficialViews": 8000000,
+      "soundtrackLabel": "Windows Production",
+      "imdbRating": 5.9,
+      "imdbVotes": 1740,
+      "letterboxdWatches": 256,
+      "letterboxdRating": 2.7,
+      "streamingCatalogPresence": true,
+      "wikipediaArticle": true,
+      "culturalMilestone": false
+    }
   }
 ];

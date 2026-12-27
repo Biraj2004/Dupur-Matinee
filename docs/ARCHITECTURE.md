@@ -24,8 +24,8 @@ Dupur Matinee is engineered with strict TypeScript, SOLID abstractions, and zero
 
 ## HTTP Endpoints
 
-- `GET /` — Single-catalog Stremio/Nuvio 1-year encrypted install card, 5-row curated showcase, searchable full archive (`132` films), FAQ & `FAQPage`/`Dataset` JSON-LD
-- `GET /summary` — Forensic transparency ledger showing all `158` considered titles (`20` Featured, `26` exclusions), gates, scoring (`>= 65.0`) & today's `70/30` front-row order
+- `GET /` — Single-catalog Stremio/Nuvio 1-year encrypted install card, 5-row curated showcase, searchable full archive (`136` films), FAQ & `FAQPage`/`Dataset` JSON-LD
+- `GET /summary` — Forensic transparency ledger showing all `162` considered titles (`20` Featured, `26` exclusions), gates, scoring (`>= 65.0`) & today's `70/30` front-row order
 - `POST /api/install` — Same-origin + rate-limited minting of stateless HKDF-SHA-256 + AES-256-GCM `dm1.` 1-year manifest URLs (plus optional static `INSTALL_TOKEN` operator path for non-expiring personal installs)
 - `GET /<token>/manifest.json` — Authenticated single-catalog Stremio/Nuvio addon manifest (`dupur.catalog` with genre filters, `private, no-store`)
 - `GET /<token>/catalog/movie/dupur.catalog(/:extra)?.json` — `21`-card `70/30` daily-shuffled catalog (`genre`, `search`, `skip` parsed cleanly from both Stremio path extras and bounded query parameters for AIOMetadata / UnifiedMeta compatibility, `< 0.5 ms` p95 Worker CPU)

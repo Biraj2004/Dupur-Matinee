@@ -1,6 +1,6 @@
 # Dupur Matinee Rulebook (`v2.3.0`)
 
-## 1. Archive Tracks (`158` Considered -> `132` Included)
+## 1. Archive Tracks (`162` Considered -> `136` Included)
 
 1. **Peak Commercial Tollywood (`2002–2018`):** West Bengal (`bn`) commercial masala & mainstream crossovers from *Sathi* (2002) through 2018 (`Foundation 2002–2006`, `Golden Peak 2007–2013`, `Late Wave 2014–2018`).
 2. **Bengali Detective & Mystery (`>= 2000`, Satyajit Ray Feluda + Kakababu & Eken Babu Series):** Theatrical Bengali sleuth cinema strictly from `>= 2000` (Byomkesh Bakshi, Shabor, Sonada, post-2000 Feluda, all `>= 2000` Kakababu entries extending selectively beyond 2018 through *Vijaynagar'er Hirey* 2026, and all `4` Eken Babu films 2022–2026), plus Satyajit Ray's pre-2000 Feluda classics (`1974`, `1979`). Nothing non-Satyajit Ray before `2000` is eligible.
@@ -28,7 +28,7 @@ Inclusion requires **`Dupur Score >= 65.0`** ([`src/rules/pillars.ts`](../src/ru
 ## 4. Featured Icons, Top-5 Ray Cap & 70/30 Tiered Home-Row Shuffle
 
 - **Featured (`src/rules/featured.ts`):** `totalScore >= 82.0`, `>= 3/4` pillars `>= 50%`, `P1 >= 18`, max `4` per segment.
-- **70/30 Tiered Daily Shuffle (`src/catalog/shuffler.ts`):** Single Stremio/Nuvio catalog (`dupur.catalog`) composes every 10-card home cycle with **70% Hit / Golden Hit titles** (`7` per `10`: `golden` peak or `All-Time Blockbuster` / `Blockbuster` / `Super Hit`) and **30% Detective, Satyajit Ray & Other canon** (`3` per `10`, yielding **`15` Hit/Golden + `6` Other across each `21`-card home page**). Continuous **Epoch Deck Rotation** keeps the opening 6 anchor slots in the Headliner tier while weaving remaining Headliners and rotating canon across slots `7–21` so **100% of all `132` included titles appear on Page 1 within every 14-day IST cycle** (`0` titles missed).
+- **70/30 Tiered Daily Shuffle (`src/catalog/shuffler.ts`):** Single Stremio/Nuvio catalog (`dupur.catalog`) composes every 10-card home cycle with **70% Hit / Golden Hit titles** (`7` per `10`: `golden` peak or `All-Time Blockbuster` / `Blockbuster` / `Super Hit`) and **30% Detective, Satyajit Ray & Other canon** (`3` per `10`, yielding **`15` Hit/Golden + `6` Other across each `21`-card home page**). Continuous **Epoch Deck Rotation** keeps the opening 6 anchor slots in the Headliner tier while weaving remaining Headliners and rotating canon across slots `7–21` so **100% of all `136` included titles appear on Page 1 within every 14-day IST cycle** (`0` titles missed).
 
 ## 5. Runtime Performance, Links & Ecosystem Composition
 
