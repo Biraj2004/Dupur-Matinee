@@ -17,5 +17,4 @@
 - [Stremio/stremio-addon-sdk](https://github.com/Stremio/stremio-addon-sdk) — Addon manifest, catalog, and meta response contract.
 - [NuvioMedia/NuvioMobile](https://github.com/NuvioMedia/NuvioMobile) — Compatible media client target.
 - [Biraj2004/UNI-Metadata-Sync](https://github.com/Biraj2004/UNI-Metadata-Sync) ([uni-metadata-sync.newkid.workers.dev](https://uni-metadata-sync.newkid.workers.dev/)) — Companion Cloudflare Workers Free AIOMetadata + AniSync gateway; import Dupur Matinee into AIOMetadata to bundle it with all other catalogs inside one UnifiedMeta addon.
-- [Biraj2004/Unified-Poster--Addon](https://github.com/Biraj2004/Unified-Poster--Addon) — Companion Cloudflare Workers Free logo-composited artwork & `/thumbnail` service.
 - [Biraj2004/nuvio-web-enhanced](https://github.com/Biraj2004/nuvio-web-enhanced) ([Live](https://nuvio-web-enhanced-rho.vercel.app/)) & [Biraj2004/nuvio-google-search](https://github.com/Biraj2004/nuvio-google-search) — Companion Nuvio Web client and search-to-Nuvio browser extension.

@@ -71,14 +71,13 @@ Install once to get **one clean catalog row** (`Dupur Bengali`, displayed as `Du
 Prefer keeping all discovery rows inside **one single addon** in Stremio, VidHub, or Nuvio? **Dupur Matinee** (`dupur.catalog`) is engineered to compose cleanly with **AIOMetadata** and **[UnifiedMeta](https://uni-metadata-sync.newkid.workers.dev/)**:
 
 1. **Copy your 1-year `dm1.` manifest URL** from the Dupur Matinee home card (`https://<host>/dm1.<token>/manifest.json`).
-2. **Import into AIOMetadata:** Paste it into AIOMetadata under **Custom Manifests / Custom Catalogs** alongside your TMDB, Trakt, or Letterboxd lists (and mirror it into your Backup AIOMetadata profile).
-3. **Unify inside UnifiedMeta:** Connect Primary AIOMetadata, Backup AIOMetadata, and AniSync at [uni-metadata-sync.newkid.workers.dev](https://uni-metadata-sync.newkid.workers.dev/). `Dupur Bengali Movies` (`genre`, `search`, `skip`, `tt*` / `tmdb:*` IDs, plus query/path extra compatibility) forwards first among your movie catalogs inside **one unified addon**, preserving the daily `00:00 IST` shuffle and optional **[UnifiedPoster](https://github.com/Biraj2004/Unified-Poster--Addon)** styling.
+2. **Import into AIOMetadata:** Paste it into [MidnightIgnite AIOMetadata](https://aiometadatafortheweebs.midnightignite.me/configure/) under **Custom Manifests / Custom Catalogs** alongside your TMDB, Trakt, or Letterboxd lists (and mirror it into your Backup AIOMetadata profile).
+3. **Unify inside UnifiedMeta:** Connect Primary AIOMetadata, Backup AIOMetadata, and AniSync at [uni-metadata-sync.newkid.workers.dev](https://uni-metadata-sync.newkid.workers.dev/). `Dupur Bengali Movies` (`genre`, `search`, `skip`, `tt*` / `tmdb:*` IDs, plus query/path extra compatibility) forwards first among your movie catalogs inside **one unified addon**, preserving the daily `00:00 IST` shuffle and configured poster behavior.
 
 | Companion Project | Role in Stack | Link |
 | --- | --- | --- |
 | **Dupur Matinee (`this repository`)** | Single-catalog rule-based Bengali cinema archive (`2002–2018` + Detectives + Ray) | [dupur-matinee.newkid.workers.dev](https://dupur-matinee.newkid.workers.dev/) |
-| **UnifiedMeta (`UNI-Metadata-Sync`)** | Stateless Primary/Backup AIOMetadata + AniSync gateway (`1` addon install for all catalogs) | [uni-metadata-sync.newkid.workers.dev](https://uni-metadata-sync.newkid.workers.dev/) · [GitHub](https://github.com/Biraj2004/UNI-Metadata-Sync) |
-| **UnifiedPoster** | Optional logo-composited textless posters, transparent logos & cleaned episode stills | [GitHub](https://github.com/Biraj2004/Unified-Poster--Addon) |
+| **UnifiedMeta (`UNI-Metadata-Sync`)** | Hosted Primary/Backup AIOMetadata + AniSync gateway (`1` addon install for all catalogs) | [uni-metadata-sync.newkid.workers.dev](https://uni-metadata-sync.newkid.workers.dev/) · [GitHub](https://github.com/Biraj2004/UNI-Metadata-Sync) |
 | **Nuvio Web Enhanced** | Web streaming client compatible with Dupur Matinee & UnifiedMeta catalogs | [nuvio-web-enhanced-rho.vercel.app](https://nuvio-web-enhanced-rho.vercel.app/) |
 | **Nuvio for Google Search** | One-click **Watch on Nuvio** shortcut across Google, DuckDuckGo & Brave Search | [GitHub](https://github.com/Biraj2004/nuvio-google-search) |
 
@@ -123,5 +122,5 @@ For production on **Cloudflare Workers Free (`$0`)**:
 
 - **Author & Maintainer:** **Biraj Sarkar** ([iambiraj.vercel.app](https://iambiraj.vercel.app) · [@Biraj2004](https://github.com/Biraj2004))
 - **Data & Verification Sources:** [The Movie Database (TMDB)](https://www.themoviedb.org/), [IMDb](https://www.imdb.com/), [Letterboxd](https://letterboxd.com/), [Wikipedia Bengali Film Lists](https://en.wikipedia.org/wiki/List_of_Bengali_films), and official Bengali music label archives (SVF Music, Surinder Films, Eskay Movies, Windows Production, Jaaz Multimedia, Saregama Bengali).
-- **Artwork & Ecosystem Upstreams:** [UmbraProjects/PostersPlus](https://github.com/UmbraProjects/PostersPlus), [Stremio Addon SDK](https://github.com/Stremio/stremio-addon-sdk), [Nuvio](https://github.com/NuvioMedia/NuvioMobile), [Biraj2004/UNI-Metadata-Sync](https://github.com/Biraj2004/UNI-Metadata-Sync), and [Biraj2004/Unified-Poster--Addon](https://github.com/Biraj2004/Unified-Poster--Addon).
+- **Artwork & Ecosystem Upstreams:** [UmbraProjects/PostersPlus](https://github.com/UmbraProjects/PostersPlus), [Stremio Addon SDK](https://github.com/Stremio/stremio-addon-sdk), [Nuvio](https://github.com/NuvioMedia/NuvioMobile), and [Biraj2004/UNI-Metadata-Sync](https://github.com/Biraj2004/UNI-Metadata-Sync).
 - **License:** [GNU AGPL-3.0-or-later](LICENSE).
