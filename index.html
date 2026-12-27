@@ -472,10 +472,19 @@
             </details>
           </div>
 
-          <aside aria-label="Public data and non-ownership disclaimer" class="mt-5 rounded-2xl border border-rule bg-surface px-5 py-4 text-xs leading-relaxed text-ink-muted sm:px-6">
-            <p>
-              <strong class="text-ink">Public Data &amp; Non-Ownership Disclaimer:</strong> All film titles, release years, credits, box-office verdicts, soundtrack figures, audience scores, IDs, poster artwork, and adaptation notes shown here are compiled exclusively from publicly available third-party sources (<strong class="text-ink">TMDB, IMDb, Letterboxd, Wikipedia, official music labels, and PostersPlus</strong>). None of that third-party data, artwork, or media content is created, owned, hosted, or claimed by the developer (<strong class="text-ink">Biraj Sarkar / @Biraj2004</strong>), and no affiliation or endorsement with any upstream database or studio is implied.
-            </p>
+          <aside aria-label="Public data and non-ownership disclaimer" class="mt-6 rounded-2xl border border-rule bg-surface p-5 sm:px-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-rule/70 pb-3">
+              <h3 class="font-mono-tabular text-xs font-bold tracking-wider text-ink uppercase">Public Data &amp; Non-Ownership Disclaimer</h3>
+              <span class="rounded-full border border-rule bg-paper px-2.5 py-0.5 font-mono-tabular text-[11px] font-semibold text-ink-muted">Archival Tooling Only</span>
+            </div>
+            <div class="mt-3 grid gap-3 text-xs leading-relaxed text-ink-muted sm:grid-cols-2">
+              <p>
+                <strong class="text-ink">Open-Source Software Only:</strong> Dupur Matinee maintains only the deterministic rulebook engine, addon gateway, and web interface code.
+              </p>
+              <p>
+                <strong class="text-ink">Public Third-Party Data:</strong> All film titles, years, verdicts, soundtrack figures, ratings, IDs, posters, and adaptation notes come strictly from publicly available sources (<strong class="text-ink">TMDB, IMDb, Letterboxd, Wikipedia, official music labels, PostersPlus</strong>) and are not owned, created, hosted, or claimed by the developer.
+              </p>
+            </div>
           </aside>
         </div>
       </section>
@@ -531,11 +540,15 @@
           </div>
         </div>
 
-        <div class="mt-8 flex flex-col gap-2 border-t border-rule pt-5 text-[11px] text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+        <div class="mt-8 rounded-xl border border-rule bg-paper/70 px-4 py-3 text-[11px] leading-relaxed text-ink-muted">
+          <strong class="text-ink">Public Sources Notice:</strong> All film metadata, verdicts, music metrics, IDs, artwork, and adaptation notes originate from publicly available third-party sources and are not owned or claimed by the developer.
+        </div>
+
+        <div class="mt-5 flex flex-col gap-2 border-t border-rule pt-5 text-[11px] text-ink-muted sm:flex-row sm:items-center sm:justify-between sm:gap-4">
           <p>
-            Tooling maintained by <a href="https://iambiraj.vercel.app" target="_blank" rel="noopener noreferrer" class="font-semibold text-ink hover:text-accent hover:underline">Biraj Sarkar (@Biraj2004)</a>. All film titles, metadata, ratings, artwork, and adaptation records come from publicly available third-party sources and are not owned by or claimed by the developer. Uses TMDB data; not endorsed or certified by TMDB.
+            Maintained by <a href="https://iambiraj.vercel.app" target="_blank" rel="noopener noreferrer" class="font-semibold text-ink hover:text-accent hover:underline">Biraj Sarkar (@Biraj2004)</a>. Uses TMDB data; not endorsed or certified by TMDB.
           </p>
-          <p class="font-mono-tabular">
+          <p class="shrink-0 whitespace-nowrap font-mono-tabular">
             License: <a href="https://github.com/Biraj2004/Dupur-Matinee/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="font-semibold text-ink hover:underline">AGPL-3.0-or-later</a>
           </p>
         </div>

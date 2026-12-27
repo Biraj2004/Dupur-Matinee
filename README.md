@@ -39,9 +39,12 @@
 
 > **Rule-Based Catalog, Not Search Gatekeeping:** Every inclusion, Featured badge, exclusion reason, and daily home-screen order is computed dynamically by [`RulebookEngine`](src/rules/engine.ts) and audited publicly on `/summary`. Anyone looking for Bengali films outside this curated archive can search directly in Stremio, Nuvio, AIOMetadata, or UnifiedMeta.
 
-> **Film-to-Film Adaptation Notes & Disclaimer:** Confirmed film-to-film remakes from other industries (`61 / 138` included: `58` **Official adaptation** + `3` **Reported adaptation**) are labeled on card modals using public film records—never literary/novel adaptations, originals, or ambiguous inspirations—with neutral archival disclaimers (`Reported adaptation` carries no licensing or infringement claim).
+> **Film-to-Film Adaptation Notes:** Confirmed film-to-film remakes from other industries (`61 / 138` included: `58` **Official adaptation** + `3` **Reported adaptation**) are labeled on card modals using public film records—never literary/novel adaptations, originals, or ambiguous inspirations—with neutral archival disclaimers (`Reported adaptation` carries no licensing or infringement claim).
 
-> **Public Data & Non-Ownership Disclaimer:** All film titles, release details, box-office verdicts, soundtrack metrics, ratings, IDs, poster artwork, and adaptation records displayed or referenced in Dupur Matinee come strictly from **publicly available third-party sources** (TMDB, IMDb, Letterboxd, Wikipedia, official music labels, and PostersPlus). None of this third-party metadata, artwork, or media content is created, owned, hosted, or claimed by the developer (`Biraj Sarkar` / `@Biraj2004`), and no endorsement or affiliation with those platforms or studios is implied.
+### Public Data & Non-Ownership Disclaimer
+
+- **Open-Source Tooling Only:** This repository provides deterministic rulebook code, the Stremio/Nuvio addon gateway, and web showcase pages maintained by `Biraj Sarkar` (`@Biraj2004`).
+- **Public Third-Party Sources:** All film titles, release details, box-office verdicts, music reach metrics, audience scores, IDs, artwork, and adaptation records are compiled strictly from publicly available sources (**TMDB, IMDb, Letterboxd, Wikipedia, official music labels, and PostersPlus**) on an informational basis—none of this third-party data or media content is owned, created, hosted, or claimed by the developer.
 
 ---
 
