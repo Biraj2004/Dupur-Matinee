@@ -11,6 +11,7 @@
     <a href="#stremio-vidhub--nuvio-addon">Install Addon</a> ·
     <a href="docs/RULEBOOK.md">Rulebook (v2.3.0)</a> ·
     <a href="docs/ARCHITECTURE.md">Architecture</a> ·
+    <a href="CONTEXT.md">Agent Context</a> ·
     <a href="SECURITY.md">Security</a> ·
     <a href="#credits--upstream-attributions">Credits</a>
   </p>
