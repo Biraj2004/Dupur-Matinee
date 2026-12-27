@@ -10,6 +10,8 @@
 
 > **Adaptation Tag Policy & Disclaimer:** `remakeOf` + `adaptationType` (`"official"` vs `"reported"`) track strictly confirmed film-to-film adaptations from other language industries—never literary/novel adaptations, originals, or loosely inspired titles. `"official"` reflects credited or licensed remake rights; `"reported"` indicates publicly documented film-database similarities without verified licensing or legal assertions.
 
+> **Public Data & Non-Ownership Disclaimer:** All film metadata, titles, verdicts, soundtrack counts, audience ratings, IDs, artwork, and adaptation records are compiled solely from publicly available third-party sources (TMDB, IMDb, Letterboxd, Wikipedia, official music labels, and PostersPlus) and are not owned, created, hosted, or claimed by the developer (`Biraj Sarkar` / `@Biraj2004`).
+
 ## 2. Hard Eligibility Gates (`G1–G5`)
 
 | Gate | Rule | Reason Codes on Fail |

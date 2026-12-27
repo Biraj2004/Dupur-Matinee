@@ -41,6 +41,8 @@
 
 > **Film-to-Film Adaptation Notes & Disclaimer:** Confirmed film-to-film remakes from other industries (`61 / 138` included: `58` **Official adaptation** + `3` **Reported adaptation**) are labeled on card modals using public film records—never literary/novel adaptations, originals, or ambiguous inspirations—with neutral archival disclaimers (`Reported adaptation` carries no licensing or infringement claim).
 
+> **Public Data & Non-Ownership Disclaimer:** All film titles, release details, box-office verdicts, soundtrack metrics, ratings, IDs, poster artwork, and adaptation records displayed or referenced in Dupur Matinee come strictly from **publicly available third-party sources** (TMDB, IMDb, Letterboxd, Wikipedia, official music labels, and PostersPlus). None of this third-party metadata, artwork, or media content is created, owned, hosted, or claimed by the developer (`Biraj Sarkar` / `@Biraj2004`), and no endorsement or affiliation with those platforms or studios is implied.
+
 ---
 
 ## Visual Architecture & Curation Pipeline
