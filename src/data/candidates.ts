@@ -868,7 +868,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "wikipediaArticle": true,
       "culturalMilestone": true,
       "milestoneNote": "Jeet debut & 2002 commercial Tollywood reset",
-      "remakeOf": "Thulladha Manamum Thullum (1999)"
+      "remakeOf": "Thulladha Manamum Thullum (1999)",
+      "adaptationType": "official"
     }
   },
   {
@@ -1019,7 +1020,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": false,
-      "remakeOf": "Thammudu (1999)"
+      "remakeOf": "Thammudu (1999)",
+      "adaptationType": "official"
     }
   },
   {
@@ -1220,7 +1222,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": false,
-      "remakeOf": "Kushi (2001)"
+      "remakeOf": "Kannedhirey Thondrinal (1998)",
+      "adaptationType": "official"
     }
   },
   {
@@ -1272,7 +1275,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "wikipediaArticle": true,
       "culturalMilestone": true,
       "milestoneNote": "Record-setting 2004 family-romance TV rerun staple",
-      "remakeOf": "Santosham (2002)"
+      "remakeOf": "Santosham (2002)",
+      "adaptationType": "official"
     }
   },
   {
@@ -1518,7 +1522,9 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "letterboxdRating": 0,
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
-      "culturalMilestone": false
+      "culturalMilestone": false,
+      "remakeOf": "Appu (2002)",
+      "adaptationType": "official"
     }
   },
   {
@@ -1666,7 +1672,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": false,
-      "remakeOf": "Chatrapathi (2005)"
+      "remakeOf": "Chatrapathi (2005)",
+      "adaptationType": "official"
     }
   },
   {
@@ -1767,7 +1774,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "wikipediaArticle": true,
       "culturalMilestone": true,
       "milestoneNote": "Dev's breakthrough romantic blockbuster",
-      "remakeOf": "Nuvvostanante Nenoddantana (2005)"
+      "remakeOf": "Nuvvostanante Nenoddantana (2005)",
+      "adaptationType": "official"
     }
   },
   {
@@ -1918,7 +1926,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "wikipediaArticle": true,
       "culturalMilestone": true,
       "milestoneNote": "Raj Chakraborty debut & generational soundtrack landmark",
-      "remakeOf": "Kaadhal (2004)"
+      "remakeOf": "Kaadhal (2004)",
+      "adaptationType": "official"
     }
   },
   {
@@ -1967,7 +1976,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": false,
-      "remakeOf": "Okkadu (2003)"
+      "remakeOf": "Okkadu (2003)",
+      "adaptationType": "official"
     }
   },
   {
@@ -2018,7 +2028,9 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "letterboxdRating": 3,
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
-      "culturalMilestone": false
+      "culturalMilestone": false,
+      "remakeOf": "French Kiss (1995)",
+      "adaptationType": "reported"
     }
   },
   {
@@ -2071,7 +2083,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "wikipediaArticle": true,
       "culturalMilestone": true,
       "milestoneNote": "Jeet Gannguli's landmark 2008 soundtrack",
-      "remakeOf": "Mungaru Male (2006)"
+      "remakeOf": "Mungaru Male (2006)",
+      "adaptationType": "official"
     }
   },
   {
@@ -2175,7 +2188,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "wikipediaArticle": true,
       "culturalMilestone": true,
       "milestoneNote": "Cemented Dev as Tollywood's youth superstar",
-      "remakeOf": "Bunny (2005)"
+      "remakeOf": "Dil (2003)",
+      "adaptationType": "official"
     }
   },
   {
@@ -2226,7 +2240,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": false,
-      "remakeOf": "Nuvvu Nenu (2001)"
+      "remakeOf": "Nuvvu Nenu (2001)",
+      "adaptationType": "official"
     }
   },
   {
@@ -2279,7 +2294,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "wikipediaArticle": true,
       "culturalMilestone": true,
       "milestoneNote": "One of highest-grossing & most re-watched Bengali entertainers",
-      "remakeOf": "Namastey London (2007)"
+      "remakeOf": "Namastey London (2007)",
+      "adaptationType": "reported"
     }
   },
   {
@@ -2381,7 +2397,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": false,
-      "remakeOf": "Happy (2006)"
+      "remakeOf": "Happy (2006)",
+      "adaptationType": "official"
     }
   },
   {
@@ -2486,7 +2503,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "wikipediaArticle": true,
       "culturalMilestone": true,
       "milestoneNote": "Historic Jeet & Dev multi-starrer event",
-      "remakeOf": "Gamyam (2008)"
+      "remakeOf": "Gamyam (2008)",
+      "adaptationType": "official"
     }
   },
   {
@@ -2584,7 +2602,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": false,
-      "remakeOf": "Bhadra (2005)"
+      "remakeOf": "Bhadra (2005)",
+      "adaptationType": "official"
     }
   },
   {
@@ -2634,7 +2653,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": false,
-      "remakeOf": "Chennai 600028 (2007)"
+      "remakeOf": "Chennai 600028 (2007)",
+      "adaptationType": "official"
     }
   },
   {
@@ -2685,7 +2705,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": false,
-      "remakeOf": "Parugu (2008)"
+      "remakeOf": "Parugu (2008)",
+      "adaptationType": "official"
     }
   },
   {
@@ -2735,7 +2756,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "wikipediaArticle": true,
       "culturalMilestone": true,
       "milestoneNote": "Jeet's career-defining action-thriller turn",
-      "remakeOf": "Athadu (2005)"
+      "remakeOf": "Athadu (2005)",
+      "adaptationType": "official"
     }
   },
   {
@@ -2838,7 +2860,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": false,
-      "remakeOf": "Lakshyam (2007)"
+      "remakeOf": "Lakshyam (2007)",
+      "adaptationType": "official"
     }
   },
   {
@@ -2891,7 +2914,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "wikipediaArticle": true,
       "culturalMilestone": true,
       "milestoneNote": "Single-screen & Star Jalsha TRP juggernaut",
-      "remakeOf": "Devadasu (2006)"
+      "remakeOf": "Devadasu (2006)",
+      "adaptationType": "official"
     }
   },
   {
@@ -2943,7 +2967,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": false,
-      "remakeOf": "Konchem Ishtam Konchem Kashtam (2009)"
+      "remakeOf": "Konchem Ishtam Konchem Kashtam (2009)",
+      "adaptationType": "official"
     }
   },
   {
@@ -3044,7 +3069,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": false,
-      "remakeOf": "Yutham Sei (2011)"
+      "remakeOf": "Singam (2010)",
+      "adaptationType": "official"
     }
   },
   {
@@ -3097,7 +3123,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "wikipediaArticle": true,
       "culturalMilestone": true,
       "milestoneNote": "Jeet & Koel's enduring romantic comedy staple",
-      "remakeOf": "Aadavari Matalaku Arthale Verule (2007)"
+      "remakeOf": "Aadavari Matalaku Arthale Verule (2007)",
+      "adaptationType": "official"
     }
   },
   {
@@ -3199,7 +3226,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "wikipediaArticle": true,
       "culturalMilestone": true,
       "milestoneNote": "Jeet's peak commercial action-comedy smash",
-      "remakeOf": "Krishna (2008)"
+      "remakeOf": "Krishna (2008)",
+      "adaptationType": "official"
     }
   },
   {
@@ -3303,7 +3331,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "wikipediaArticle": true,
       "culturalMilestone": true,
       "milestoneNote": "Generational romantic drama & Arindam Chatterjee soundtrack",
-      "remakeOf": "Engaeyum Eppothum (2011)"
+      "remakeOf": "Engaeyum Eppothum (2011)",
+      "adaptationType": "official"
     }
   },
   {
@@ -3354,7 +3383,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": false,
-      "remakeOf": "Dookudu (2011)"
+      "remakeOf": "Dookudu (2011)",
+      "adaptationType": "official"
     }
   },
   {
@@ -3455,7 +3485,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": false,
-      "remakeOf": "Dhee (2007)"
+      "remakeOf": "Dhee (2007)",
+      "adaptationType": "reported"
     }
   },
   {
@@ -3508,7 +3539,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": false,
-      "remakeOf": "Kandireega (2011)"
+      "remakeOf": "Kandireega (2011)",
+      "adaptationType": "official"
     }
   },
   {
@@ -3560,7 +3592,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "wikipediaArticle": true,
       "culturalMilestone": true,
       "milestoneNote": "Jeet's signature gangster-action franchise launch",
-      "remakeOf": "Businessman (2012)"
+      "remakeOf": "Businessman (2012)",
+      "adaptationType": "official"
     }
   },
   {
@@ -3612,7 +3645,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": false,
-      "remakeOf": "Engeyum Kadhal (2011)"
+      "remakeOf": "Deepavali (2007)",
+      "adaptationType": "official"
     }
   },
   {
@@ -3664,7 +3698,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": false,
-      "remakeOf": "Brindavanam (2010)"
+      "remakeOf": "Brindavanam (2010)",
+      "adaptationType": "official"
     }
   },
   {
@@ -3767,7 +3802,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": false,
-      "remakeOf": "Chirutha (2007)"
+      "remakeOf": "Chirutha (2007)",
+      "adaptationType": "official"
     }
   },
   {
@@ -3918,7 +3954,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": false,
-      "remakeOf": "Vishnuvardhana (2011)"
+      "remakeOf": "Vishnuvardhana (2011)",
+      "adaptationType": "official"
     }
   },
   {
@@ -3971,7 +4008,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": false,
-      "remakeOf": "Mirchi (2013)"
+      "remakeOf": "Mirchi (2013)",
+      "adaptationType": "official"
     }
   },
   {
@@ -4022,7 +4060,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": false,
-      "remakeOf": "Polladhavan (2007)"
+      "remakeOf": "Polladhavan (2007)",
+      "adaptationType": "official"
     }
   },
   {
@@ -4173,7 +4212,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": false,
-      "remakeOf": "Thuppakki (2012)"
+      "remakeOf": "Thuppakki (2012)",
+      "adaptationType": "official"
     }
   },
   {
@@ -4225,7 +4265,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": false,
-      "remakeOf": "Magadheera (2009)"
+      "remakeOf": "Magadheera (2009)",
+      "adaptationType": "official"
     }
   },
   {
@@ -4327,7 +4368,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": false,
-      "remakeOf": "Loukyam (2014)"
+      "remakeOf": "Loukyam (2014)",
+      "adaptationType": "official"
     }
   },
   {
@@ -4479,7 +4521,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": false,
-      "remakeOf": "Balupu (2013)"
+      "remakeOf": "Balupu (2013)",
+      "adaptationType": "official"
     }
   },
   {
@@ -4581,7 +4624,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "wikipediaArticle": true,
       "culturalMilestone": true,
       "milestoneNote": "Puja romantic blockbuster & Arijit Singh chartbusters",
-      "remakeOf": "Raja Rani (2013)"
+      "remakeOf": "Raja Rani (2013)",
+      "adaptationType": "official"
     }
   },
   {
@@ -4632,7 +4676,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": false,
-      "remakeOf": "Don Seenu (2010)"
+      "remakeOf": "Don Seenu (2010)",
+      "adaptationType": "official"
     }
   },
   {
@@ -4780,7 +4825,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": false,
-      "remakeOf": "No Entry (2005)"
+      "remakeOf": "Charlie Chaplin (2002) / No Entry (2005)",
+      "adaptationType": "official"
     }
   },
   {
@@ -4831,7 +4877,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": false,
-      "remakeOf": "Venkatadri Express (2013)"
+      "remakeOf": "Venkatadri Express (2013)",
+      "adaptationType": "official"
     }
   },
   {
@@ -5392,7 +5439,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": false,
-      "remakeOf": "Jatt & Juliet (2012)"
+      "remakeOf": "Jatt & Juliet 2 (2013)",
+      "adaptationType": "official"
     }
   },
   {
@@ -5492,7 +5540,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": false,
-      "remakeOf": "Kanithan (2016)"
+      "remakeOf": "Vedalam (2015)",
+      "adaptationType": "official"
     }
   },
   {
@@ -6184,7 +6233,7 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
     "imdbId": "tt34386263",
     "posterPath": "/bKEDDqptttFccpaPZPfOSIl0UFl.jpg",
     "backdropPath": "/4H9Ta9aGU7zuudd1FOCBjjMmYjA.jpg",
-    "tmdbVoteAverage": 4.0,
+    "tmdbVoteAverage": 4,
     "tmdbVoteCount": 1,
     "tmdbPopularity": 1.1169,
     "genres": [
@@ -6266,7 +6315,9 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": true,
-      "milestoneNote": "2009 blockbuster romantic tragedy launching Soham as solo star"
+      "milestoneNote": "2009 blockbuster romantic tragedy launching Soham as solo star",
+      "remakeOf": "7G Rainbow Colony (2004)",
+      "adaptationType": "official"
     }
   },
   {
@@ -6316,7 +6367,9 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": true,
-      "milestoneNote": "Soham & Srabanti suspense-romance chartbuster with 45M+ views"
+      "milestoneNote": "Soham & Srabanti suspense-romance chartbuster with 45M+ views",
+      "remakeOf": "Kaadhal Kondein (2003)",
+      "adaptationType": "official"
     }
   },
   {
@@ -6416,7 +6469,9 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": true,
-      "milestoneNote": "Mithun-Soham-Hiran comedy hit directed by Raja Chanda"
+      "milestoneNote": "Mithun-Soham-Hiran comedy hit directed by Raja Chanda",
+      "remakeOf": "Poochakkoru Mookkuthi (1984)",
+      "adaptationType": "official"
     }
   },
   {
@@ -6466,7 +6521,9 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": true,
-      "milestoneNote": "Poila Boishakh 2017 action-thriller starring Prosenjit & Yash Dasgupta"
+      "milestoneNote": "Poila Boishakh 2017 action-thriller starring Prosenjit & Yash Dasgupta",
+      "remakeOf": "Thani Oruvan (2015)",
+      "adaptationType": "official"
     }
   },
   {
@@ -6615,7 +6672,9 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": true,
-      "milestoneNote": "2018 Ankush Hazra dual-shade thriller with SVF Music hit Shudhu Tui"
+      "milestoneNote": "2018 Ankush Hazra dual-shade thriller with SVF Music hit Shudhu Tui",
+      "remakeOf": "Gentleman (2016)",
+      "adaptationType": "official"
     }
   },
   {
@@ -6767,7 +6826,9 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": true,
-      "milestoneNote": "Ankush Hazra & Mimi Chakraborty Valentine weekend SVF success"
+      "milestoneNote": "Ankush Hazra & Mimi Chakraborty Valentine weekend SVF success",
+      "remakeOf": "Milana (2007)",
+      "adaptationType": "official"
     }
   },
   {
@@ -6817,7 +6878,9 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": true,
-      "milestoneNote": "Raj Chakraborty political thriller starring Abir Chatterjee & Ankush"
+      "milestoneNote": "Raj Chakraborty political thriller starring Abir Chatterjee & Ankush",
+      "remakeOf": "Ko (2011)",
+      "adaptationType": "official"
     }
   },
   {
@@ -6867,7 +6930,9 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": true,
-      "milestoneNote": "Eskay Movies masala breakthrough for Ankush Hazra & Srabanti"
+      "milestoneNote": "Eskay Movies masala breakthrough for Ankush Hazra & Srabanti",
+      "remakeOf": "Thiruvilaiyaadal Aarambam (2006)",
+      "adaptationType": "official"
     }
   },
   {
@@ -6917,7 +6982,9 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": true,
-      "milestoneNote": "Bonny Sengupta & Koushani Mukherjee musical romantic hit"
+      "milestoneNote": "Bonny Sengupta & Koushani Mukherjee musical romantic hit",
+      "remakeOf": "Uyyala Jampala (2013)",
+      "adaptationType": "official"
     }
   },
   {
@@ -7115,7 +7182,9 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": true,
-      "milestoneNote": "Prosenjit Chatterjee social drama addressing academic pressure"
+      "milestoneNote": "Prosenjit Chatterjee social drama addressing academic pressure",
+      "remakeOf": "Shikshanachya Aaicha Gho (2010)",
+      "adaptationType": "official"
     }
   },
   {
@@ -7766,7 +7835,9 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": true,
-      "milestoneNote": "Approved Indo-Bangladesh Eskay-Jaaz blockbuster starring Shakib Khan & Srabanti"
+      "milestoneNote": "Approved Indo-Bangladesh Eskay-Jaaz blockbuster starring Shakib Khan & Srabanti",
+      "remakeOf": "Aadhavan (2009)",
+      "adaptationType": "official"
     }
   },
   {
@@ -7816,7 +7887,9 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": true,
-      "milestoneNote": "Approved Indo-Bangladesh Eskay-Jaaz blockbuster (~9.10 crore)"
+      "milestoneNote": "Approved Indo-Bangladesh Eskay-Jaaz blockbuster (~9.10 crore)",
+      "remakeOf": "Baazi (1995)",
+      "adaptationType": "official"
     }
   },
   {
@@ -7918,7 +7991,9 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": true,
-      "milestoneNote": "Approved Indo-Bangladesh joint venture starring Ankush & Subhashree"
+      "milestoneNote": "Approved Indo-Bangladesh joint venture starring Ankush & Subhashree",
+      "remakeOf": "Arya 2 (2009)",
+      "adaptationType": "official"
     }
   },
   {
@@ -7966,7 +8041,9 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "letterboxdRating": 0,
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
-      "culturalMilestone": false
+      "culturalMilestone": false,
+      "remakeOf": "Singh vs Kaur (2013)",
+      "adaptationType": "official"
     }
   },
   {
@@ -8014,7 +8091,9 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "letterboxdRating": 0,
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
-      "culturalMilestone": false
+      "culturalMilestone": false,
+      "remakeOf": "Ishq (2012)",
+      "adaptationType": "official"
     }
   },
   {
@@ -8066,7 +8145,8 @@ export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
       "streamingCatalogPresence": true,
       "wikipediaArticle": true,
       "culturalMilestone": false,
-      "remakeOf": "Attarintiki Daredi (2013)"
+      "remakeOf": "Attarintiki Daredi (2013)",
+      "adaptationType": "official"
     }
   },
   {

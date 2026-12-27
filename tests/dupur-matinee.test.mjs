@@ -378,3 +378,38 @@ test("Worker enforces UnifiedMeta token security, 1-year minting, signed posters
   assert.equal(headRes.status, 200);
   assert.equal(await headRes.text(), "");
 });
+
+test("Film-to-film adaptation metadata distinguishes official vs reported adaptations and excludes literary/ambiguous entries", async () => {
+  const bySlug = new Map(CANDIDATE_FILMS.map((c) => [c.slug, c]));
+  for (const film of CANDIDATE_FILMS) {
+    if (film.signals.remakeOf) {
+      assert.ok(
+        film.signals.adaptationType === "official" || film.signals.adaptationType === "reported",
+        `Missing explicit adaptationType on ${film.slug}`,
+      );
+    } else {
+      assert.equal(film.signals.adaptationType, undefined, `Unexpected adaptationType without remakeOf on ${film.slug}`);
+    }
+  }
+
+  assert.equal(bySlug.get("one-2017")?.signals.remakeOf, "Thani Oruvan (2015)");
+  assert.equal(bySlug.get("one-2017")?.signals.adaptationType, "official");
+  assert.equal(bySlug.get("sultan-the-saviour-2018")?.signals.remakeOf, "Vedalam (2015)");
+  assert.equal(bySlug.get("shatru-2011")?.signals.remakeOf, "Singam (2010)");
+  assert.equal(bySlug.get("paran-jai-jaliya-re-2009")?.signals.adaptationType, "reported");
+  assert.equal(bySlug.get("khokababu-2012")?.signals.adaptationType, "reported");
+  assert.equal(bySlug.get("mon-mane-na-2008")?.signals.adaptationType, "reported");
+
+  // Literary classics and loose/ambiguous inspirations must remain untagged
+  assert.equal(bySlug.get("pather-panchali-1955")?.signals.remakeOf, undefined);
+  assert.equal(bySlug.get("mountains-of-the-moon-2013")?.signals.remakeOf, undefined);
+  assert.equal(bySlug.get("mla-fatakesto-2006")?.signals.remakeOf, undefined);
+
+  const testEnv = { PUBLIC_SETUP_KEY: TEST_SETUP_KEY, PUBLIC_SETUP_LIMIT: ALLOW_ALL_LIMIT };
+  const colRes = await handleWorkerRequest(new Request("https://dupur.example/api/collection"), testEnv);
+  const colJson = await colRes.json();
+  const includedAdaptations = colJson.films.filter((f) => f.remakeOf);
+  assert.equal(includedAdaptations.length, 61);
+  assert.equal(includedAdaptations.filter((f) => f.adaptationType === "official").length, 58);
+  assert.equal(includedAdaptations.filter((f) => f.adaptationType === "reported").length, 3);
+});

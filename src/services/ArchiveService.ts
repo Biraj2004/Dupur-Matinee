@@ -207,6 +207,9 @@ export class ArchiveService {
           soundtrackLabel: film.candidate.signals.soundtrackLabel,
           youtubeOfficialViews: film.candidate.signals.youtubeOfficialViews,
           remakeOf: film.candidate.signals.remakeOf ?? null,
+          adaptationType: film.candidate.signals.remakeOf
+            ? (film.candidate.signals.adaptationType ?? "reported")
+            : null,
           milestoneNote: film.candidate.signals.milestoneNote ?? null,
           totalScore: film.totalScore,
           featured: film.featured,

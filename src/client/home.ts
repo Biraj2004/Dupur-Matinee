@@ -18,6 +18,7 @@ interface FilmItem {
   readonly boxOfficeVerdict: string;
   readonly soundtrackLabel: string;
   readonly remakeOf: string | null;
+  readonly adaptationType: "official" | "reported" | null;
   readonly milestoneNote: string | null;
   readonly totalScore: number;
   readonly featured: boolean;
@@ -285,8 +286,18 @@ function openAuditModal(film: FilmItem): void {
   if (film.remakeOf) {
     const remakeChip = document.createElement("span");
     remakeChip.className = "rounded-full border border-rule bg-surface-muted px-3 py-1 text-ink-muted";
-    remakeChip.textContent = `Official adaptation of ${film.remakeOf}`;
+    remakeChip.textContent = film.adaptationType === "official"
+      ? `Official adaptation of ${film.remakeOf}`
+      : `Reported adaptation of ${film.remakeOf}`;
     metaNotes.appendChild(remakeChip);
+  }
+
+  let adaptationDisclaimer: HTMLParagraphElement | null = null;
+  if (film.remakeOf) {
+    adaptationDisclaimer = document.createElement("p");
+    adaptationDisclaimer.className = "mt-2 text-[11px] leading-snug text-ink-muted";
+    adaptationDisclaimer.textContent =
+      "Adaptation note: Film-to-film adaptations only, compiled from public film records. \"Official adaptation\" reflects credited or licensed remake rights; \"Reported adaptation\" reflects publicly cited plot similarities without verified licensing or legal claim.";
   }
 
   const pillarsGrid = document.createElement("div");
@@ -313,7 +324,11 @@ function openAuditModal(film: FilmItem): void {
     pillarsGrid.appendChild(box);
   }
 
-  modalPanelEl.append(header, overview, metaNotes, pillarsGrid);
+  modalPanelEl.append(header, overview, metaNotes);
+  if (adaptationDisclaimer) {
+    modalPanelEl.appendChild(adaptationDisclaimer);
+  }
+  modalPanelEl.appendChild(pillarsGrid);
   modalBackdropEl.classList.remove("hidden");
   modalBackdropEl.classList.add("flex");
   syncBackgroundScrollLock();

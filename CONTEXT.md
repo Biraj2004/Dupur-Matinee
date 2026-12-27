@@ -47,6 +47,7 @@ The catalog is considered **complete** at its current canon (`163` candidates ev
   - `G5` Verified TMDB ID, IMDb `tt` ID, and `>= 2` public sources.
 - **Featured Criteria (`src/rules/featured.ts`):** `totalScore >= 82.0`, `>= 3/4` pillars `>= 50%`, `P1 >= 18`, max `4` Featured titles per segment (`20` total across 5 segments).
 - **Non-Gatekeeping Search Policy:** Dupur Matinee acts strictly as a rule-based catalog provider and never restricts or gatekeeps Stremio, Nuvio, AIOMetadata, or UnifiedMeta global search for films outside this archive.
+- **Film-to-Film Adaptation Audit:** `signals.remakeOf` + `signals.adaptationType` (`"official" | "reported"`) track strictly verified film-to-film remakes across the canon (excluding literary novels and ambiguous inspirations), rendered on film cards with an archival non-legal disclaimer (`61 / 138` included: `58` official + `3` reported).
 
 ---
 

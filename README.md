@@ -39,6 +39,8 @@
 
 > **Rule-Based Catalog, Not Search Gatekeeping:** Every inclusion, Featured badge, exclusion reason, and daily home-screen order is computed dynamically by [`RulebookEngine`](src/rules/engine.ts) and audited publicly on `/summary`. Anyone looking for Bengali films outside this curated archive can search directly in Stremio, Nuvio, AIOMetadata, or UnifiedMeta.
 
+> **Film-to-Film Adaptation Notes & Disclaimer:** Confirmed film-to-film remakes from other industries (`61 / 138` included: `58` **Official adaptation** + `3` **Reported adaptation**) are labeled on card modals using public film records—never literary/novel adaptations, originals, or ambiguous inspirations—with neutral archival disclaimers (`Reported adaptation` carries no licensing or infringement claim).
+
 ---
 
 ## Visual Architecture & Curation Pipeline

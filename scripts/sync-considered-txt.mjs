@@ -95,7 +95,8 @@ function buildReports() {
       lines.push(`  Note         : ${c.signals.milestoneNote}`);
     }
     if (c.signals.remakeOf) {
-      lines.push(`  Adaptation   : Remake / adaptation of ${c.signals.remakeOf}`);
+      const kindLabel = c.signals.adaptationType === "official" ? "Official adaptation" : "Reported adaptation";
+      lines.push(`  Adaptation   : ${kindLabel} of ${c.signals.remakeOf}`);
     }
     lines.push(`  Artwork      : Poster=https://image.tmdb.org/t/p/w500${c.posterPath ?? ""} | Backdrop=https://image.tmdb.org/t/p/w1280${c.backdropPath ?? ""}`);
     lines.push(`  Sources      : ${c.sources.join(", ")}`);

@@ -8,6 +8,8 @@
 
 > Dupur Matinee acts strictly as a rule-based catalog provider and never gatekeeps search—titles outside this canon can be searched directly in Stremio, Nuvio, AIOMetadata, or UnifiedMeta.
 
+> **Adaptation Tag Policy & Disclaimer:** `remakeOf` + `adaptationType` (`"official"` vs `"reported"`) track strictly confirmed film-to-film adaptations from other language industries—never literary/novel adaptations, originals, or loosely inspired titles. `"official"` reflects credited or licensed remake rights; `"reported"` indicates publicly documented film-database similarities without verified licensing or legal assertions.
+
 ## 2. Hard Eligibility Gates (`G1–G5`)
 
 | Gate | Rule | Reason Codes on Fail |

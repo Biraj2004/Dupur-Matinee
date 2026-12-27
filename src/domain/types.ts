@@ -7,6 +7,8 @@ export type CatalogSegment =
   | "detective"
   | "ray-classics";
 
+export type AdaptationType = "official" | "reported";
+
 export type BoxOfficeVerdict =
   | "All-Time Blockbuster"
   | "Blockbuster"
@@ -38,6 +40,7 @@ export interface CandidateSourceSignals {
   readonly culturalMilestone: boolean;
   readonly milestoneNote?: string;
   readonly remakeOf?: string;
+  readonly adaptationType?: AdaptationType;
 }
 
 export interface CandidateFilm {
