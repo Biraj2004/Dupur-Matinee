@@ -3,7 +3,7 @@ import type { CandidateFilm } from "../domain/types.ts";
 /**
  * Verified public candidate dataset compiled from TMDB, IMDb/MDBList,
  * Letterboxd, Wikipedia Bengali film records, and official music label catalogs.
- * Every inclusion, Top-5 Ray selection, Featured status, and exclusion is computed dynamically.
+ * Every inclusion, Top-6 Ray selection, Featured status, and exclusion is computed dynamically.
  */
 export const CANDIDATE_FILMS: readonly CandidateFilm[] = [
   {
