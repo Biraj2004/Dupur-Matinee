@@ -86,6 +86,7 @@ Prefer keeping all discovery rows inside **one single addon** in Stremio, VidHub
 | --- | --- | --- |
 | **Dupur Matinee (`this repository`)** | Single-catalog rule-based Bengali cinema archive (`2002–2018` + Detectives + Ray) | [dupur-matinee.newkid.workers.dev](https://dupur-matinee.newkid.workers.dev/) |
 | **UnifiedMeta (`UNI-Metadata-Sync`)** | Hosted Primary/Backup AIOMetadata + AniSync gateway (`1` addon install for all catalogs) | [uni-metadata-sync.newkid.workers.dev](https://uni-metadata-sync.newkid.workers.dev/) · [GitHub](https://github.com/Biraj2004/UNI-Metadata-Sync) |
+| **Torbox Library Sync Addon** | Personal TorBox Torrent / WebDL / Usenet cloud stream resolver for Stremio & Nuvio | [torbox-library-sync-addon.vercel.app](https://torbox-library-sync-addon.vercel.app/) · [GitHub](https://github.com/Biraj2004/torbox-library-sync-addon) |
 | **Nuvio Web Enhanced** | Web streaming client compatible with Dupur Matinee & UnifiedMeta catalogs | [nuvio-web-enhanced-rho.vercel.app](https://nuvio-web-enhanced-rho.vercel.app/) |
 | **Nuvio for Google Search** | One-click **Watch on Nuvio** shortcut across Google, DuckDuckGo & Brave Search | [GitHub](https://github.com/Biraj2004/nuvio-google-search) |
 

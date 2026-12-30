@@ -1,6 +1,6 @@
 # Dupur Matinee — Agent Handoff & Architecture Context
 
-> **Last Updated:** 2026-12-27 (`v2.3.0`)  
+> **Last Updated:** 2026-12-30 (`v2.3.0`)  
 > **Live Worker:** `https://dupur-matinee.newkid.workers.dev` (Cloudflare Workers Free `$0`)  
 > **Repository:** `https://github.com/Biraj2004/Dupur-Matinee` (`main`)
 
@@ -19,6 +19,7 @@ This document captures the full product decisions, rulebook state, system archit
 | **Dupur Matinee (`this repo`)** | [`dupur-matinee.newkid.workers.dev`](https://dupur-matinee.newkid.workers.dev/) · [GitHub](https://github.com/Biraj2004/Dupur-Matinee) | Standalone 1-catalog Bengali archive (`Dupur Bengali Movies`) + transparency `/summary` |
 | **MidnightIgnite AIOMetadata** | [`aiometadatafortheweebs.midnightignite.me/configure/`](https://aiometadatafortheweebs.midnightignite.me/configure/) | Custom Manifest import target used to aggregate Dupur Matinee alongside other lists |
 | **UnifiedMeta (`UNI-Metadata-Sync`)** | [`uni-metadata-sync.newkid.workers.dev`](https://uni-metadata-sync.newkid.workers.dev/) · [GitHub](https://github.com/Biraj2004/UNI-Metadata-Sync) | Stateless Primary/Backup AIOMetadata + AniSync gateway (`1` single addon install across devices) |
+| **Torbox Library Sync Addon** | [`torbox-library-sync-addon.vercel.app`](https://torbox-library-sync-addon.vercel.app/) · [GitHub](https://github.com/Biraj2004/torbox-library-sync-addon) | Personal TorBox cloud Torrent / WebDL / Usenet stream resolver |
 | **Nuvio Web Enhanced** | [`nuvio-web-enhanced-rho.vercel.app`](https://nuvio-web-enhanced-rho.vercel.app/) · [GitHub](https://github.com/Biraj2004/nuvio-web-enhanced) | Web streaming client tested with UnifiedMeta & Dupur Matinee |
 | **Nuvio Google Search Ext** | [GitHub](https://github.com/Biraj2004/nuvio-google-search) | MV3 extension launching titles straight into Nuvio Web |
 
@@ -69,6 +70,7 @@ The catalog is considered **complete** at its current canon (`163` candidates ev
 - `index.html` uses `[data-stat]` bindings hydrated dynamically by `hydrateCollection()` inside `src/client/home.ts`, eliminating static count drift in UI pills, buttons, and FAQs.
 - `init()` in `src/client/home.ts` uses stale-while-revalidate over `sessionStorage` (`dupur_collection_v2`): paints cached data immediately if present, **always** revalidates `/api/collection` (`{ cache: "no-cache" }`), and updates if `totalIncluded`, `totalConsidered`, `istDate`, or `films.length` changed.
 - `/api/collection` and `/api/summary` emit ETags including `includedCount` with `Cache-Control: no-cache, must-revalidate` (`304 Not Modified` when unchanged, instant refresh after deploys).
+- `src/security/errorPage.ts` & `404.html` provide theme-matched warm-matinee error responses (`400`, `403`, `404`, `500`, `501 Not Implemented` for unsupported tokenized stream/subtitle routes) with structured multi-line footers for browsers while keeping Stremio/Nuvio API errors strict JSON (`501`/`404`) and bare/tampered routes fail-closed (`404 {}`).
 - `scripts/sync-considered-txt.mjs` runs on `predev`, `pretest`, and `prebuild` to synchronize gitignored `considered-movies.txt` and `movies-list.txt`.
 
 ---

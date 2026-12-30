@@ -17,6 +17,7 @@ export default defineConfig({
           input: {
             main: resolve(import.meta.dirname, "index.html"),
             summary: resolve(import.meta.dirname, "summary.html"),
+            notfound: resolve(import.meta.dirname, "404.html"),
           },
         },
       },

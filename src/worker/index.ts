@@ -1,6 +1,7 @@
 import { ArchiveService } from "../services/ArchiveService.ts";
 import { PosterService } from "../artwork/posterService.ts";
 import { parseStremioExtra } from "../stremio/protocol.ts";
+import { acceptsHtmlResponse, htmlErrorResponse } from "../security/errorPage.ts";
 import { apiJson, finishHead, sanitizeSecretString, stremioJson } from "../security/http.ts";
 import {
   authenticatedStaticToken,
@@ -117,11 +118,50 @@ async function handleStremioProtocol(
   if (request.method !== "GET" && request.method !== "HEAD") {
     return stremioJson({ error: "method_not_allowed" }, 405, { allow: "GET, HEAD, OPTIONS" });
   }
+
+  // Unsupported Stremio addon resources on valid tokenized routes (catalog-only addon)
+  if (segments[0] === "stream" || segments[0] === "subtitles") {
+    if (acceptsHtmlResponse(request)) {
+      return finishHead(
+        htmlErrorResponse({
+          statusCode: 501,
+          title: "Resource Not Implemented",
+          message:
+            "Dupur Matinee provides rule-based Bengali cinema catalogs and metadata only. Stream playback and subtitles are handled by dedicated stream addons such as Torbox Library Sync or external providers.",
+          path: url.pathname,
+        }),
+        request.method,
+      );
+    }
+    return finishHead(
+      stremioJson(
+        {
+          error: "not_implemented",
+          message: "Dupur Matinee provides catalog and meta resources only.",
+        },
+        501,
+      ),
+      request.method,
+    );
+  }
+
   if (
     !url.pathname.endsWith(".json") ||
     url.search.length > 512 ||
     hasControlChars(url.search)
   ) {
+    if (acceptsHtmlResponse(request)) {
+      return finishHead(
+        htmlErrorResponse({
+          statusCode: 400,
+          title: "Invalid Addon Route",
+          message:
+            "This addon endpoint expects a valid manifest, catalog, or meta request. Return to the main site to copy or install your 1-year link.",
+          path: url.pathname,
+        }),
+        request.method,
+      );
+    }
     return finishHead(stremioJson({}, 400), request.method);
   }
 
@@ -222,6 +262,13 @@ export async function handleWorkerRequest(
   const path = url.pathname;
 
   if (url.pathname.length > MAX_REQUEST_PATH_LENGTH) {
+    if (acceptsHtmlResponse(request)) {
+      return htmlErrorResponse({
+        statusCode: 400,
+        title: "Invalid Request Path",
+        message: "The requested URL exceeded the maximum supported path length.",
+      });
+    }
     return apiJson({ error: "uri_too_long" }, 400);
   }
 
@@ -446,7 +493,33 @@ export async function handleWorkerRequest(
       const summaryUrl = new URL("/summary.html", url.origin);
       return env.ASSETS.fetch(new Request(summaryUrl.toString(), request));
     }
-    return env.ASSETS.fetch(request);
+    const assetRes = await env.ASSETS.fetch(request);
+    if (assetRes.status === 404 && acceptsHtmlResponse(request)) {
+      return finishHead(
+        htmlErrorResponse({
+          statusCode: 404,
+          title: "Page Not Found",
+          message:
+            "The requested route does not exist on this archive. Return to the main Bengali cinema catalog or inspect the Rulebook ledger below.",
+          path,
+        }),
+        request.method,
+      );
+    }
+    return assetRes;
+  }
+
+  if (acceptsHtmlResponse(request)) {
+    return finishHead(
+      htmlErrorResponse({
+        statusCode: 404,
+        title: "Page Not Found",
+        message:
+          "The requested route does not exist on this archive. Return to the main Bengali cinema catalog or inspect the Rulebook ledger below.",
+        path,
+      }),
+      request.method,
+    );
   }
 
   return new Response("Not Found", { status: 404 });
@@ -457,6 +530,17 @@ export default {
     try {
       return await handleWorkerRequest(request, env, ctx);
     } catch {
+      if (acceptsHtmlResponse(request)) {
+        return finishHead(
+          htmlErrorResponse({
+            statusCode: 500,
+            title: "Internal Server Error",
+            message:
+              "An unexpected error occurred while serving this request. Return to the home page or Rulebook ledger and try again.",
+          }),
+          request.method,
+        );
+      }
       return apiJson({ error: "internal_error" }, 500, { "cache-control": "private, no-store" });
     }
   },

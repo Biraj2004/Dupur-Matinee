@@ -413,3 +413,43 @@ test("Film-to-film adaptation metadata distinguishes official vs reported adapta
   assert.equal(includedAdaptations.filter((f) => f.adaptationType === "official").length, 58);
   assert.equal(includedAdaptations.filter((f) => f.adaptationType === "reported").length, 3);
 });
+
+test("Error pages return theme-matched multi-line HTML for browsers (404 & 501) and JSON for addon clients", async () => {
+  const testEnv = {
+    PUBLIC_SETUP_KEY: TEST_SETUP_KEY,
+    PUBLIC_SETUP_LIMIT: ALLOW_ALL_LIMIT,
+    PUBLIC_INSTALL_LIMIT: ALLOW_ALL_LIMIT,
+    PUBLIC_POSTER_LIMIT: ALLOW_ALL_LIMIT,
+  };
+
+  const keys = await deriveSecurityKeys(TEST_SETUP_KEY);
+  assert.ok(keys);
+  const { token } = await mintInstallToken(keys);
+
+  const html404Res = await handleWorkerRequest(
+    new Request("https://dupur.example/non-existent-route", { headers: { accept: "text/html" } }),
+    testEnv,
+  );
+  assert.equal(html404Res.status, 404);
+  const html404 = await html404Res.text();
+  assert.ok(html404.includes("404 • Not Found"));
+  assert.ok(html404.includes("footer-stack"));
+  assert.ok(html404.includes("Torbox Library Sync"));
+
+  const html501Res = await handleWorkerRequest(
+    new Request(`https://dupur.example/${token}/stream/movie/tt1390851`, { headers: { accept: "text/html" } }),
+    testEnv,
+  );
+  assert.equal(html501Res.status, 501);
+  const html501 = await html501Res.text();
+  assert.ok(html501.includes("501 • Not Implemented"));
+  assert.ok(html501.includes("UnifiedMeta"));
+
+  const json501Res = await handleWorkerRequest(
+    new Request(`https://dupur.example/${token}/stream/movie/tt1390851.json`, { headers: { accept: "application/json" } }),
+    testEnv,
+  );
+  assert.equal(json501Res.status, 501);
+  const json501 = await json501Res.json();
+  assert.equal(json501.error, "not_implemented");
+});
