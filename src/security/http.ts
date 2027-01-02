@@ -10,6 +10,7 @@ export function stremioJson(
       "access-control-allow-origin": "*",
       "access-control-allow-methods": "GET, HEAD, OPTIONS",
       "access-control-allow-headers": "Content-Type",
+      "cross-origin-resource-policy": "cross-origin",
       "cache-control": "private, no-store",
       "x-content-type-options": "nosniff",
       "referrer-policy": "no-referrer",

@@ -58,7 +58,7 @@ The catalog is considered **complete** at its current canon (`163` candidates ev
 ### Single-Catalog Addon (`src/stremio/protocol.ts`, `src/catalog/catalogs.ts`)
 - Advertises **1 catalog only**: `id: "dupur.catalog"`, `name: "Dupur Bengali"`, `type: "movie"`, `idPrefixes: ["tt", "tmdb:"]`, `extra: [genre, search, skip]`.
 - `src/worker/index.ts` accepts both strict Stremio path extras (`/catalog/movie/dupur.catalog/genre=...json`) **and** bounded query parameters (`<= 512` chars, control-char guarded via `hasControlChars` + `safeDecodeSegment`) so AIOMetadata custom importers and addon proxies work without false `400` errors.
-- Branding assets in `public/`: `/icon-512.png`, `/addon-background.png`, `/brand-mark.svg`, `/og-image.png`, `/llms.txt`, and `public/_headers` (strict CORS `*` + `Cross-Origin-Resource-Policy: cross-origin` for addon images alongside strict CSP on web documents).
+- Branding assets in `public/`: `/icon-512.png`, `/addon-background.png`, `/brand-mark.svg`, `/og-image.png`, `/llms.txt`, and `public/_headers` (strict CORS `*` + `Cross-Origin-Resource-Policy: cross-origin` for addon images alongside strict CSP on web documents; `stremioJson()` in `src/security/http.ts` and `posterResponseHeaders()` in `src/artwork/posterService.ts` also emit `Cross-Origin-Resource-Policy: cross-origin`).
 
 ### Continuous Bounded-Drift Epoch Deck Rotation (`src/catalog/shuffler.ts`)
 - Rotates deterministically daily at **`00:00 IST`** (`18:30 UTC`) using a **70/30 tiered cadence**: **`15` Hit/Golden Hit + `6` Detective/Ray/Other** per **`21`-card** Page 1.

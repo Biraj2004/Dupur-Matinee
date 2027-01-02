@@ -116,6 +116,7 @@ export class CloudflareEdgeArtworkCache implements IArtworkCache {
 function posterResponseHeaders(extra: Record<string, string>): Record<string, string> {
   return {
     "access-control-allow-origin": "*",
+    "cross-origin-resource-policy": "cross-origin",
     "referrer-policy": "no-referrer",
     "x-content-type-options": "nosniff",
     ...extra,
